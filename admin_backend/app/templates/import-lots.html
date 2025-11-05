@@ -1,0 +1,802 @@
+{% extends "base.html" %}
+
+{% block title %}Product Lot Management - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="import-lots-container">
+    <div class="csv-status" id="csv-status" style="display: none;">
+        <span>CSV file imported: </span><span id="csv-filename">filename.csv</span>
+</div>
+
+<!-- CSV Import Section -->
+<div class="csv-import-section" id="csv-import-section">
+    <div class="upload-container">
+        <h2 class="upload-title">Import Your Data</h2>
+        <p class="upload-description">Upload your CSV file to seamlessly import your data. Our intelligent parser will validate your file format and guide you through the import process.</p>
+        
+        <div class="upload-area" id="upload-area">
+            <div class="upload-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </div>
+            <h3 class="upload-main-text">Upload your CSV file</h3>
+            <p class="upload-instruction">Drag and drop your file here, or click to browse</p>
+            <div class="file-size-limit">Maximum file size: 10MB</div>
+            <input type="file" id="csv-file-input" accept=".csv" style="display: none;">
+        </div>
+        
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                    </div>
+                    <h4>CSV Format Requirements</h4>
+                </div>
+                <ul>
+                    <li>First row should contain column headers</li>
+                    <li>Use commas to separate values</li>
+                    <li>UTF-8 encoding preferred</li>
+                    <li>Maximum 10MB file size</li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <div class="card-header">
+                    <div class="card-icon success">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                    </div>
+                    <h4>What happens after upload?</h4>
+                </div>
+                <ul>
+                    <li>File validation and format checking</li>
+                    <li>Data preview and column mapping</li>
+                    <li>Import confirmation and processing</li>
+                    <li>Success notification with summary</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="file-display" id="file-display" style="display: none;">
+        <div class="file-info">
+            <div class="file-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+            </div>
+            <div class="file-details">
+                <div class="file-name">sample_data.csv</div>
+                <div class="file-size">2.4 KB</div>
+            </div>
+            <button type="button" class="clear-file-btn" id="clear-file-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="record-count" id="record-count">27 records found</div>
+    </div>
+</div>
+
+<!-- Main Content Area - Split Pane Layout -->
+<div class="main-import-content" id="main-import-content" style="display: none;">
+    <div class="split-pane-container">
+        <!-- Left Pane - Edit Lot Data Form -->
+        <div class="left-pane">
+    
+            
+            <!-- Navigation Controls -->
+            <div class="navigation-controls">
+                <button type="button" class="nav-btn" id="prev-btn" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                    Previous
+                </button>
+                <span class="record-indicator" id="record-indicator">1 of 27</span>
+                <button type="button" class="nav-btn" id="next-btn">
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+                </button>
+            </div>
+
+            <!-- Form Fields -->
+            <form class="lot-edit-form" id="lot-edit-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="lot-number">Lot Number (Batch ID)</label>
+                            <div class="label-description">Unique manufacturer batch identifier for traceability</div>
+                        </div>
+                        <input class="ds-form-control ds-input" type="text" id="lot-number" name="lot_number" value="20200601004" readonly>
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="item-description">Item Description</label>
+                            <div class="label-description">Product name in Swedish</div>
+                        </div>
+                        <input class="ds-form-control ds-input" type="text" id="item-description" name="item_description" value="Andningssystem" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="item-number">Item Number (SKU)</label>
+                        <div class="label-description">Stock Keeping Unit - product identifier</div>
+                    </div>
+                    <input class="ds-form-control ds-input" type="text" id="item-number" name="item_number" value="6014201" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="connected-product">Connected to product (in catalogue)</label>
+                    <div class="custom-dropdown" id="product-dropdown-custom">
+                        <div class="dropdown-selected" id="dropdown-selected">
+                            <span id="selected-text">6014201 | Andningssystem</span>
+                            <svg class="dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-options" id="dropdown-options">
+                            <div class="dropdown-option product-found" data-value="6014201">6014201 | Andningssystem</div>
+                            <div class="dropdown-option product-found" data-value="60702207">60702207 | Skumförband med silikon</div>
+                            <div class="dropdown-option product-found" data-value="828807">828807 | CERTAS Plus Regular Valve System</div>
+                            <div class="dropdown-option product-found" data-value="200128">200128 | Förkläde</div>
+                            <div class="dropdown-option product-found" data-value="EFRY0030">EFRY0030 | Matningsset förlängt ENFit</div>
+                            <div class="dropdown-option product-found" data-value="EFRS0030">EFRS0030 | Matningsset förlängt ENFit</div>
+                            <div class="dropdown-option product-not-found" data-value="6014202">6014202 | Product not found in catalogue</div>
+                        </div>
+                        <input type="hidden" id="connected-product" name="connected_product" value="6014201">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="expiration-date">Expiration Date</label>
+                            <div class="label-description">Use-by date for product safety</div>
+                        </div>
+                        <input class="ds-form-control ds-input" type="date" id="expiration-date" name="expiration_date" value="2025-08-29">
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="stock-group">Expiration Stock Group</label>
+                            <div class="label-description">Risk classification based on expiration proximity</div>
+                        </div>
+                        <select class="ds-form-control ds-select" id="stock-group" name="stock_group">
+                            <option value="1-5 months" selected>1-5 months</option>
+                            <option value="6-12 months">6-12 months</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Valid">Valid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="value-on-hand">Total Value On Hand</label>
+                            <div class="label-description">Total monetary value of this lot (Quantity × Unit Cost)</div>
+                        </div>
+                        <div class="input-group">
+                            <input class="ds-form-control ds-input" type="text" id="value-on-hand" name="value_on_hand" value="219">
+                            <div class="input-group-append">
+                                <span class="input-group-text">SEK</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="quantity-on-hand">Quantity On Hand</label>
+                            <div class="label-description">Number of individual sellable units in this lot</div>
+                        </div>
+                        <div class="input-group">
+                            <input class="ds-form-control ds-input" type="text" id="quantity-on-hand" name="quantity_on_hand" value="546">
+                            <div class="input-group-append">
+                                <span class="input-group-text">units</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="product-manager">Product Manager</label>
+                            <div class="label-description">Employee responsible for this product line</div>
+                        </div>
+                        <input class="ds-form-control ds-input" type="text" id="product-manager" name="product_manager" value="Anna Holmgren">
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="item-vendor">Vendor Number</label>
+                            <div class="label-description">Supplier/manufacturer identifier</div>
+                        </div>
+                        <input class="ds-form-control ds-input" type="text" id="item-vendor" name="item_vendor" value="10">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="cost-per-unit">Unit Cost (Calculated)</label>
+                            <div class="label-description">Calculated as: Total Value ÷ Quantity</div>
+                        </div>
+                        <div class="input-group">
+                            <input class="ds-form-control ds-input" type="text" id="cost-per-unit" name="cost_per_unit" value="25" readonly>
+                            <div class="input-group-append">
+                                <span class="input-group-text">SEK/unit</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="markup-percent">Markup Percentage</label>
+                            <div class="label-description">Profit margin to add to unit cost</div>
+                        </div>
+                        <div class="input-group">
+                            <input class="ds-form-control ds-input" type="text" id="markup-percent" name="markup_percent" value="40">
+                            <div class="input-group-append">
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="sale-price-per-unit">Sale Price Per Unit</label>
+                        <div class="label-description">Final selling price (Unit Cost + Markup)</div>
+                    </div>
+                    <div class="input-group">
+                        <input class="ds-form-control ds-input" type="text" id="sale-price-per-unit" name="sale_price_per_unit" value="0.40" readonly>
+                        <div class="input-group-append">
+                            <span class="input-group-text">SEK</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Pane - Product Preview -->
+        <div class="right-pane">
+            <div class="product-preview-card">
+                <div class="product-header">
+                    <h2 class="product-name">Andningssystem</h2>
+                    <div class="product-vendor">Vendor/Brand: 10</div>
+                </div>
+
+                <div class="product-rating">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <span class="rating-text">4.8 out of 5 (127 reviews)</span>
+                </div>
+
+                <div class="product-image">
+                    <div class="image-placeholder">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14,2 14,8 20,8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10,9 9,9 8,9"></polyline>
+                        </svg>
+                        <span>Product Image (6014201)</span>
+                    </div>
+                </div>
+
+                <div class="product-pricing">
+                    <div class="price-current" id="price-current">0.40 SEK</div>
+                    <div class="price-original" id="price-original">0.50 SEK</div>
+                    <div class="discount-badge">SAVE 20%</div>
+                </div>
+
+                <div class="product-stock">
+                    <div class="stock-status">
+                        <span class="status-dot green"></span>
+                        <span>In Stock (+546)</span>
+                    </div>
+                    <div class="shipping-status">
+                        <span class="status-dot green"></span>
+                        <span>Available for shipping</span>
+                    </div>
+                </div>
+
+                <div class="quantity-selector">
+                    <label>Quantity:</label>
+                    <div class="quantity-controls">
+                        <button type="button" class="qty-btn">-</button>
+                        <input type="number" value="1" min="1" class="qty-input">
+                        <button type="button" class="qty-btn">+</button>
+                    </div>
+                </div>
+
+                <div class="product-actions">
+                    <button class="btn btn-primary add-to-cart">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="m1 1 4 4 13 0 3 8H6l-2-8z"></path>
+                        </svg>
+                        Add to Cart
+                    </button>
+                    <button class="btn btn-secondary add-to-watchlist">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"></path>
+                        </svg>
+                        Add to Watchlist
+                    </button>
+                </div>
+
+                <div class="product-features">
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <div class="feature-text">
+                            <div>Secure Checkout</div>
+                            <div class="feature-subtitle">SSL Protected</div>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🚚</span>
+                        <div class="feature-text">
+                            <div>Fast Delivery</div>
+                            <div class="feature-subtitle">Ships in 2-3 days</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer with Import Button -->
+<div class="import-footer" id="import-footer" style="display: none;">
+    <div class="footer-actions">
+        <button class="btn btn-secondary" id="save-changes-btn">Save Changes</button>
+        <button class="btn btn-primary" id="import-records-btn">Import 27 Records</button>
+    </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    let csvData = [];
+    let currentRecordIndex = 0;
+    
+    // CSV file input handling
+    const csvFileInput = document.getElementById('csv-file-input');
+    const fileDisplay = document.getElementById('file-display');
+    const recordCount = document.getElementById('record-count');
+    const clearFileBtn = document.getElementById('clear-file-btn');
+    const csvImportSection = document.getElementById('csv-import-section');
+    const mainImportContent = document.getElementById('main-import-content');
+    const importFooter = document.getElementById('import-footer');
+    const csvStatus = document.getElementById('csv-status');
+    const csvFilename = document.getElementById('csv-filename');
+    
+    // Navigation controls
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const recordIndicator = document.getElementById('record-indicator');
+    
+    // Form fields
+    const form = document.getElementById('lot-edit-form');
+    const formFields = {
+        lotNumber: document.getElementById('lot-number'),
+        itemNumber: document.getElementById('item-number'),
+        itemDescription: document.getElementById('item-description'),
+        connectedProduct: document.getElementById('connected-product'),
+        expirationDate: document.getElementById('expiration-date'),
+        stockGroup: document.getElementById('stock-group'),
+        valueOnHand: document.getElementById('value-on-hand'),
+        quantityOnHand: document.getElementById('quantity-on-hand'),
+        productManager: document.getElementById('product-manager'),
+        itemVendor: document.getElementById('item-vendor'),
+        costPerUnit: document.getElementById('cost-per-unit'),
+        markupPercent: document.getElementById('markup-percent'),
+        salePricePerUnit: document.getElementById('sale-price-per-unit')
+    };
+    
+    // Custom dropdown elements
+    const dropdownSelected = document.getElementById('dropdown-selected');
+    const dropdownOptions = document.getElementById('dropdown-options');
+    const selectedText = document.getElementById('selected-text');
+    
+    // Product preview elements
+    const productName = document.querySelector('.product-name');
+    const productVendor = document.querySelector('.product-vendor');
+    const productImage = document.querySelector('.image-placeholder span');
+    
+    // Sample CSV data (simulating the provided data)
+    const sampleData = [
+        {
+            lotNo: '20200601004',
+            itemNo: '6014201',
+            itemDesc: 'Andningssystem',
+            expirationDate: '2025-08-30',
+            stockGroup: '1-5 months',
+            valueOnHand: '219,546',
+            quantityOnHand: '10,5',
+            vendorNo: '100070'
+        },
+        {
+            lotNo: '20201012042',
+            itemNo: '6014201',
+            itemDesc: 'Andningssystem',
+            expirationDate: '2025-11-30',
+            stockGroup: '1-5 months',
+            valueOnHand: '198,307',
+            quantityOnHand: '9,96',
+            vendorNo: '100075'
+        },
+        {
+            lotNo: '220803',
+            itemNo: '60702207',
+            itemDesc: 'Skumförband med silikon',
+            expirationDate: '2025-08-14',
+            stockGroup: '1-5 months',
+            valueOnHand: '167,875',
+            quantityOnHand: '2,69',
+            vendorNo: '23033'
+        },
+        {
+            lotNo: '7483967',
+            itemNo: '828807',
+            itemDesc: 'CERTAS Plus Regular Valve System',
+            expirationDate: '2025-11-30',
+            stockGroup: '1-5 months',
+            valueOnHand: '157,558',
+            quantityOnHand: '11',
+            vendorNo: ''
+        },
+        {
+            lotNo: 'CNU308',
+            itemNo: '200128',
+            itemDesc: 'Förkläde',
+            expirationDate: '2025-06-21',
+            stockGroup: 'Expired',
+            valueOnHand: '155,136',
+            quantityOnHand: '121,2',
+            vendorNo: '23035'
+        },
+        {
+            lotNo: 'SHF220164S',
+            itemNo: 'EFRY0030',
+            itemDesc: 'Matningsset förlängt ENFit',
+            expirationDate: '2025-08-21',
+            stockGroup: '1-5 months',
+            valueOnHand: '106,906',
+            quantityOnHand: '4',
+            vendorNo: '287527'
+        },
+        {
+            lotNo: 'SHF220163S',
+            itemNo: 'EFRS0030',
+            itemDesc: 'Matningsset förlängt ENFit',
+            expirationDate: '2025-08-14',
+            stockGroup: '1-5 months',
+            valueOnHand: '102,452',
+            quantityOnHand: '4',
+            vendorNo: '287528'
+        },
+        {
+            lotNo: 'SHF220107S',
+            itemNo: 'EFRS0030',
+            itemDesc: 'Matningsset förlängt ENFit',
+            expirationDate: '2025-07-31',
+            stockGroup: 'Expired',
+            valueOnHand: '100,243',
+            quantityOnHand: '4',
+            vendorNo: '300130'
+        },
+        {
+            lotNo: 'SHF220089S',
+            itemNo: 'EFRS0030',
+            itemDesc: 'Matningsset förlängt ENFit',
+            expirationDate: '2025-06-26',
+            stockGroup: 'Expired',
+            valueOnHand: '97,39',
+            quantityOnHand: '4',
+            vendorNo: '318420'
+        },
+        {
+            lotNo: 'NOTFOUND001',
+            itemNo: '6014202',
+            itemDesc: 'Unknown Product',
+            expirationDate: '2025-12-31',
+            stockGroup: '1-5 months',
+            valueOnHand: '50,000',
+            quantityOnHand: '100',
+            vendorNo: '999999'
+        }
+    ];
+    
+    // Upload area click handler
+    document.getElementById('upload-area').addEventListener('click', function() {
+        csvFileInput.click();
+    });
+    
+    // File input change handler
+    csvFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            // Simulate CSV parsing with sample data
+            csvData = [...sampleData];
+            currentRecordIndex = 0;
+            
+            // Update UI
+            fileDisplay.querySelector('.file-name').textContent = file.name;
+            recordCount.textContent = `${csvData.length} records`;
+            recordCount.style.display = 'inline';
+            clearFileBtn.style.display = 'inline';
+            
+            // Show CSV status
+            csvFilename.textContent = file.name;
+            csvStatus.style.display = 'block';
+            
+            // Show main content
+            csvImportSection.style.display = 'none';
+            mainImportContent.style.display = 'block';
+            importFooter.style.display = 'flex';
+            
+    // Load first record
+    loadRecord(0);
+    
+    // Calculate initial prices from first record
+    if (csvData.length > 0) {
+        const firstRecord = csvData[0];
+        const expValueOnHand = parseFloat((firstRecord.valueOnHand || '0').replace(/,/g, '')) || 0;
+        const expQuantityOnHand = parseFloat((firstRecord.quantityOnHand || '1').replace(/,/g, '')) || 1;
+        // quantityOnHand is in thousands, so multiply by 1000 to get actual units
+        const costPerUnit = expValueOnHand / (expQuantityOnHand * 1000);
+        const markup = parseFloat(formFields.markupPercent.value) || 0;
+        const salePrice = costPerUnit * (1 + markup / 100);
+        
+        formFields.costPerUnit.value = costPerUnit.toFixed(2);
+        formFields.salePricePerUnit.value = salePrice.toFixed(2);
+        updateProductPreviewPrices(salePrice);
+    }
+        }
+    });
+    
+    // Clear file handler
+    clearFileBtn.addEventListener('click', function() {
+        csvFileInput.value = '';
+        fileDisplay.querySelector('.file-name').textContent = 'Välj fil';
+        recordCount.style.display = 'none';
+        clearFileBtn.style.display = 'none';
+        
+        // Hide CSV status
+        csvStatus.style.display = 'none';
+        
+        // Hide main content
+        csvImportSection.style.display = 'block';
+        mainImportContent.style.display = 'none';
+        importFooter.style.display = 'none';
+        
+        csvData = [];
+        currentRecordIndex = 0;
+    });
+    
+    // Navigation handlers
+    prevBtn.addEventListener('click', function() {
+        if (currentRecordIndex > 0) {
+            currentRecordIndex--;
+            loadRecord(currentRecordIndex);
+        }
+    });
+    
+    nextBtn.addEventListener('click', function() {
+        if (currentRecordIndex < csvData.length - 1) {
+            currentRecordIndex++;
+            loadRecord(currentRecordIndex);
+        }
+    });
+    
+    // Update product status visual feedback
+    function updateProductStatus(itemNo) {
+        const isFound = itemNo !== '6014202'; // 6014202 is our "not found" example
+        const dropdown = document.getElementById('product-dropdown-custom');
+        
+        // Update the selected text color and dropdown border
+        if (isFound) {
+            selectedText.classList.remove('product-not-found');
+            selectedText.classList.add('product-found');
+            dropdown.classList.remove('product-not-found');
+            dropdown.classList.add('product-found');
+        } else {
+            selectedText.classList.remove('product-found');
+            selectedText.classList.add('product-not-found');
+            dropdown.classList.remove('product-found');
+            dropdown.classList.add('product-not-found');
+        }
+    }
+    
+    // Custom dropdown functionality
+    function setupCustomDropdown() {
+        // Toggle dropdown
+        dropdownSelected.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownOptions.classList.toggle('show');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.custom-dropdown')) {
+                dropdownOptions.classList.remove('show');
+            }
+        });
+        
+        // Handle option selection
+        dropdownOptions.addEventListener('click', function(e) {
+            const option = e.target.closest('.dropdown-option');
+            if (option) {
+                const value = option.dataset.value;
+                const text = option.textContent;
+                
+                // Update selected value and text
+                formFields.connectedProduct.value = value;
+                selectedText.textContent = text;
+                
+                // Update visual feedback
+                updateProductStatus(value);
+                
+                // Update product preview
+                const productName = text.split(' | ')[1];
+                document.querySelector('.product-name').textContent = productName;
+                
+                // Close dropdown
+                dropdownOptions.classList.remove('show');
+            }
+        });
+    }
+    
+    // Load record data into form
+    function loadRecord(index) {
+        if (index < 0 || index >= csvData.length) return;
+        
+        const record = csvData[index];
+        
+        // Update form fields
+        formFields.lotNumber.value = record.lotNo;
+        formFields.itemNumber.value = record.itemNo;
+        formFields.itemDescription.value = record.itemDesc;
+        formFields.expirationDate.value = record.expirationDate;
+        formFields.stockGroup.value = record.stockGroup;
+        formFields.valueOnHand.value = record.valueOnHand;
+        formFields.quantityOnHand.value = record.quantityOnHand;
+        formFields.itemVendor.value = record.vendorNo;
+        
+        // Auto-select matching product based on item number
+        const itemNo = record.itemNo;
+        
+        // Find matching option in custom dropdown
+        const matchingOption = document.querySelector(`[data-value="${itemNo}"]`);
+        if (matchingOption) {
+            const text = matchingOption.textContent;
+            formFields.connectedProduct.value = itemNo;
+            selectedText.textContent = text;
+        }
+        
+        // Update product status visual feedback
+        updateProductStatus(itemNo);
+        
+        // Update product preview
+        productName.textContent = record.itemDesc;
+        productVendor.textContent = `Vendor/Brand: ${record.vendorNo}`;
+        productImage.textContent = `Product Image (${record.itemNo})`;
+        
+        // Calculate realistic price from CSV data
+        const expValueOnHand = parseFloat((record.valueOnHand || '0').replace(/,/g, '')) || 0;
+        const expQuantityOnHand = parseFloat((record.quantityOnHand || '1').replace(/,/g, '')) || 1;
+        // quantityOnHand is in thousands, so multiply by 1000 to get actual units
+        const costPerUnit = expValueOnHand / (expQuantityOnHand * 1000);
+        const markup = parseFloat(formFields.markupPercent.value) || 0;
+        const salePrice = costPerUnit * (1 + markup / 100);
+        
+        // Update form fields with calculated values
+        formFields.costPerUnit.value = costPerUnit.toFixed(2);
+        formFields.salePricePerUnit.value = salePrice.toFixed(2);
+        
+        // Update prices in product preview
+        updateProductPreviewPrices(salePrice);
+        
+        // Update navigation
+        recordIndicator.textContent = `${index + 1} of ${csvData.length}`;
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === csvData.length - 1;
+        
+        // Update import button
+        document.getElementById('import-records-btn').textContent = `Import ${csvData.length} Records`;
+    }
+    
+    // Form field change handlers for real-time updates
+    formFields.itemDescription.addEventListener('input', function() {
+        productName.textContent = this.value;
+    });
+    
+    formFields.itemVendor.addEventListener('input', function() {
+        productVendor.textContent = `Vendor/Brand: ${this.value}`;
+    });
+    
+    // Initialize custom dropdown
+    setupCustomDropdown();
+    
+    // Calculate sale price based on cost and markup
+    function calculateSalePrice() {
+        const cost = parseFloat(formFields.costPerUnit.value) || 0;
+        const markup = parseFloat(formFields.markupPercent.value) || 0;
+        const salePrice = cost * (1 + markup / 100);
+        formFields.salePricePerUnit.value = salePrice.toFixed(2);
+        
+        // Update product preview prices
+        updateProductPreviewPrices(salePrice);
+    }
+    
+    // Update product preview prices
+    function updateProductPreviewPrices(salePrice) {
+        const priceCurrent = document.getElementById('price-current');
+        const priceOriginal = document.getElementById('price-original');
+        
+        if (priceCurrent) {
+            priceCurrent.textContent = `${salePrice.toFixed(2)} SEK`;
+        }
+        
+        // Calculate original price (assuming 20% discount)
+        const originalPrice = salePrice / 0.8; // Reverse 20% discount
+        if (priceOriginal) {
+            priceOriginal.textContent = `${originalPrice.toFixed(2)} SEK`;
+        }
+    }
+    
+    formFields.costPerUnit.addEventListener('input', calculateSalePrice);
+    formFields.markupPercent.addEventListener('input', calculateSalePrice);
+    
+    // Import button handler
+    document.getElementById('import-records-btn').addEventListener('click', function() {
+        // Here you would typically send the data to the server
+        alert(`Importing ${csvData.length} records...`);
+        console.log('Importing data:', csvData);
+    });
+    
+    // Save changes button handler
+    document.getElementById('save-changes-btn').addEventListener('click', function() {
+        // Save current record changes
+        const currentRecord = csvData[currentRecordIndex];
+        currentRecord.lotNo = formFields.lotNumber.value;
+        currentRecord.itemDesc = formFields.itemDescription.value;
+        currentRecord.expirationDate = formFields.expirationDate.value;
+        currentRecord.stockGroup = formFields.stockGroup.value;
+        currentRecord.valueOnHand = `${formFields.valueOnHand.value},${formFields.quantityOnHand.value}`;
+        currentRecord.vendorNo = formFields.itemVendor.value;
+        
+        alert('Changes saved for current record');
+    });
+});
+</script>
+{% endblock %}

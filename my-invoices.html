@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Invoices - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="invoices-page">
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                <div class="breadcrumb-item">
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item current">
+                    My Invoices
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>My Invoices</h1>
+                <p class="page-subtitle">Manage your invoices and payments</p>
+            </div>
+
+            <!-- Sorting and Pagination Controls -->
+            <div class="invoices-table-controls">
+                <div class="invoices-table-controls-left">
+                    <div class="sorting-container">
+                        <div class="smooth-dropdown">
+                            <button class="smooth-dropdown-trigger" type="button">
+                                Overdue
+                                <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="smooth-dropdown-content">
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="default">Overdue</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="invoice-date">Invoice Date</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="due-date">Due Date</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="amount">Amount</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="status">Status</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="invoices-table-controls-right">
+                    <div class="page-size-selector">
+                        <label class="invoices-page-size-label">Show:</label>
+                        <div class="smooth-dropdown">
+                            <button class="smooth-dropdown-trigger" type="button">
+                                25 per page
+                                <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="smooth-dropdown-content">
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="25">25 per page</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="50">50 per page</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="100">100 per page</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters and Search -->
+            <div class="invoices-filters-section">
+                <div class="invoices-filters-row">
+                    <div class="invoices-filter-group">
+                        <label class="invoices-filter-label">Status</label>
+                        <div class="smooth-dropdown">
+                            <button class="smooth-dropdown-trigger" type="button">
+                                All
+                                <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="smooth-dropdown-content">
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="all">All</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="unpaid">Unpaid</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="due-soon">Due Soon (≤7 d)</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="overdue">Overdue</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="paid">Paid</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="credit">Credit Note</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="invoices-filter-group">
+                        <label class="invoices-filter-label">Datum</label>
+                        <div class="smooth-dropdown">
+                            <button class="smooth-dropdown-trigger" type="button">
+                                This Month
+                                <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="smooth-dropdown-content">
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="this-month">This Month</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="last-month">Last Month</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="last-3-months">Last 3 Months</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="this-year">This Year</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="custom">Custom Range</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="invoices-filter-group search-group">
+                        <label class="invoices-filter-label">Search</label>
+                        <div class="invoices-search-input-container">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                            <input type="text" class="invoices-search-input" placeholder="Invoice number, order, PO, reference...">
+                        </div>
+                    </div>
+
+                    <div class="invoices-filter-actions">
+                        <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+                        <button class="btn btn-outline" onclick="toggleAdvancedFilters()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 6h18M7 12h10M10 18h4"/>
+                            </svg>
+                            Advanced Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Advanced Filters (collapsible) -->
+                <div class="invoices-advanced-filters" id="advanced-filters" style="display: none;">
+                    <div class="invoices-advanced-filters-row">
+                        <div class="invoices-filter-group">
+                            <label class="invoices-filter-label">Order Status</label>
+                            <div class="smooth-dropdown">
+                                <button class="smooth-dropdown-trigger" type="button">
+                                    All
+                                    <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </button>
+                                <div class="smooth-dropdown-content">
+                                    <div class="smooth-dropdown-item" tabindex="0" data-value="all">All</div>
+                                    <div class="smooth-dropdown-item" tabindex="0" data-value="preparing">Preparing</div>
+                                    <div class="smooth-dropdown-item" tabindex="0" data-value="partial">Partially Delivered</div>
+                                    <div class="smooth-dropdown-item" tabindex="0" data-value="delivered">Delivered</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="invoices-filter-group">
+                            <label class="invoices-filter-label">Amount</label>
+                            <div class="invoices-amount-range">
+                                <input type="number" class="invoices-amount-input" placeholder="Min" min="0" step="0.01">
+                                <span class="invoices-amount-separator">—</span>
+                                <input type="number" class="invoices-amount-input" placeholder="Max" min="0" step="0.01">
+                                <span class="invoices-amount-currency">SEK</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices Table -->
+            <div class="invoices-table-container">
+                <table class="invoices-table">
+                    <thead class="invoices-table-header">
+                        <tr>
+                            <th class="invoices-invoice-number-col">Invoice No</th>
+                            <th class="invoices-order-col">Order</th>
+                            <th class="invoices-invoice-date-col">Invoice Date</th>
+                            <th class="invoices-due-date-col">Due Date</th>
+                            <th class="invoices-amount-col">Amount (incl. VAT)</th>
+                            <th class="invoices-payment-status-col">Payment Status</th>
+                            <th class="invoices-order-status-col">Order Status</th>
+                            <th class="invoices-actions-col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="invoices-table-body">
+                        <!-- Invoice Row 1 - Overdue -->
+                        <tr class="invoice-row overdue">
+                            <td class="invoices-invoice-number">
+                                <a href="invoice.html" class="invoices-invoice-link">F-240003</a>
+                            </td>
+                            <td class="invoices-order">
+                                <a href="order-details.html" class="invoices-order-link">ORD-2024-003</a>
+                            </td>
+                            <td class="invoices-invoice-date">2024-01-25</td>
+                            <td class="invoices-due-date">
+                                <div class="invoices-due-date-main">2024-02-24</div>
+                            </td>
+                            <td class="invoices-amount">
+                                <div class="invoices-amount-main">14 760,90 SEK</div>
+                            </td>
+                            <td class="invoices-payment-status">
+                                <span class="invoices-status-chip invoices-payment-status-chip overdue" aria-label="Overdue, 3 days">Overdue</span>
+                            </td>
+                            <td class="invoices-order-status">
+                                <span class="invoices-status-chip invoices-order-status-chip partial">Partially Delivered</span>
+                            </td>
+                            <td class="invoices-actions">
+                                <div class="invoices-action-buttons">
+                                    <button class="invoices-action-btn" onclick="viewInvoice('F-240003')" title="View Invoice">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <button class="invoices-action-btn" onclick="downloadPDF('F-240003')" title="Download PDF">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7,10 12,15 17,10"/>
+                                            <line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Invoice Row 2 - Due Soon -->
+                        <tr class="invoice-row due-soon">
+                            <td class="invoices-invoice-number">
+                                <a href="invoice.html" class="invoices-invoice-link">F-240002</a>
+                            </td>
+                            <td class="invoices-order">
+                                <a href="order-details.html" class="invoices-order-link">ORD-2024-002</a>
+                            </td>
+                            <td class="invoices-invoice-date">2024-01-22</td>
+                            <td class="invoices-due-date">
+                                <div class="invoices-due-date-main">2024-02-21</div>
+                            </td>
+                            <td class="invoices-amount">
+                                <div class="invoices-amount-main">7 411,25 SEK</div>
+                            </td>
+                            <td class="invoices-payment-status">
+                                <span class="invoices-status-chip invoices-payment-status-chip due-soon" aria-label="Due in 5 days">Due Soon</span>
+                            </td>
+                            <td class="invoices-order-status">
+                                <span class="invoices-status-chip invoices-order-status-chip preparing">Preparing</span>
+                            </td>
+                            <td class="invoices-actions">
+                                <div class="invoices-action-buttons">
+                                    <button class="invoices-action-btn" onclick="viewInvoice('F-240002')" title="View Invoice">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <button class="invoices-action-btn" onclick="downloadPDF('F-240002')" title="Download PDF">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7,10 12,15 17,10"/>
+                                            <line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Invoice Row 3 - Paid -->
+                        <tr class="invoice-row paid">
+                            <td class="invoices-invoice-number">
+                                <a href="invoice.html" class="invoices-invoice-link">F-240001</a>
+                            </td>
+                            <td class="invoices-order">
+                                <a href="order-details.html" class="invoices-order-link">ORD-2024-001</a>
+                            </td>
+                            <td class="invoices-invoice-date">2024-01-18</td>
+                            <td class="invoices-due-date">
+                                <div class="invoices-due-date-main">2024-02-17</div>
+                            </td>
+                            <td class="invoices-amount">
+                                <div class="invoices-amount-main">18 504,60 SEK</div>
+                            </td>
+                            <td class="invoices-payment-status">
+                                <span class="invoices-status-chip invoices-payment-status-chip paid" aria-label="Paid 2024-02-15">Paid</span>
+                            </td>
+                            <td class="invoices-order-status">
+                                <span class="invoices-status-chip invoices-order-status-chip delivered">Delivered</span>
+                            </td>
+                            <td class="invoices-actions">
+                                <div class="invoices-action-buttons">
+                                    <button class="invoices-action-btn" onclick="viewInvoice('F-240001')" title="View Invoice">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <button class="invoices-action-btn" onclick="downloadPDF('F-240001')" title="Download PDF">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7,10 12,15 17,10"/>
+                                            <line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Invoice Row 4 - Credit Note -->
+                        <tr class="invoice-row credit">
+                            <td class="invoices-invoice-number">
+                                <a href="invoice.html" class="invoices-invoice-link">F-240004</a>
+                            </td>
+                            <td class="invoices-order">
+                                <a href="order-details.html" class="invoices-order-link">ORD-2024-004</a>
+                            </td>
+                            <td class="invoices-invoice-date">2024-01-30</td>
+                            <td class="invoices-due-date">
+                                <div class="invoices-due-date-main">—</div>
+                            </td>
+                            <td class="invoices-amount">
+                                <div class="invoices-amount-main">-2 500,00 SEK</div>
+                            </td>
+                            <td class="invoices-payment-status">
+                                <span class="invoices-status-chip invoices-payment-status-chip paid" aria-label="Paid 2024-02-15">Paid</span>
+                            </td>
+                            <td class="invoices-order-status">
+                                <span class="invoices-status-chip invoices-order-status-chip delivered">Delivered</span>
+                            </td>
+                            <td class="invoices-actions">
+                                <div class="invoices-action-buttons">
+                                    <button class="invoices-action-btn" onclick="viewInvoice('F-240004')" title="View Invoice">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+                                    <button class="invoices-action-btn" onclick="downloadPDF('F-240004')" title="Download PDF">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7,10 12,15 17,10"/>
+                                            <line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="invoices-pagination">
+                <button class="invoices-pagination-btn" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6l6-6"/>
+                    </svg>
+                    Previous
+                </button>
+                <div class="invoices-pagination-pages">
+                    <button class="invoices-pagination-page active">1</button>
+                    <button class="invoices-pagination-page">2</button>
+                    <button class="invoices-pagination-page">3</button>
+                </div>
+                <button class="invoices-pagination-btn">
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6l-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('header.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const headerContainer = document.getElementById('header-container');
+                    if (headerContainer) {
+                        headerContainer.innerHTML = data;
+                        // Apply fixed positioning to the header
+                        const header = document.querySelector('.header');
+                        if (header) {
+                            header.style.setProperty('position', 'fixed', 'important');
+                            header.style.setProperty('top', '0', 'important');
+                            header.style.setProperty('left', '0', 'important');
+                            header.style.setProperty('right', '0', 'important');
+                            header.style.setProperty('z-index', '1000', 'important');
+                            header.style.setProperty('width', '100%', 'important');
+                        }
+                        // Initialize header functionality after content is loaded
+                        initializeHeader();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+
+            // Load footer
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+
+            // Initialize smooth dropdowns
+            document.querySelectorAll('.smooth-dropdown').forEach(dropdown => new SmoothDropdown(dropdown));
+        });
+
+        // Smooth Dropdown Component
+        class SmoothDropdown {
+            constructor(element) {
+                this.dropdown = element;
+                this.trigger = this.dropdown.querySelector('.smooth-dropdown-trigger');
+                this.content = this.dropdown.querySelector('.smooth-dropdown-content');
+                this.items = this.content.querySelectorAll('.smooth-dropdown-item');
+                this.isOpen = false;
+                
+                this.onResize = this.calculatePosition.bind(this);
+                this.init();
+            }
+            
+            init() {
+                this.trigger.setAttribute('aria-haspopup', 'true');
+                this.trigger.setAttribute('aria-expanded', 'false');
+                this.trigger.setAttribute('aria-controls', this.content.id || 'smooth-dropdown-content');
+
+                this.trigger.addEventListener('click', (e) => { e.preventDefault(); this.toggle(); });
+                
+                document.addEventListener('click', (e) => {
+                    if (this.isOpen && !this.dropdown.contains(e.target)) {
+                        this.close();
+                    }
+                });
+                
+                this.dropdown.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') { this.close(); this.trigger.focus(); }
+                });
+                
+                this.trigger.addEventListener('keydown', (e) => {
+                    if ((e.key === 'Enter' || e.key === ' ') && !this.isOpen) { e.preventDefault(); this.open(); this.focusFirstItem(); }
+                    if (e.key === 'ArrowDown' && !this.isOpen) { e.preventDefault(); this.open(); this.focusFirstItem(); }
+                });
+                
+                this.items.forEach((item, index) => {
+                    item.addEventListener('click', () => this.handleItemClick(item));
+                    item.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.handleItemClick(item); }
+                        else if (e.key === 'ArrowDown') { e.preventDefault(); (this.items[index + 1] || this.items[0]).focus(); }
+                        else if (e.key === 'ArrowUp') { e.preventDefault(); (this.items[index - 1] || this.items[this.items.length - 1]).focus(); }
+                    });
+                });
+            }
+            
+            toggle() { this.isOpen ? this.close() : this.open(); }
+            
+            open() {
+                if (this.isOpen) return;
+                this.isOpen = true;
+                this.calculatePosition();
+                this.trigger.setAttribute('data-state', 'open');
+                this.trigger.setAttribute('aria-expanded', 'true');
+                this.content.classList.add('open');
+                window.addEventListener('resize', this.onResize);
+            }
+            
+            close() {
+                if (!this.isOpen) return;
+                this.isOpen = false;
+                this.trigger.setAttribute('data-state', 'closed');
+                this.trigger.setAttribute('aria-expanded', 'false');
+                this.content.classList.remove('open');
+                window.removeEventListener('resize', this.onResize);
+            }
+
+            calculatePosition() {
+                this.content.classList.remove('opens-top', 'opens-bottom', 'aligns-left', 'aligns-right');
+
+                const triggerRect = this.trigger.getBoundingClientRect();
+                const contentHeight = this.content.offsetHeight;
+                const contentWidth = this.content.offsetWidth;
+                const margin = 8;
+                
+                const viewportRect = {
+                    top: 0,
+                    right: window.innerWidth,
+                    bottom: window.innerHeight,
+                    left: 0
+                };
+
+                // Vertical Positioning
+                const spaceBelow = viewportRect.bottom - triggerRect.bottom - margin;
+                const spaceAbove = triggerRect.top - viewportRect.top - margin;
+                
+                if (spaceBelow < contentHeight && spaceAbove > spaceBelow) {
+                    this.content.classList.add('opens-top');
+                } else {
+                    this.content.classList.add('opens-bottom');
+                }
+
+                // Horizontal Positioning
+                const spaceRight = viewportRect.right - triggerRect.left - margin;
+                const spaceLeft = triggerRect.right - viewportRect.left - margin;
+
+                if (spaceRight < contentWidth && spaceLeft > spaceRight) {
+                    this.content.classList.add('aligns-right');
+                } else {
+                    this.content.classList.add('aligns-left');
+                }
+            }
+            
+            handleItemClick(item) {
+                const text = item.textContent.trim();
+                const value = item.dataset.value;
+                
+                // Update trigger text
+                this.trigger.innerHTML = text + this.trigger.querySelector('.smooth-chevron').outerHTML;
+                
+                // Handle filter changes
+                this.handleFilterChange(value);
+                
+                this.close();
+                this.trigger.focus();
+            }
+            
+            focusFirstItem() {
+                if (this.items.length > 0) this.items[0].focus();
+            }
+
+            handleFilterChange(value) {
+                console.log('Filter changed:', value);
+                // Implementation would go here - this would filter the invoice table
+                // based on the selected filter criteria
+            }
+        }
+
+        // Filter functions
+        function clearFilters() {
+            console.log('Clearing all filters');
+            // Implementation would go here
+        }
+
+        function toggleAdvancedFilters() {
+            const advancedFilters = document.getElementById('advanced-filters');
+            const isVisible = advancedFilters.style.display !== 'none';
+            advancedFilters.style.display = isVisible ? 'none' : 'block';
+        }
+
+        // Action functions
+        function viewInvoice(invoiceNumber) {
+            console.log('Viewing invoice:', invoiceNumber);
+            window.location.href = `invoice.html?invoice=${invoiceNumber}`;
+        }
+
+        function downloadPDF(invoiceNumber) {
+            console.log('Downloading PDF for invoice:', invoiceNumber);
+            // Implementation would go here
+        }
+    </script>
+</body>
+</html>

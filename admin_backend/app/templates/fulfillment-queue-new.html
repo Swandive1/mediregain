@@ -1,0 +1,543 @@
+{% extends "base.html" %}
+
+{% block title %}Fulfillment Queue - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Fulfillment Queue</h1>
+    <div class="ds-text-sm ds-text-muted" id="fulfillment-summary">Loading fulfillment queue...</div>
+</div>
+
+<div class="ds-table__toolbar">
+    <div class="ds-table__filter">
+        <div class="ds-field">
+            <label class="ds-field__label" for="search-input">Search</label>
+            <div class="ds-search">
+                <div class="ds-search__input">
+                    <svg class="ds-search__icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search fulfillment...">
+                    <button class="ds-search__clear" id="search-clear" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="ds-field">
+            <label class="ds-field__label" for="priority-filter">Priority</label>
+            <select id="priority-filter" class="ds-select">
+                <option value="">All Priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+        
+        <div class="ds-field">
+            <label class="ds-field__label" for="status-filter">Status</label>
+            <select id="status-filter" class="ds-select">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="on-hold">On Hold</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="ds-table__actions">
+        <button class="ds-btn ds-btn--variant-outline ds-btn--color-primary" id="bulk-update-btn">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                    <path d="m15 5 4 4"></path>
+                </svg>
+            </span>
+            Bulk Update
+        </button>
+        <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary" id="process-queue-btn">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                    <path d="M21 3v5h-5"></path>
+                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                    <path d="M3 21v-5h5"></path>
+                </svg>
+            </span>
+            Process Queue
+        </button>
+    </div>
+</div>
+
+<div class="ds-page-content">
+    <div id="loading-indicator" style="text-align: center; padding: 20px; display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-spinner">
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+        </svg>
+        Loading fulfillment queue...
+    </div>
+    
+    <!-- Fulfillment Queue Table -->
+    <div class="ds-table__container">
+        <table id="fulfillment-table" class="ds-table__table ds-table--sticky">
+            <colgroup>
+                <col class="col-select">
+                <col class="col-order">
+                <col class="col-date">
+                <col class="col-customer">
+                <col class="col-platform">
+                <col class="col-type">
+                <col class="col-items">
+                <col class="col-status">
+                <col class="col-expand">
+            </colgroup>
+            <thead class="ds-table__head">
+                <tr class="ds-table__row">
+                    <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" id="select-all-fulfillment" class="ds-checkbox__input">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </th>
+                    <th class="ds-table__cell ds-table__cell--sort">
+                        Order ID
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m18 15-6-6-6 6"></path>
+                        </svg>
+                    </th>
+                    <th class="ds-table__cell">Date</th>
+                    <th class="ds-table__cell">Customer</th>
+                    <th class="ds-table__cell">Platform</th>
+                    <th class="ds-table__cell">Type</th>
+                    <th class="ds-table__cell">Items</th>
+                    <th class="ds-table__cell">Status</th>
+                    <th class="ds-table__cell ds-table__cell--kind-action">Expand</th>
+                </tr>
+            </thead>
+            <tbody class="ds-table__body" id="fulfillment-tbody">
+                <!-- Order #6709 - Expanded -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6709">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6709">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6709</span>
+                    </td>
+                    <td class="ds-table__cell">08/11/2021</td>
+                    <td class="ds-table__cell">Olivia Cooper</td>
+                    <td class="ds-table__cell">
+                        <div class="platform-icon platform-amazon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-type order-type-international">International</span>
+                    </td>
+                    <td class="ds-table__cell">3</td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-warning">
+                            <span class="status-dot"></span>
+                            Pending
+                        </span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6709" data-expanded="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+                
+                <!-- Order #6709 - Product Details (Expanded) -->
+                <tr class="ds-table__row ds-table__row--product-detail show" data-parent-order="6709">
+                    <td class="ds-table__cell"></td>
+                    <td class="ds-table__cell" colspan="8">
+                        <div class="product-details-container">
+                            <div class="product-detail-row">
+                                <div class="product-image">
+                                    <img src="/static/images/placeholders/placeholder1.jpg" alt="Product" class="product-thumb">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name">Della Gao Laptop Backpack 15.6 Inch</div>
+                                    <div class="product-pn">PN-756760</div>
+                                </div>
+                                <div class="product-quantity">1</div>
+                                <div class="product-bin">C011-034</div>
+                                <div class="product-vendor">LEVENTA</div>
+                                <div class="product-stock">53</div>
+                            </div>
+                            
+                            <div class="product-detail-row">
+                                <div class="product-image">
+                                    <img src="/static/images/placeholders/placeholder2.jpg" alt="Product" class="product-thumb">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name">Emsa Travel Mug Light Thermo</div>
+                                    <div class="product-pn">AS-765776</div>
+                                </div>
+                                <div class="product-quantity">1</div>
+                                <div class="product-bin">C003-017</div>
+                                <div class="product-vendor">RUDIP</div>
+                                <div class="product-stock">210</div>
+                            </div>
+                            
+                            <div class="product-detail-row">
+                                <div class="product-image">
+                                    <img src="/static/images/placeholders/placeholder3.jpg" alt="Product" class="product-thumb">
+                                </div>
+                                <div class="product-info">
+                                    <div class="product-name">Doqaus Bluetooth Over Ear Headphones</div>
+                                    <div class="product-pn">DC-787588</div>
+                                </div>
+                                <div class="product-quantity">2</div>
+                                <div class="product-bin">C026-005</div>
+                                <div class="product-vendor">MIOIO</div>
+                                <div class="product-stock">19</div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Order #6708 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6708">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6708">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6708</span>
+                    </td>
+                    <td class="ds-table__cell">08/11/2021</td>
+                    <td class="ds-table__cell">Kevin Parsons</td>
+                    <td class="ds-table__cell">
+                        <div class="platform-icon platform-etsy">
+                            <span>Etsy</span>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-type order-type-domestic">Domestic</span>
+                    </td>
+                    <td class="ds-table__cell">5</td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-success">
+                            <span class="status-dot"></span>
+                            Fulfilled
+                        </span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6708" data-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Order #6707 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6707">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6707">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6707</span>
+                    </td>
+                    <td class="ds-table__cell">08/11/2021</td>
+                    <td class="ds-table__cell">Stephanie Berry</td>
+                    <td class="ds-table__cell">
+                        <div class="platform-icon platform-shopify">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.337 23.979c-.372 0-.75-.19-.95-.52L12.17 18.7c-.2-.33-.2-.71 0-1.04l2.217-4.759c.2-.33.578-.52.95-.52.372 0 .75.19.95.52l2.217 4.759c.2.33.2.71 0 1.04l-2.217 4.759c-.2.33-.578.52-.95.52z"/>
+                            </svg>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-type order-type-international">International</span>
+                    </td>
+                    <td class="ds-table__cell">1</td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-danger">
+                            <span class="status-dot"></span>
+                            Unfulfilled
+                        </span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6707" data-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Order #6706 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6706">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6706">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6706</span>
+                    </td>
+                    <td class="ds-table__cell">08/11/2021</td>
+                    <td class="ds-table__cell">Sophie Miller</td>
+                    <td class="ds-table__cell">
+                        <div class="platform-icon platform-shopify">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.337 23.979c-.372 0-.75-.19-.95-.52L12.17 18.7c-.2-.33-.2-.71 0-1.04l2.217-4.759c.2-.33.578-.52.95-.52.372 0 .75.19.95.52l2.217 4.759c.2.33.2.71 0 1.04l-2.217 4.759c-.2.33-.578.52-.95.52z"/>
+                            </svg>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-type order-type-domestic">Domestic</span>
+                    </td>
+                    <td class="ds-table__cell">2</td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-success">
+                            <span class="status-dot"></span>
+                            Fulfilled
+                        </span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6706" data-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Order #6705 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6705">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6705">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6705</span>
+                    </td>
+                    <td class="ds-table__cell">08/11/2021</td>
+                    <td class="ds-table__cell">Frank Reid</td>
+                    <td class="ds-table__cell">
+                        <div class="platform-icon platform-amazon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-type order-type-international">International</span>
+                    </td>
+                    <td class="ds-table__cell">4</td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-warning">
+                            <span class="status-dot"></span>
+                            Pending
+                        </span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6705" data-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Order #6704 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6704">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6704">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6704</span>
+                    </td>
+                    <td class="ds-table__cell">08/11/2021</td>
+                    <td class="ds-table__cell">Joan Ross</td>
+                    <td class="ds-table__cell">
+                        <div class="platform-icon platform-amazon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-type order-type-domestic">Domestic</span>
+                    </td>
+                    <td class="ds-table__cell">1</td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-success">
+                            <span class="status-dot"></span>
+                            Fulfilled
+                        </span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6704" data-expanded="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="ds-table__pagination">
+        <div class="ds-table__pagination-info">
+            <span id="fulfillment-pagination-info">Showing 0 of 0 items</span>
+        </div>
+        <div class="ds-table__pagination-controls">
+            <button class="ds-btn ds-btn--variant-ghost ds-btn--size-sm" id="fulfillment-prev-btn" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Previous
+            </button>
+            <div class="ds-table__pagination-pages" id="fulfillment-pagination-pages">
+                <!-- Page numbers will be generated here -->
+            </div>
+            <button class="ds-btn ds-btn--variant-ghost ds-btn--size-sm" id="fulfillment-next-btn" disabled>
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fulfillment queue page functionality
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Fulfillment queue page loaded');
+    
+    // Initialize expand/collapse functionality
+    initializeExpandCollapse();
+    
+    // Initialize checkbox functionality
+    initializeCheckboxes();
+});
+
+function initializeExpandCollapse() {
+    const expandButtons = document.querySelectorAll('.expand-btn');
+    
+    expandButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const orderId = this.getAttribute('data-order');
+            const isExpanded = this.getAttribute('data-expanded') === 'true';
+            
+            if (isExpanded) {
+                // Collapse the order
+                collapseOrder(orderId);
+                this.setAttribute('data-expanded', 'false');
+                this.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                `;
+            } else {
+                // Expand the order
+                expandOrder(orderId);
+                this.setAttribute('data-expanded', 'true');
+                this.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                `;
+            }
+        });
+    });
+}
+
+function expandOrder(orderId) {
+    // Find the product detail row for this order
+    const productDetailRow = document.querySelector(`tr[data-parent-order="${orderId}"]`);
+    if (productDetailRow) {
+        productDetailRow.style.display = 'table-row';
+    }
+}
+
+function collapseOrder(orderId) {
+    // Find the product detail row for this order
+    const productDetailRow = document.querySelector(`tr[data-parent-order="${orderId}"]`);
+    if (productDetailRow) {
+        productDetailRow.style.display = 'none';
+    }
+}
+
+function initializeCheckboxes() {
+    // Select all checkbox
+    const selectAllCheckbox = document.getElementById('select-all-fulfillment');
+    const orderCheckboxes = document.querySelectorAll('.order-checkbox');
+    
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', function() {
+            const isChecked = this.checked;
+            orderCheckboxes.forEach(checkbox => {
+                checkbox.checked = isChecked;
+            });
+        });
+    }
+    
+    // Individual order checkboxes
+    orderCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            updateSelectAllState();
+        });
+    });
+}
+
+function updateSelectAllState() {
+    const selectAllCheckbox = document.getElementById('select-all-fulfillment');
+    const orderCheckboxes = document.querySelectorAll('.order-checkbox');
+    
+    if (!selectAllCheckbox || orderCheckboxes.length === 0) return;
+    
+    const checkedCount = Array.from(orderCheckboxes).filter(cb => cb.checked).length;
+    const totalCount = orderCheckboxes.length;
+    
+    if (checkedCount === 0) {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = false;
+    } else if (checkedCount === totalCount) {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.indeterminate = false;
+    } else {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = true;
+    }
+}
+</script>
+{% endblock %}
+

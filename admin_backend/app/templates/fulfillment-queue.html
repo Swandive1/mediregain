@@ -1,0 +1,515 @@
+{% extends "base.html" %}
+
+{% block title %}Fulfillment Queue - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Fulfillment Queue</h1>
+    <div class="ds-text-sm ds-text-muted" id="fulfillment-summary">Loading fulfillment queue...</div>
+</div>
+
+<div class="ds-table__toolbar">
+    <div class="ds-table__filter">
+        <div class="ds-field">
+            <label class="ds-field__label" for="search-input">Search</label>
+            <div class="ds-search">
+                <div class="ds-search__input">
+                    <svg class="ds-search__icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search fulfillment...">
+                    <button class="ds-search__clear" id="search-clear" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="ds-field">
+            <label class="ds-field__label" for="priority-filter">Priority</label>
+            <select id="priority-filter" class="ds-select">
+                <option value="">All Priority</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+        
+        <div class="ds-field">
+            <label class="ds-field__label" for="status-filter">Status</label>
+            <select id="status-filter" class="ds-select">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+                <option value="on-hold">On Hold</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="ds-table__actions">
+        <button class="ds-btn ds-btn--variant-outline ds-btn--color-primary" id="bulk-update-btn">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                    <path d="m15 5 4 4"></path>
+                </svg>
+            </span>
+            Bulk Update
+        </button>
+        <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary" id="process-queue-btn">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                    <path d="M21 3v5h-5"></path>
+                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                    <path d="M3 21v-5h5"></path>
+                </svg>
+            </span>
+            Process Queue
+        </button>
+    </div>
+</div>
+
+<div class="ds-page-content">
+    <div id="loading-indicator" style="text-align: center; padding: 20px; display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-spinner">
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+        </svg>
+        Loading fulfillment queue...
+    </div>
+    
+    <!-- Fulfillment Queue Table -->
+    <div class="ds-table__container">
+        <table id="fulfillment-table" class="ds-table__table ds-table--sticky">
+            <colgroup>
+                <col class="col-select">
+                <col class="col-fulfillment-id">
+                <col class="col-order-id">
+                <col class="col-customer">
+                <col class="col-product">
+                <col class="col-quantity">
+                <col class="col-location">
+                <col class="col-shipping">
+                <col class="col-status">
+                <col class="col-priority">
+                <col class="col-timestamps">
+                <col class="col-actions">
+            </colgroup>
+            <thead class="ds-table__head">
+                <tr class="ds-table__row">
+                    <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" id="select-all-fulfillment" class="ds-checkbox__input">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </th>
+                    <th class="ds-table__cell ds-table__cell--sort">
+                        Fulfillment ID
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m18 15-6-6-6 6"></path>
+                        </svg>
+                    </th>
+                    <th class="ds-table__cell">Order ID</th>
+                    <th class="ds-table__cell">Customer</th>
+                    <th class="ds-table__cell">Product</th>
+                    <th class="ds-table__cell">Qty</th>
+                    <th class="ds-table__cell">Location</th>
+                    <th class="ds-table__cell">Shipping</th>
+                    <th class="ds-table__cell">Status</th>
+                    <th class="ds-table__cell">Priority</th>
+                    <th class="ds-table__cell">Timestamps</th>
+                    <th class="ds-table__cell ds-table__cell--kind-action">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="ds-table__body" id="fulfillment-tbody">
+                <!-- Product 1 - Order #6709 -->
+                <tr class="ds-table__row ds-table__row--product" data-fulfillment-id="FUL-001-1">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="fulfillment-checkbox" data-fulfillment="FUL-001-1">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="fulfillment-id">#FUL-001-1</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6709</span>
+                    </td>
+                    <td class="ds-table__cell">Olivia Cooper</td>
+                    <td class="ds-table__cell">
+                        <div class="product-detail-name">Della Gao Laptop Backpack 15.6 Inch</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="quantity">1</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="warehouse">WH-001</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="shipping-method">Express UPS</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-success">
+                                Picked
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-danger">High</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="created-at">08/11/2021</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewFulfillmentDetails('FUL-001-1')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Product 2 - Order #6709 -->
+                <tr class="ds-table__row ds-table__row--product" data-fulfillment-id="FUL-001-2">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="fulfillment-checkbox" data-fulfillment="FUL-001-2">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="fulfillment-id">#FUL-001-2</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6709</span>
+                    </td>
+                    <td class="ds-table__cell">Olivia Cooper</td>
+                    <td class="ds-table__cell">
+                        <div class="product-detail-name">Emsa Travel Mug Light Thermo</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="quantity">1</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="warehouse">WH-001</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="shipping-method">Express UPS</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-warning">
+                                Picking
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-danger">High</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="created-at">08/11/2021</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewFulfillmentDetails('FUL-001-2')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Product 3 - Order #6709 -->
+                <tr class="ds-table__row ds-table__row--product" data-fulfillment-id="FUL-001-3">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="fulfillment-checkbox" data-fulfillment="FUL-001-3">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="fulfillment-id">#FUL-001-3</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6709</span>
+                    </td>
+                    <td class="ds-table__cell">Olivia Cooper</td>
+                    <td class="ds-table__cell">
+                        <div class="product-detail-name">Doqaus Bluetooth Over Ear Headphones</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="quantity">2</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="warehouse">WH-001</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="shipping-method">Express UPS</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-neutral">
+                                Queued
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-danger">High</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="created-at">08/11/2021</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewFulfillmentDetails('FUL-001-3')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Product 4 - Order #6708 -->
+                <tr class="ds-table__row ds-table__row--product" data-fulfillment-id="FUL-002-1">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="fulfillment-checkbox" data-fulfillment="FUL-002-1">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="fulfillment-id">#FUL-002-1</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6708</span>
+                    </td>
+                    <td class="ds-table__cell">Kevin Parsons</td>
+                    <td class="ds-table__cell">
+                        <div class="product-detail-name">Wireless Charging Pad</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="quantity">1</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="warehouse">WH-002</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="shipping-method">Standard FedEx</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-success">
+                                Shipped
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-neutral">Normal</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="created-at">08/11/2021</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewFulfillmentDetails('FUL-002-1')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Product 5 - Order #6708 -->
+                <tr class="ds-table__row ds-table__row--product" data-fulfillment-id="FUL-002-2">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="fulfillment-checkbox" data-fulfillment="FUL-002-2">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="fulfillment-id">#FUL-002-2</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6708</span>
+                    </td>
+                    <td class="ds-table__cell">Kevin Parsons</td>
+                    <td class="ds-table__cell">
+                        <div class="product-detail-name">USB-C Cable 6ft</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="quantity">2</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="warehouse">WH-002</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="shipping-method">Standard FedEx</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-success">
+                                Shipped
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-neutral">Normal</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="created-at">08/11/2021</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewFulfillmentDetails('FUL-002-2')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Product 6 - Order #6707 -->
+                <tr class="ds-table__row ds-table__row--product" data-fulfillment-id="FUL-003-1">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="fulfillment-checkbox" data-fulfillment="FUL-003-1">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="fulfillment-id">#FUL-003-1</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-id">#6707</span>
+                    </td>
+                    <td class="ds-table__cell">Stephanie Berry</td>
+                    <td class="ds-table__cell">
+                        <div class="product-detail-name">Bluetooth Speaker</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="quantity">1</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="warehouse">WH-001</div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="shipping-method">Express DHL</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-danger">
+                                Cancelled
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="ds-badge ds-badge--color-danger">High</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="created-at">08/11/2021</div>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewFulfillmentDetails('FUL-003-1')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="ds-table__pagination">
+        <div class="ds-table__pagination-info">
+            <span id="fulfillment-pagination-info">Showing 0 of 0 items</span>
+        </div>
+        <div class="ds-table__pagination-controls">
+            <button class="ds-btn ds-btn--variant-ghost ds-btn--size-sm" id="fulfillment-prev-btn" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Previous
+            </button>
+            <div class="ds-table__pagination-pages" id="fulfillment-pagination-pages">
+                <!-- Page numbers will be generated here -->
+            </div>
+            <button class="ds-btn ds-btn--variant-ghost ds-btn--size-sm" id="fulfillment-next-btn" disabled>
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fulfillment queue page functionality
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Fulfillment queue page loaded');
+    
+    // Initialize checkbox functionality
+    initializeCheckboxes();
+});
+
+function viewFulfillmentDetails(fulfillmentId) {
+    // Navigate to the fulfillment details page
+    window.location.href = `/fulfillment-details/${fulfillmentId}`;
+}
+
+function initializeCheckboxes() {
+    // Select all checkbox
+    const selectAllCheckbox = document.getElementById('select-all-fulfillment');
+    const fulfillmentCheckboxes = document.querySelectorAll('.fulfillment-checkbox');
+    
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', function() {
+            const isChecked = this.checked;
+            fulfillmentCheckboxes.forEach(checkbox => {
+                checkbox.checked = isChecked;
+            });
+        });
+    }
+    
+    // Individual fulfillment checkboxes
+    fulfillmentCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            updateSelectAllState();
+        });
+    });
+}
+
+function updateSelectAllState() {
+    const selectAllCheckbox = document.getElementById('select-all-fulfillment');
+    const fulfillmentCheckboxes = document.querySelectorAll('.fulfillment-checkbox');
+    
+    if (!selectAllCheckbox || fulfillmentCheckboxes.length === 0) return;
+    
+    const checkedCount = Array.from(fulfillmentCheckboxes).filter(cb => cb.checked).length;
+    const totalCount = fulfillmentCheckboxes.length;
+    
+    if (checkedCount === 0) {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = false;
+    } else if (checkedCount === totalCount) {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.indeterminate = false;
+    } else {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = true;
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,574 @@
+{% extends "base.html" %}
+
+{% block title %}Categories - Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Categories</h1>
+    <div class="ds-text-sm ds-text-muted" id="category-summary">Loading categories...</div>
+</div>
+
+<div class="ds-table__toolbar">
+    <div class="ds-table__filter">
+        <div class="ds-field">
+            <label class="ds-field__label" for="search-input">Search</label>
+            <div class="ds-search">
+                <div class="ds-search__input">
+                    <svg class="ds-search__icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input class="ds-form-control ds-input" type="text" id="search-input" placeholder="Search...">
+                    <button class="ds-search__clear" id="search-clear" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="ds-field">
+            <label class="ds-field__label" for="level-filter">Level</label>
+            <select id="level-filter" class="ds-form-control ds-select">
+                <option value="">All Levels</option>
+                <option value="0">Root Categories</option>
+                <option value="1">Level 1</option>
+                <option value="2">Level 2</option>
+                <option value="3">Level 3</option>
+            </select>
+        </div>
+        
+        <div class="ds-field">
+            <label class="ds-field__label" for="parent-filter">Parent Category</label>
+            <select id="parent-filter" class="ds-form-control ds-select">
+                <option value="">All Parents</option>
+                <!-- Will be populated dynamically -->
+            </select>
+        </div>
+    </div>
+
+    <div class="ds-table__actions">
+        <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary" id="add-category-btn" onclick="openAddCategoryModal()">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </span>
+            Add Category
+        </button>
+    </div>
+</div>
+
+<div class="ds-page-content">
+    <div id="loading-indicator" style="text-align: center; padding: 20px; display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-spinner">
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+        </svg> Loading categories...
+    </div>
+
+    <!-- Categories Table -->
+    <div class="ds-table__container">
+        <table class="ds-table__table ds-table--layout-categories ds-table--variant-sticky-header">
+            <colgroup>
+                <col class="ds-table__col--select">
+                <col class="ds-table__col--description">
+                <col class="ds-table__col--description">
+                <col class="ds-table__col--item">
+                <col class="ds-table__col--description">
+                <col class="ds-table__col--item">
+                <col class="ds-table__col--actions">
+            </colgroup>
+            <thead class="ds-table__head">
+                <tr class="ds-table__row">
+                    <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <label class="ds-checkbox">
+                            <input type="checkbox" id="select-all">
+                            <span class="ds-checkbox__box"></span>
+                        </label>
+                    </th>
+                    <th class="ds-table__cell ds-table__cell--header ds-table__sort">
+                        <div>
+                            <span>Name</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                        </div>
+                    </th>
+                    <th class="ds-table__cell ds-table__cell--header">Full Path</th>
+                    <th class="ds-table__cell ds-table__cell--header ds-table__cell--type-numeric">Level</th>
+                    <th class="ds-table__cell ds-table__cell--header">Parent</th>
+                    <th class="ds-table__cell ds-table__cell--header ds-table__cell--type-numeric">Products</th>
+                    <th class="ds-table__cell ds-table__cell--header ds-table__cell--type-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="ds-table__body" id="categories-tbody">
+                <!-- Categories will be loaded here -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ds-table__pagination" id="pagination-footer" style="display: none;">
+        <div class="ds-pagination">
+            <span id="pagination-info">Showing 0 to 0 of 0 Categories</span>
+            <div class="ds-pagination__list" id="pagination-controls">
+                <!-- Pagination controls will be generated here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Category Modal -->
+<div id="category-modal" class="ds-modal">
+    <div class="ds-modal__backdrop" onclick="closeCategoryModal()"></div>
+    <div class="ds-modal__content">
+        <div class="ds-modal__header">
+            <h2 class="ds-modal__title" id="modal-title">Add Category</h2>
+            <button class="ds-modal__close" onclick="closeCategoryModal()">
+                <svg class="ds-modal__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="ds-modal__body">
+            <form id="category-form">
+                <div class="ds-field">
+                    <label class="ds-field__label" for="category-name">Category Name</label>
+                    <input class="ds-form-control ds-input" type="text" id="category-name" name="name" placeholder="Enter category name" required>
+                </div>
+                <div class="ds-field">
+                    <label class="ds-field__label" for="parent-category">Parent Category</label>
+                    <select class="ds-form-control ds-select" id="parent-category" name="parent_id">
+                        <option value="">No Parent (Root Category)</option>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="ds-modal__footer">
+            <button type="button" class="ds-btn ds-btn--variant-outline ds-btn--color-neutral" onclick="closeCategoryModal()">Cancel</button>
+            <button type="button" class="ds-btn ds-btn--variant-solid ds-btn--color-primary" onclick="saveCategory()">Save Category</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadCategories();
+    loadParentCategories();
+    setupEventListeners();
+    
+});
+
+let currentPage = 1;
+let totalPages = 1;
+let categories = [];
+let filteredCategories = [];
+let isEditMode = false;
+let editingCategoryId = null;
+
+function setupEventListeners() {
+    // Search functionality
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    
+    searchInput.addEventListener('input', function(e) {
+        handleSearch(e);
+        // Show/hide clear button
+        if (e.target.value.trim()) {
+            searchClear.style.display = 'block';
+        } else {
+            searchClear.style.display = 'none';
+        }
+    });
+    
+    searchClear.addEventListener('click', clearSearch);
+    
+    // Filter functionality
+    document.getElementById('level-filter').addEventListener('change', handleFilter);
+    document.getElementById('parent-filter').addEventListener('change', handleFilter);
+    
+    // Select all checkbox
+    document.getElementById('select-all').addEventListener('change', handleSelectAll);
+}
+
+function loadCategories() {
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const table = document.querySelector('.ds-table--layout-categories');
+    
+    loadingIndicator.style.display = 'block';
+    table.style.display = 'none';
+    
+    fetch('/api/categories/')
+        .then(response => response.json())
+        .then(data => {
+            categories = data;
+            filteredCategories = [...categories];
+            updateCategorySummary();
+            renderCategories();
+            updatePagination();
+        })
+        .catch(error => {
+            console.error('Error loading categories:', error);
+            showError('Failed to load categories');
+        })
+        .finally(() => {
+            loadingIndicator.style.display = 'none';
+            table.style.display = 'table';
+        });
+}
+
+function updateCategorySummary() {
+    const summary = document.getElementById('category-summary');
+    const total = categories.length;
+    const filtered = filteredCategories.length;
+    
+    if (filtered === total) {
+        summary.textContent = `${total} categories`;
+    } else {
+        summary.textContent = `${filtered} of ${total} categories`;
+    }
+}
+
+function loadParentCategories() {
+    fetch('/api/categories/')
+        .then(response => response.json())
+        .then(data => {
+            const parentSelect = document.getElementById('parent-filter');
+            const modalParentSelect = document.getElementById('parent-category');
+            
+            // Clear existing options
+            parentSelect.innerHTML = '<option value="">All Parents</option>';
+            modalParentSelect.innerHTML = '<option value="">No Parent (Root Category)</option>';
+            
+            data.forEach(category => {
+                const option1 = document.createElement('option');
+                option1.value = category.id;
+                option1.textContent = category.full_path;
+                parentSelect.appendChild(option1);
+                
+                const option2 = document.createElement('option');
+                option2.value = category.id;
+                option2.textContent = category.full_path;
+                modalParentSelect.appendChild(option2);
+            });
+        })
+        .catch(error => console.error('Error loading parent categories:', error));
+}
+
+function renderCategories() {
+    const tbody = document.getElementById('categories-tbody');
+    const startIndex = (currentPage - 1) * 20;
+    const endIndex = Math.min(startIndex + 20, filteredCategories.length);
+    const pageCategories = filteredCategories.slice(startIndex, endIndex);
+    
+    tbody.innerHTML = '';
+    
+    pageCategories.forEach(category => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                <label class="ds-checkbox">
+                    <input type="checkbox" class="row-checkbox" data-id="${category.id}">
+                    <span class="ds-checkbox__box"></span>
+                </label>
+            </td>
+            <td class="ds-table__cell">
+                <div>
+                    ${escapeHtml(category.name)}
+                </div>
+            </td>
+            <td class="ds-table__cell">${escapeHtml(category.full_path)}</td>
+            <td class="ds-table__cell ds-table__cell--type-numeric">${category.level || 0}</td>
+            <td class="ds-table__cell">${category.parent ? escapeHtml(category.parent) : 'Root'}</td>
+            <td class="ds-table__cell ds-table__cell--type-numeric">${category.products_count || 0}</td>
+            <td class="ds-table__cell ds-table__cell--type-actions">
+                <div class="ds-table__actions">
+                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" onclick="addSubCategory(${category.id})" title="Add Sub-category">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M12 5l0 14" />
+                            <path d="M5 12l14 0" />
+                        </svg>
+                    </button>
+                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" onclick="editCategory(${category.id})" title="Edit">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" />
+                            <path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" />
+                            <path d="M16 5l3 3" />
+                        </svg>
+                    </button>
+                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" onclick="deleteCategory(${category.id})" title="Delete">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3,6 5,6 21,6"></polyline>
+                            <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(row);
+    });
+    
+    // Add event listeners to individual checkboxes
+    const rowCheckboxes = tbody.querySelectorAll('.row-checkbox');
+    rowCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', () => {
+            checkbox.closest('tr').classList.toggle('ds-table__row--state-selected', checkbox.checked);
+            updateSelectAllCheckboxState();
+        });
+    });
+    
+    // Update select all checkbox state
+    updateSelectAllCheckboxState();
+}
+
+function handleSearch(event) {
+    const searchTerm = event.target.value.toLowerCase();
+    filteredCategories = categories.filter(category => 
+        category.name.toLowerCase().includes(searchTerm) ||
+        category.full_path.toLowerCase().includes(searchTerm)
+    );
+    currentPage = 1;
+    updateCategorySummary();
+    renderCategories();
+    updatePagination();
+}
+
+function handleFilter() {
+    const levelFilter = document.getElementById('level-filter').value;
+    const parentFilter = document.getElementById('parent-filter').value;
+    
+    filteredCategories = categories.filter(category => {
+        const levelMatch = !levelFilter || category.level == levelFilter;
+        const parentMatch = !parentFilter || category.parent_id == parentFilter;
+        return levelMatch && parentMatch;
+    });
+    
+    currentPage = 1;
+    updateCategorySummary();
+    renderCategories();
+    updatePagination();
+}
+
+function updatePagination() {
+    const paginationInfo = document.getElementById('pagination-info');
+    const paginationControls = document.getElementById('pagination-controls');
+    const paginationFooter = document.getElementById('pagination-footer');
+    
+    totalPages = Math.ceil(filteredCategories.length / 20);
+    
+    paginationInfo.textContent = `Showing ${(currentPage - 1) * 20 + 1} to ${Math.min(currentPage * 20, filteredCategories.length)} of ${filteredCategories.length} Categories`;
+    paginationControls.innerHTML = '';
+    
+    if (totalPages <= 1) {
+        paginationFooter.style.display = 'none';
+        return;
+    }
+    
+    paginationFooter.style.display = 'flex';
+    
+    // Previous button
+    if (currentPage > 1) {
+        const prevBtn = document.createElement('a');
+        prevBtn.href = '#';
+        prevBtn.innerHTML = '&laquo; Prev';
+        prevBtn.addEventListener('click', (e) => { e.preventDefault(); changePage(currentPage - 1); });
+        paginationControls.appendChild(prevBtn);
+    }
+    
+    // Page numbers
+    const startPage = Math.max(1, currentPage - 2);
+    const endPage = Math.min(totalPages, currentPage + 2);
+    
+    for (let i = startPage; i <= endPage; i++) {
+        const pageBtn = document.createElement('a');
+        pageBtn.href = '#';
+        pageBtn.textContent = i;
+        if (i === currentPage) pageBtn.classList.add('active');
+        pageBtn.addEventListener('click', (e) => { e.preventDefault(); changePage(i); });
+        paginationControls.appendChild(pageBtn);
+    }
+    
+    // Next button
+    if (currentPage < totalPages) {
+        const nextBtn = document.createElement('a');
+        nextBtn.href = '#';
+        nextBtn.innerHTML = 'Next &raquo;';
+        nextBtn.addEventListener('click', (e) => { e.preventDefault(); changePage(currentPage + 1); });
+        paginationControls.appendChild(nextBtn);
+    }
+}
+
+function changePage(page) {
+    if (page >= 1 && page <= totalPages) {
+        currentPage = page;
+        renderCategories();
+        updatePagination();
+    }
+}
+
+function clearSearch() {
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    
+    searchInput.value = '';
+    searchClear.style.display = 'none';
+    filteredCategories = [...categories];
+    currentPage = 1;
+    updateCategorySummary();
+    renderCategories();
+    updatePagination();
+}
+
+function handleSelectAll(event) {
+    const checkboxes = document.querySelectorAll('.row-checkbox');
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = event.target.checked;
+        checkbox.closest('tr').classList.toggle('ds-table__row--state-selected', checkbox.checked);
+    });
+}
+
+function updateSelectAllCheckboxState() {
+    const selectAllCheckbox = document.getElementById('select-all');
+    const rowCheckboxes = document.querySelectorAll('.row-checkbox');
+    const checkedCount = document.querySelectorAll('.row-checkbox:checked').length;
+    
+    if (rowCheckboxes.length === 0 || checkedCount === 0) {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = false;
+    } else if (checkedCount === rowCheckboxes.length) {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.indeterminate = false;
+    } else {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = true;
+    }
+}
+
+function openAddCategoryModal() {
+    isEditMode = false;
+    editingCategoryId = null;
+    document.getElementById('modal-title').textContent = 'Add Category';
+    document.getElementById('category-form').reset();
+    document.getElementById('category-modal').classList.add('show');
+}
+
+function addSubCategory(parentId) {
+    const parentCategory = categories.find(cat => cat.id === parentId);
+    if (!parentCategory) return;
+    
+    isEditMode = false;
+    editingCategoryId = null;
+    document.getElementById('modal-title').textContent = `Add Sub-category under "${parentCategory.name}"`;
+    document.getElementById('category-form').reset();
+    document.getElementById('parent-category').value = parentId;
+    document.getElementById('category-modal').classList.add('show');
+}
+
+function editCategory(categoryId) {
+    const category = categories.find(cat => cat.id === categoryId);
+    if (!category) return;
+    
+    isEditMode = true;
+    editingCategoryId = categoryId;
+    document.getElementById('modal-title').textContent = 'Edit Category';
+    document.getElementById('category-name').value = category.name;
+    document.getElementById('parent-category').value = category.parent_id || '';
+    document.getElementById('category-modal').classList.add('show');
+}
+
+function closeCategoryModal() {
+    document.getElementById('category-modal').classList.remove('show');
+}
+
+function saveCategory() {
+    const formData = {
+        name: document.getElementById('category-name').value,
+        parent_id: document.getElementById('parent-category').value || null
+    };
+    
+    if (!formData.name.trim()) {
+        showError('Category name is required');
+        return;
+    }
+    
+    const url = isEditMode ? `/api/categories/${editingCategoryId}` : '/api/categories';
+    const method = isEditMode ? 'PUT' : 'POST';
+    
+    fetch(url, {
+        method: method,
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            closeCategoryModal();
+            loadCategories();
+            showSuccess(isEditMode ? 'Category updated successfully' : 'Category created successfully');
+        } else {
+            showError(data.error || 'Failed to save category');
+        }
+    })
+    .catch(error => {
+        console.error('Error saving category:', error);
+        showError('Failed to save category');
+    });
+}
+
+function deleteCategory(categoryId) {
+    if (!confirm('Are you sure you want to delete this category? This action cannot be undone.')) {
+        return;
+    }
+    
+    fetch(`/api/categories/${categoryId}`, {
+        method: 'DELETE'
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            loadCategories();
+            showSuccess('Category deleted successfully');
+        } else {
+            showError(data.error || 'Failed to delete category');
+        }
+    })
+    .catch(error => {
+        console.error('Error deleting category:', error);
+        showError('Failed to delete category');
+    });
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+
+function showSuccess(message) {
+    // You can implement a toast notification here
+    alert(message);
+}
+
+function showError(message) {
+    // You can implement a toast notification here
+    alert(message);
+}
+</script>
+{% endblock %}

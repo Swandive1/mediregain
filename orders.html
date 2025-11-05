@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="orders-page">
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                <div class="breadcrumb-item">
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item current">
+                    Orders
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Mina Beställningar</h1>
+                <p class="page-subtitle">Hantera dina fakturor och beställningar</p>
+            </div>
+
+
+            <!-- Sorting and Bulk Actions -->
+            <div class="bulk-actions">
+                <div class="bulk-actions-left">
+                    <div class="sorting-container">
+                        <div class="smooth-dropdown">
+                            <button class="smooth-dropdown-trigger" type="button">
+                                Importance
+                                <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                            <div class="smooth-dropdown-content">
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="needs-attention">Importance</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="due-date">Due date</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="total-amount">Total amount</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="po-number">PO number</div>
+                                <div class="smooth-dropdown-item" tabindex="0" data-value="latest-update">Latest update</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bulk-actions-right">
+                    <div class="bulk-actions-dropdown">
+                        <button class="bulk-actions-toggle" onclick="toggleBulkActions(this)">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                                <path d="M12 19m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                                <path d="M12 5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                            </svg>
+                        </button>
+                        <div class="bulk-actions-menu" id="bulk-actions-menu">
+                            <button class="bulk-action-item" onclick="downloadInvoicesZip()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7,10 12,15 17,10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                Download Invoices (ZIP)
+                            </button>
+                            <button class="bulk-action-item" onclick="exportOrdersCSV()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                                Export Orders CSV
+                            </button>
+                            <button class="bulk-action-item" onclick="exportLineItemsCSV()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                    <polyline points="10,9 9,9 8,9"/>
+                                </svg>
+                                Export Line Items CSV
+                            </button>
+                            <button class="bulk-action-item" onclick="printPackingSlips()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6,9 6,2 18,2 18,9"/>
+                                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                                    <rect x="6" y="14" width="12" height="8"/>
+                                </svg>
+                                Print Packing Slips
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="search-filters">
+                <div class="orders-search-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search by invoice number, order, or PO...">
+                </div>
+                <div class="filter-dropdowns">
+                    <div class="smooth-dropdown">
+                        <button class="smooth-dropdown-trigger" type="button">
+                            All Status
+                            <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="smooth-dropdown-content">
+                            <div class="smooth-dropdown-item" tabindex="0">All Statuses</div>
+                            <div class="smooth-dropdown-item" tabindex="0">Delivered</div>
+                            <div class="smooth-dropdown-item" tabindex="0">Preparing Shipment</div>
+                            <div class="smooth-dropdown-item" tabindex="0">Partially Delivered</div>
+                            <div class="smooth-dropdown-item" tabindex="0">Processing</div>
+                        </div>
+                    </div>
+                    <div class="smooth-dropdown">
+                        <button class="smooth-dropdown-trigger" type="button">
+                            All Time
+                            <svg class="smooth-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="smooth-dropdown-content">
+                            <div class="smooth-dropdown-item" tabindex="0">All Time</div>
+                            <div class="smooth-dropdown-item" tabindex="0">This Month</div>
+                            <div class="smooth-dropdown-item" tabindex="0">Last 3 Months</div>
+                            <div class="smooth-dropdown-item" tabindex="0">This Year</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices List -->
+            <div class="invoices-list">
+                <!-- Invoice 1 - Paid -->
+                <div class="invoice-card">
+                    <div class="invoice-header">
+                        <div class="invoice-identifier">
+                            <h3 class="invoice-number">Order: ORD-2024-001 - PO: PO-2024-123</h3>
+                            <div class="invoice-references">
+                                <div class="reference-left">
+                                    <div class="reference-line">Invoice: F-240001</div>
+                                    <div class="reference-line">Ref: Dr. Erik Lindqvist</div>
+                                    <div class="reference-line">PO: PO-2024-123</div>
+                                    <div class="reference-line customer-note">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66L9.64 16.2a2 2 0 0 1-2.83-2.83l8.49-8.49"/>
+                                        </svg>
+                                        <span class="note-text">"Please deliver to back entrance - main door under construction"</span>
+                                    </div>
+                                </div>
+                                <div class="reference-right">
+                                    <div class="amount-value">18 504,60 kr</div>
+                                    <div class="amount-breakdown">15 440,50 kr exkl. moms + 3 064,10 kr moms</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invoice-status">
+                            <span class="order-status-badge payment-status paid">
+                                Paid
+                            </span>
+                            <span class="order-status-badge fulfillment-status delivered">
+                                Delivered
+                            </span>
+                        </div>
+                    </div>
+                    <div class="invoice-dates">
+                        <div class="date-item">
+                            <span class="date-label">Invoice Date</span>
+                            <span class="date-value">2024-01-18</span>
+                        </div>
+                        <div class="date-item">
+                            <span class="date-label">Due Date</span>
+                            <span class="date-value">2024-02-17</span>
+                        </div>
+                        <div class="date-item">
+                            <span class="date-label">Paid Date</span>
+                            <span class="date-value paid-date">2024-02-15</span>
+                        </div>
+                    </div>
+                    <div class="invoice-items">
+                        <div class="invoice-item">
+                            <span class="item-quantity">2 x</span>
+                            <span class="item-name">Surgical Gloves - Latex Free (Box of 100)</span>
+                            <span class="item-price">2 041,67 kr exkl. moms</span>
+                        </div>
+                        <div class="invoice-item">
+                            <span class="item-quantity">3 x</span>
+                            <span class="item-name">Disposable Syringes 10ml (Pack of 50)</span>
+                            <span class="item-price">1 575,00 kr exkl. moms</span>
+                        </div>
+                        <div class="invoice-item expandable-item" style="display: none;">
+                            <span class="item-quantity">1 x</span>
+                            <span class="item-name">Medical Gauze Pads 10x10cm (Box of 200)</span>
+                            <span class="item-price">2 666,67 kr exkl. moms</span>
+                        </div>
+                        <div class="expand-toggle">
+                            <button class="expand-btn" onclick="toggleItems(this)">
+                                <span class="expand-text">+1 more</span>
+                                <span class="collapse-text" style="display: none;">- Show less</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="invoice-actions">
+                        <a href="order-details.html" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            View Details
+                        </a>
+                        <a href="invoice.html" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                                <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+                                <path d="M12 17v1m0 -8v1" />
+                            </svg>
+                            View Invoice
+                        </a>
+                        <button class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Invoice 2 - Due Soon -->
+                <div class="invoice-card">
+                    <div class="invoice-header">
+                        <div class="invoice-identifier">
+                            <h3 class="invoice-number">Order: ORD-2024-002 - PO: PO-2024-456</h3>
+                            <div class="invoice-references">
+                                <div class="reference-left">
+                                    <div class="reference-line">Invoice: F-240002</div>
+                                    <div class="reference-line">Ref: Dr. Anna Svensson</div>
+                                    <div class="reference-line">PO: PO-2024-456</div>
+                                </div>
+                                <div class="reference-right">
+                                    <div class="amount-value">7 350,30 kr</div>
+                                    <div class="amount-breakdown">6 125,25 kr exkl. moms + 1 225,05 kr moms</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invoice-status">
+                            <span class="order-status-badge payment-status due-soon">
+                                Due in 5 days
+                            </span>
+                            <span class="order-status-badge fulfillment-status preparing">
+                                Preparing
+                            </span>
+                            <span class="order-status-badge eta-status">
+                                Next ETA: 2024-03-02
+                            </span>
+                        </div>
+                    </div>
+                    <div class="invoice-dates">
+                        <div class="date-item">
+                            <span class="date-label">Invoice Date</span>
+                            <span class="date-value">2024-01-22</span>
+                        </div>
+                        <div class="date-item">
+                            <span class="date-label">Due Date</span>
+                            <span class="date-value">2024-02-21</span>
+                        </div>
+                        <div class="date-item">
+                            <span class="date-label">Days Until Due</span>
+                            <span class="date-value due-soon">5 days</span>
+                        </div>
+                    </div>
+                    <div class="invoice-items">
+                        <div class="invoice-item">
+                            <span class="item-quantity">4 x</span>
+                            <span class="item-name">Surgical Scissors (Straight, 14cm)</span>
+                            <span class="item-price">1 000,00 kr exkl. moms</span>
+                        </div>
+                        <div class="invoice-item">
+                            <span class="item-quantity">2 x</span>
+                            <span class="item-name">Forceps Hemostatic (12.5cm)</span>
+                            <span class="item-price">708,33 kr exkl. moms</span>
+                        </div>
+                        <div class="invoice-item expandable-item" style="display: none;">
+                            <span class="item-quantity">5 x</span>
+                            <span class="item-name">Suture Needles (Pack of 24)</span>
+                            <span class="item-price">1 250,00 kr exkl. moms</span>
+                        </div>
+                        <div class="expand-toggle">
+                            <button class="expand-btn" onclick="toggleItems(this)">
+                                <span class="expand-text">+1 more</span>
+                                <span class="collapse-text" style="display: none;">- Show less</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="invoice-actions">
+                        <a href="order-details.html" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            View Details
+                        </a>
+                        <a href="invoice.html" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                                <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+                                <path d="M12 17v1m0 -8v1" />
+                            </svg>
+                            View Invoice
+                        </a>
+                        <button class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Invoice 3 - Overdue -->
+                <div class="invoice-card">
+                    <div class="invoice-header">
+                        <div class="invoice-identifier">
+                            <h3 class="invoice-number">Order: ORD-2024-003 - PO: PO-2024-789</h3>
+                            <div class="invoice-references">
+                                <div class="reference-left">
+                                    <div class="reference-line">Invoice: F-240003</div>
+                                    <div class="reference-line">Ref: Dr. Maria Johansson</div>
+                                    <div class="reference-line">PO: PO-2024-789</div>
+                                </div>
+                                <div class="reference-right">
+                                    <div class="amount-value">14 760,90 kr</div>
+                                    <div class="amount-breakdown">12 300,75 kr exkl. moms + 2 460,15 kr moms</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invoice-status">
+                            <span class="order-status-badge payment-status overdue">
+                                Payment Overdue
+                            </span>
+                            <span class="order-status-badge fulfillment-status partial">
+                                Partially delivered
+                            </span>
+                            <span class="order-status-badge eta-status">
+                                Next ETA: 2024-03-15
+                            </span>
+                        </div>
+                    </div>
+                    <div class="invoice-dates">
+                        <div class="date-item">
+                            <span class="date-label">Invoice Date</span>
+                            <span class="date-value">2024-01-25</span>
+                        </div>
+                        <div class="date-item">
+                            <span class="date-label">Due Date</span>
+                            <span class="date-value">2024-02-24</span>
+                        </div>
+                        <div class="date-item">
+                            <span class="date-label">Days Overdue</span>
+                            <span class="date-value overdue-date">3 days</span>
+                        </div>
+                    </div>
+                    <div class="alert-banner error">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        Payment is 3 days overdue.
+                    </div>
+                    <div class="invoice-items">
+                        <div class="invoice-item">
+                            <span class="item-quantity">1 x</span>
+                            <span class="item-name">ECG Machine (Portable)</span>
+                            <span class="item-price">7 083,33 kr exkl. moms</span>
+                        </div>
+                        <div class="invoice-item">
+                            <span class="item-quantity">2 x</span>
+                            <span class="item-name">ECG Electrodes (Pack of 50)</span>
+                            <span class="item-price">1 000,00 kr exkl. moms</span>
+                        </div>
+                        <div class="invoice-item expandable-item" style="display: none;">
+                            <span class="item-quantity">3 x</span>
+                            <span class="item-name">Pulse Oximeter (Finger)</span>
+                            <span class="item-price">2 333,33 kr exkl. moms</span>
+                        </div>
+                        <div class="expand-toggle">
+                            <button class="expand-btn" onclick="toggleItems(this)">
+                                <span class="expand-text">+1 more</span>
+                                <span class="collapse-text" style="display: none;">- Show less</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="invoice-actions">
+                        <a href="order-details.html" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                            View Details
+                        </a>
+                        <a href="invoice.html" class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                                <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                                <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+                                <path d="M12 17v1m0 -8v1" />
+                            </svg>
+                            View Invoice
+                        </a>
+                        <button class="btn btn-outline">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="pagination-btn" disabled>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 18l-6-6l6-6"/>
+                    </svg>
+                    Previous
+                </button>
+                <div class="pagination-pages">
+                    <button class="pagination-page active">1</button>
+                    <button class="pagination-page">2</button>
+                    <button class="pagination-page">3</button>
+                </div>
+                <button class="pagination-btn">
+                    Next
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6l-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('header.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const headerContainer = document.getElementById('header-container');
+                    if (headerContainer) {
+                        headerContainer.innerHTML = data;
+                        // Apply fixed positioning to the header
+                        const header = document.querySelector('.header');
+                        if (header) {
+                            header.style.setProperty('position', 'fixed', 'important');
+                            header.style.setProperty('top', '0', 'important');
+                            header.style.setProperty('left', '0', 'important');
+                            header.style.setProperty('right', '0', 'important');
+                            header.style.setProperty('z-index', '1000', 'important');
+                            header.style.setProperty('width', '100%', 'important');
+                        }
+                        // Initialize header functionality after content is loaded
+                        initializeHeader();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+
+            // Load footer
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+        });
+
+        // Expandable items functionality
+        function toggleItems(button) {
+            const itemsContainer = button.closest('.invoice-items');
+            const expandableItems = itemsContainer.querySelectorAll('.expandable-item');
+            const expandText = button.querySelector('.expand-text');
+            const collapseText = button.querySelector('.collapse-text');
+            
+            const isExpanded = expandableItems[0].style.display !== 'none';
+            
+            if (isExpanded) {
+                // Collapse
+                expandableItems.forEach(item => {
+                    item.style.display = 'none';
+                });
+                expandText.style.display = 'inline';
+                collapseText.style.display = 'none';
+            } else {
+                // Expand
+                expandableItems.forEach(item => {
+                    item.style.display = 'flex';
+                });
+                expandText.style.display = 'none';
+                collapseText.style.display = 'inline';
+            }
+        }
+
+        // Bulk action functions
+        function downloadInvoicesZip() {
+            alert('Downloading invoices as ZIP file...');
+            // Implementation would go here
+        }
+
+        function exportOrdersCSV() {
+            alert('Exporting orders to CSV...');
+            // Implementation would go here
+        }
+
+        function exportLineItemsCSV() {
+            alert('Exporting line items to CSV...');
+            // Implementation would go here
+        }
+
+        function printPackingSlips() {
+            alert('Printing packing slips...');
+            // Implementation would go here
+        }
+
+        // Bulk actions dropdown functionality
+        function toggleBulkActions(button) {
+            const menu = document.getElementById('bulk-actions-menu');
+            menu.classList.toggle('show');
+        }
+
+        // Close bulk actions menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('bulk-actions-menu');
+            const button = event.target.closest('.bulk-actions-dropdown');
+            if (!button && menu.classList.contains('show')) {
+                menu.classList.remove('show');
+            }
+        });
+
+        // Smooth Dropdown Component
+        class SmoothDropdown {
+            constructor(element) {
+                this.dropdown = element;
+                this.trigger = this.dropdown.querySelector('.smooth-dropdown-trigger');
+                this.content = this.dropdown.querySelector('.smooth-dropdown-content');
+                this.items = this.content.querySelectorAll('.smooth-dropdown-item');
+                this.isOpen = false;
+                
+                this.onResize = this.calculatePosition.bind(this);
+                this.init();
+            }
+            
+            init() {
+                this.trigger.setAttribute('aria-haspopup', 'true');
+                this.trigger.setAttribute('aria-expanded', 'false');
+                this.trigger.setAttribute('aria-controls', this.content.id || 'smooth-dropdown-content');
+
+                this.trigger.addEventListener('click', (e) => { e.preventDefault(); this.toggle(); });
+                
+                document.addEventListener('click', (e) => {
+                    if (this.isOpen && !this.dropdown.contains(e.target)) {
+                        this.close();
+                    }
+                });
+                
+                this.dropdown.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') { this.close(); this.trigger.focus(); }
+                });
+                
+                this.trigger.addEventListener('keydown', (e) => {
+                    if ((e.key === 'Enter' || e.key === ' ') && !this.isOpen) { e.preventDefault(); this.open(); this.focusFirstItem(); }
+                    if (e.key === 'ArrowDown' && !this.isOpen) { e.preventDefault(); this.open(); this.focusFirstItem(); }
+                });
+                
+                this.items.forEach((item, index) => {
+                    item.addEventListener('click', () => this.handleItemClick(item));
+                    item.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.handleItemClick(item); }
+                        else if (e.key === 'ArrowDown') { e.preventDefault(); (this.items[index + 1] || this.items[0]).focus(); }
+                        else if (e.key === 'ArrowUp') { e.preventDefault(); (this.items[index - 1] || this.items[this.items.length - 1]).focus(); }
+                    });
+                });
+            }
+            
+            toggle() { this.isOpen ? this.close() : this.open(); }
+            
+            open() {
+                if (this.isOpen) return;
+                this.isOpen = true;
+                this.calculatePosition();
+                this.trigger.setAttribute('data-state', 'open');
+                this.trigger.setAttribute('aria-expanded', 'true');
+                this.content.classList.add('open');
+                window.addEventListener('resize', this.onResize);
+            }
+            
+            close() {
+                if (!this.isOpen) return;
+                this.isOpen = false;
+                this.trigger.setAttribute('data-state', 'closed');
+                this.trigger.setAttribute('aria-expanded', 'false');
+                this.content.classList.remove('open');
+                window.removeEventListener('resize', this.onResize);
+            }
+
+            calculatePosition() {
+                this.content.classList.remove('opens-top', 'opens-bottom', 'aligns-left', 'aligns-right');
+
+                const triggerRect = this.trigger.getBoundingClientRect();
+                const contentHeight = this.content.offsetHeight;
+                const contentWidth = this.content.offsetWidth;
+                const margin = 8;
+                
+                const viewportRect = {
+                    top: 0,
+                    right: window.innerWidth,
+                    bottom: window.innerHeight,
+                    left: 0
+                };
+
+                // Vertical Positioning
+                const spaceBelow = viewportRect.bottom - triggerRect.bottom - margin;
+                const spaceAbove = triggerRect.top - viewportRect.top - margin;
+                
+                if (spaceBelow < contentHeight && spaceAbove > spaceBelow) {
+                    this.content.classList.add('opens-top');
+                } else {
+                    this.content.classList.add('opens-bottom');
+                }
+
+                // Horizontal Positioning
+                const spaceRight = viewportRect.right - triggerRect.left - margin;
+                const spaceLeft = triggerRect.right - viewportRect.left - margin;
+
+                if (spaceRight < contentWidth && spaceLeft > spaceRight) {
+                    this.content.classList.add('aligns-right');
+                } else {
+                    this.content.classList.add('aligns-left');
+                }
+            }
+            
+            handleItemClick(item) {
+                const text = item.textContent.trim();
+                const value = item.dataset.value;
+                
+                // Update trigger text
+                this.trigger.innerHTML = text + this.trigger.querySelector('.smooth-chevron').outerHTML;
+                
+                // Handle sorting if this is the sort dropdown
+                if (this.dropdown.closest('.sorting-container')) {
+                    handleSortChange(value);
+                }
+                
+                this.close();
+                this.trigger.focus();
+            }
+            
+            focusFirstItem() {
+                if (this.items.length > 0) this.items[0].focus();
+            }
+        }
+
+        // Initialize smooth dropdowns
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.smooth-dropdown').forEach(dropdown => new SmoothDropdown(dropdown));
+        });
+
+        // Sorting functionality
+        function handleSortChange(sortValue) {
+            console.log('Sorting by:', sortValue);
+            
+            // Implementation would go here - this would reorder the invoice cards
+            // based on the selected sorting criteria
+            switch(sortValue) {
+                case 'needs-attention':
+                    // Sort by: Overdue > Due soon > Paid, then by latest update
+                    break;
+                case 'due-date':
+                    // Sort by due date (ascending)
+                    break;
+                case 'total-amount':
+                    // Sort by total amount (descending)
+                    break;
+                case 'po-number':
+                    // Sort by PO number (ascending)
+                    break;
+                case 'latest-update':
+                    // Sort by latest update (descending)
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

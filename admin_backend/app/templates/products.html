@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+
+{% block title %}Product List - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Product List</h1>
+    <div class="ds-text-sm ds-text-muted" id="product-summary">Loading products...</div>
+</div>
+
+<div class="ds-table__toolbar">
+    <div class="ds-table__filter">
+        <div class="ds-field">
+            <label class="ds-field__label" for="search-input">Search</label>
+            <div class="ds-search">
+                <div class="ds-search__input">
+                    <svg class="ds-search__icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input class="ds-form-control ds-input" type="text" id="search-input" placeholder="Search...">
+                    <div class="ds-search__spinner" id="search-spinner" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ds-spinner">
+                            <line x1="12" y1="2" x2="12" y2="6"></line>
+                            <line x1="12" y1="18" x2="12" y2="22"></line>
+                            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+                            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+                            <line x1="2" y1="12" x2="6" y2="12"></line>
+                            <line x1="18" y1="12" x2="22" y2="12"></line>
+                            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+                            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+                        </svg>
+                    </div>
+                    <button class="ds-search__clear" id="search-clear" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="ds-field">
+            <label class="ds-field__label" for="language-filter">Language</label>
+            <select id="language-filter" class="ds-form-control ds-select">
+                <option value="">All (5867)</option>
+                <option value="sv">Swedish (4800)</option>
+                <option value="dk">Danish (490)</option>
+                <option value="fi">Finnish (577)</option>
+            </select>
+        </div>
+        
+        <div class="ds-field">
+            <label class="ds-field__label" for="category-filter">Category</label>
+            <select id="category-filter" class="ds-form-control ds-select">
+                <option value="">All Categories</option>
+                <!-- Categories will be loaded dynamically -->
+            </select>
+        </div>
+    </div>
+
+    <div class="ds-table__actions">
+        <button class="ds-btn ds-btn--variant-outline ds-btn--color-primary" id="import-btn">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </span>
+            Import
+        </button>
+        <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary" id="add-product-btn" onclick="window.location.href='/add-product'">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </span>
+            Add Product
+        </button>
+    </div>
+</div>
+
+<div class="ds-page-content">
+    <div id="loading-indicator" style="text-align: center; padding: 20px; display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-spinner">
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+        </svg> Loading products...
+    </div>
+    
+    <!-- Products Table -->
+    <div class="ds-table__container">
+        <table class="ds-table__table ds-table--layout-products ds-table--variant-sticky-header">
+            <colgroup>
+                <col class="ds-table__col--select">
+                <col class="ds-table__col--item">
+                <col class="ds-table__col--description">
+                <col class="ds-table__col--description">
+                <col class="ds-table__col--item">
+                <col class="ds-table__col--item">
+                <col class="ds-table__col--item">
+                <col class="ds-table__col--actions">
+            </colgroup>
+            <thead class="ds-table__head">
+                <tr class="ds-table__row">
+                    <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <label class="ds-checkbox">
+                            <input type="checkbox" id="select-all">
+                            <span class="ds-checkbox__box"></span>
+                        </label>
+                    </th>
+                    <th class="ds-table__cell ds-table__cell--header ds-table__sort">
+                        <div>
+                            <span>Article No.</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                        </div>
+                    </th>
+                    <th class="ds-table__cell ds-table__cell--header">Product Info</th>
+                    <th class="ds-table__cell ds-table__cell--header">Category</th>
+                    <th class="ds-table__cell ds-table__cell--header">Language</th>
+                    <th class="ds-table__cell ds-table__cell--header">Created</th>
+                    <th class="ds-table__cell ds-table__cell--header">Updated</th>
+                    <th class="ds-table__cell ds-table__cell--header ds-table__cell--type-actions">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="ds-table__body" id="products-tbody">
+                <!-- Products will be loaded here dynamically -->
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="ds-table__pagination" id="pagination-footer" style="display: none;">
+        <div class="ds-pagination">
+            <span id="pagination-info">Showing 0 to 0 of 0 Products</span>
+            <div class="ds-pagination__list" id="pagination-controls">
+                <!-- Pagination controls will be generated here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const searchSpinner = document.getElementById('search-spinner');
+    const searchIcon = document.querySelector('.ds-search__icon');
+    const productsTbody = document.getElementById('products-tbody');
+    const productsTable = document.querySelector('.ds-table--layout-products');
+    const selectAllCheckbox = document.getElementById('select-all');
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const paginationFooter = document.getElementById('pagination-footer');
+    const productSummary = document.getElementById('product-summary');
+
+    let currentPage = 1;
+    let currentFilters = { search: '', category: '', lang: '' };
+
+    function debounce(func, delay) {
+        let timeout;
+        return (...args) => {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => func.apply(this, args), delay);
+        };
+    }
+
+    loadProducts();
+    loadCategories();
+
+    searchInput.addEventListener('input', debounce(() => {
+        currentFilters.search = searchInput.value;
+        currentPage = 1;
+        loadProducts();
+        updateClearButton();
+    }, 500));
+
+    // Clear button functionality
+    searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        currentFilters.search = '';
+        currentPage = 1;
+        loadProducts();
+        updateClearButton();
+        searchInput.focus();
+    });
+
+    // Show/hide clear button based on input
+    function updateClearButton() {
+        if (searchInput.value.trim() !== '') {
+            searchClear.style.display = 'block';
+        } else {
+            searchClear.style.display = 'none';
+        }
+    }
+    
+    // Language filter dropdown
+    document.getElementById('language-filter').addEventListener('change', (e) => {
+        currentFilters.lang = e.target.value;
+        currentPage = 1;
+        loadProducts();
+    });
+
+    // Category filter dropdown
+    document.getElementById('category-filter').addEventListener('change', (e) => {
+        currentFilters.category = e.target.value;
+        currentPage = 1;
+        loadProducts();
+    });
+
+    document.getElementById('import-btn').addEventListener('click', () => window.open('/api/products/export', '_blank'));
+
+    function loadProducts() {
+        // Show search spinner if there's a search term
+        if (currentFilters.search) {
+            searchSpinner.style.display = 'flex';
+            searchIcon.style.display = 'none';
+        }
+        
+        loadingIndicator.style.display = 'block';
+        productsTable.style.display = 'none';
+        paginationFooter.style.display = 'none';
+        const params = new URLSearchParams({ page: currentPage, per_page: 20, ...currentFilters });
+        
+        fetch(`/api/products?${params}`)
+            .then(response => {
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                displayProducts(data.products);
+                displayPagination(data.pagination);
+                updateProductSummary(data.pagination);
+                updateTabCounts();
+                setupCheckboxLogic();
+            })
+            .catch(error => {
+                console.error('Error loading products:', error);
+                loadingIndicator.innerHTML = `<div style="color: #6b7280;">Searching...</div>`;
+            })
+            .finally(() => {
+                // Hide search spinner and show search icon
+                searchSpinner.style.display = 'none';
+                searchIcon.style.display = 'block';
+                
+                loadingIndicator.style.display = 'none';
+                productsTable.style.display = 'table';
+                if(paginationFooter.querySelector('#pagination-controls').hasChildNodes()) {
+                    paginationFooter.style.display = 'flex';
+                }
+            });
+    }
+
+    function displayProducts(products) {
+        productsTbody.innerHTML = '';
+         if (!products || products.length === 0) {
+             // Correct colspan for your 8 columns (added Article No. column)
+             productsTbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 40px;">No products found</td></tr>';
+             return;
+         }
+
+        const searchTerm = currentFilters.search.toLowerCase();
+        products.forEach(product => {
+            const row = document.createElement('tr');
+            const dateOptions = { day: 'numeric', month: 'short', year: 'numeric' };
+            const createdDate = product.created_at ? new Date(product.created_at).toLocaleDateString('en-GB', dateOptions) : 'N/A';
+            const updatedDate = product.updated_at ? new Date(product.updated_at).toLocaleDateString('en-GB', dateOptions) : 'N/A';
+            
+             row.innerHTML = `
+                 <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                    <label class="ds-checkbox">
+                        <input type="checkbox" class="row-checkbox">
+                        <span class="ds-checkbox__box"></span>
+                    </label>
+                </td>
+                 <td class="ds-table__cell">${highlightSearchTerm(escapeHtml(product.article_no), searchTerm)}</td>
+                 <td class="ds-table__cell ds-table__cell--type-product">
+                     <div class="ds-media-object">
+                         <img class="ds-media-object__img" src="${getLocalImagePath(product.article_no, product.lang) || 'https://placehold.co/40x40/f3f4f6/6b7280?text=IMG'}" alt="">
+                         <div class="ds-media-object__text">
+                             ${highlightSearchTerm(escapeHtml(product.product_name), searchTerm)}
+                         </div>
+                     </div>
+                 </td>
+                 <td class="ds-table__cell">${highlightSearchTerm(escapeHtml(product.category_path || 'Uncategorized'), searchTerm)}</td>
+                 <td class="ds-table__cell"><span class="ds-badge ds-badge--color-primary">${getLanguageName(product.lang)}</span></td>
+                 <td class="ds-table__cell">${createdDate}</td>
+                 <td class="ds-table__cell">${updatedDate}</td>
+                 <td class="ds-table__cell ds-table__cell--type-actions">
+                     <div class="ds-table__actions">
+                         <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                 <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                 <circle cx="12" cy="12" r="3"></circle>
+                             </svg>
+                         </button>
+                         <a href="/edit-product/${escapeHtml(product.article_no)}" class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7h-1a2 2 0 0 0 -2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2 -2v-1" /><path d="M20.385 6.585a2.1 2.1 0 0 0 -2.97 -2.97l-8.415 8.385v3h3l8.385 -8.415z" /><path d="M16 5l3 3" /></svg>
+                         </a>
+                         <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Delete">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                 <polyline points="3,6 5,6 21,6"></polyline>
+                                 <path d="m19,6v14a2,2 0 0,1 -2,2H7a2,2 0 0,1 -2,-2V6m3,0V4a2,2 0 0,1 2,-2h4a2,2 0 0,1 2,2v2"></path>
+                                 <line x1="10" y1="11" x2="10" y2="17"></line>
+                                 <line x1="14" y1="11" x2="14" y2="17"></line>
+                             </svg>
+                         </button>
+                     </div>
+                 </td>
+             `;
+            productsTbody.appendChild(row);
+        });
+        
+    }
+    
+    function setupCheckboxLogic() {
+        const rowCheckboxes = productsTbody.querySelectorAll('.row-checkbox');
+        
+        selectAllCheckbox.addEventListener('change', (e) => {
+            rowCheckboxes.forEach(checkbox => {
+                checkbox.checked = e.target.checked;
+                checkbox.closest('tr').classList.toggle('ds-table__row--state-selected', checkbox.checked);
+            });
+        });
+
+        rowCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                checkbox.closest('tr').classList.toggle('ds-table__row--state-selected', checkbox.checked);
+                updateSelectAllCheckboxState();
+            });
+        });
+        updateSelectAllCheckboxState();
+    }
+    
+    function updateSelectAllCheckboxState() {
+        const rowCheckboxes = productsTbody.querySelectorAll('.row-checkbox');
+        const checkedCount = productsTbody.querySelectorAll('.row-checkbox:checked').length;
+        
+        if (rowCheckboxes.length === 0 || checkedCount === 0) {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = false;
+        } else if (checkedCount === rowCheckboxes.length) {
+            selectAllCheckbox.checked = true;
+            selectAllCheckbox.indeterminate = false;
+        } else {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = true;
+        }
+    }
+
+    // Helper function for language name - THIS IS RESTORED
+    function getLanguageName(langCode) {
+        const names = { 'sv': 'Swedish', 'dk': 'Danish', 'fi': 'Finnish' };
+        return names[langCode] || langCode.toUpperCase();
+    }
+
+    // Helper function to get local image path
+    function getLocalImagePath(articleNo, langCode) {
+        if (!articleNo || !langCode) return null;
+        return `/images/${articleNo}_${langCode}.jpg`;
+    }
+
+    // --- Other helper functions ---
+    function highlightSearchTerm(text, searchTerm) {
+        if (!searchTerm || searchTerm.trim() === '') return text;
+        const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
+        return text.replace(regex, '<mark class="search-highlight">$1</mark>');
+    }
+
+    function escapeRegExp(string) {
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function displayPagination(pagination) {
+        const paginationInfo = document.getElementById('pagination-info');
+        const paginationControls = document.getElementById('pagination-controls');
+        paginationInfo.textContent = `Showing ${((pagination.page - 1) * pagination.per_page) + 1} to ${Math.min(pagination.page * pagination.per_page, pagination.total)} of ${pagination.total} Products`;
+        paginationControls.innerHTML = '';
+        if(pagination.pages <= 1) return;
+        if (pagination.has_prev) {
+            const prevBtn = document.createElement('a');
+            prevBtn.href = '#';
+            prevBtn.innerHTML = '&laquo; Prev';
+            prevBtn.addEventListener('click', (e) => { e.preventDefault(); currentPage--; loadProducts(); });
+            paginationControls.appendChild(prevBtn);
+        }
+        const startPage = Math.max(1, currentPage - 2);
+        const endPage = Math.min(pagination.pages, currentPage + 2);
+        for (let i = startPage; i <= endPage; i++) {
+            const pageBtn = document.createElement('a');
+            pageBtn.href = '#';
+            pageBtn.textContent = i;
+            if (i === currentPage) pageBtn.classList.add('active');
+            pageBtn.addEventListener('click', (e) => { e.preventDefault(); currentPage = i; loadProducts(); });
+            paginationControls.appendChild(pageBtn);
+        }
+        if (pagination.has_next) {
+            const nextBtn = document.createElement('a');
+            nextBtn.href = '#';
+            nextBtn.innerHTML = 'Next &raquo;';
+            nextBtn.addEventListener('click', (e) => { e.preventDefault(); currentPage++; loadProducts(); });
+            paginationControls.appendChild(nextBtn);
+        }
+    }
+
+    function updateProductSummary(pagination) {
+        productSummary.textContent = `${pagination.total} products found.`;
+    }
+
+    function updateTabCounts() {
+        // Update language filter counts based on current data
+        // This function can be expanded to update counts dynamically
+        // For now, we'll keep the hardcoded counts as they seem to be accurate
+        console.log('Tab counts updated');
+    }
+    
+    function loadCategories() {
+        fetch('/api/categories/')
+            .then(response => response.json())
+            .then(data => {
+                const categorySelect = document.getElementById('category-filter');
+                // Clear existing options except "All Categories"
+                categorySelect.innerHTML = '<option value="">All Categories</option>';
+                
+                // Add categories
+                data.forEach(category => {
+                    const option = document.createElement('option');
+                    option.value = category.id;
+                    option.textContent = category.full_path;
+                    categorySelect.appendChild(option);
+                });
+            })
+            .catch(error => console.error('Error loading categories:', error));
+    }
+
+    function escapeHtml(text) {
+        if (text === null || text === undefined) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    // Table layout is now handled by CSS with auto layout
+});
+</script>
+{% endblock %}

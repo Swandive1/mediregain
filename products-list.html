@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Products - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+.cart-button-shopping-cart {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 30px;
+    width: 18px;
+    height: 18px;
+    transform: translate(0, -50%);
+    transition: opacity 0.6s 
+ease;
+}
+
+@keyframes cart-button-cart {
+    0% {
+        left: 30px;
+        transform: translate(0, -50%);
+    }
+
+    40%,
+    60% {
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    100% {
+        left: 110%;
+        transform: translate(-50%, -50%);
+    }
+}
+    </style>
+</head>
+<body class="products-list-page">
+    <!-- Include Header -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                <div class="breadcrumb-item">
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item current">
+                    Products
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    
+    <!-- Mobile Filter Overlay -->
+    <div id="filter-overlay"></div>
+    
+    <main class="main-content">
+        <div class="container">
+            <div class="filter-products-layout">
+            <!-- Left Sidebar Filter Menu -->
+            <aside id="sidebarFilters" class="filter-sidebar" aria-label="Filters">
+                <div class="filter-sidebar-scroll" id="sidebarScroll">
+                    <!-- Search -->
+                    <div class="filter-search-container">
+                        <svg class="filter-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input type="text" class="filter-search-input" placeholder="Search" id="searchInput">
+                        <svg class="filter-search-clear" id="searchClear" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </div>
+
+                    
+                    <!-- Categories (visuals intact) -->
+                    <div class="filter-category-item" data-category="surgical-instruments">
+                        <div class="filter-category-left"><span>Surgical Instruments</span><span class="filter-item-count">(127)</span></div>
+                        <svg class="filter-expand-arrow expanded" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M12 5l0 14" />
+                            <path d="M5 12l14 0" />
+                        </svg>
+                    </div>
+                    <div class="filter-subcategory-content expanded">
+                        <div class="filter-subcategory-item" data-subcategory="scalpels" data-count="43">
+                            <div class="filter-item-content">
+                                <input type="checkbox" class="filter-subcategory-checkbox" id="scalpels-checkbox">
+                                <span>Scalpels & Blades</span><span class="filter-item-count">(43)</span>
+                            </div>
+                            <svg class="filter-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 5l0 14" />
+                                <path d="M5 12l14 0" />
+                            </svg>
+                        </div>
+                        <div class="filter-sub-subcategory-content">
+                            <div class="filter-sub-subcategory-item" data-item="sterile-blades" data-count="15">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="sterile-blades-checkbox">
+                                <span>Sterile Blades</span><span class="filter-item-count">(15)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="reusable-handles" data-count="22">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="reusable-handles-checkbox">
+                                <span>Reusable Handles</span><span class="filter-item-count">(22)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="disposable-blades" data-count="6">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="disposable-blades-checkbox">
+                                <span>Disposable Blades</span><span class="filter-item-count">(6)</span>
+                            </div>
+                        </div>
+
+                        <div class="filter-subcategory-item" data-subcategory="forceps" data-count="28">
+                            <div class="filter-item-content">
+                                <input type="checkbox" class="filter-subcategory-checkbox" id="forceps-checkbox">
+                                <span>Forceps</span><span class="filter-item-count">(28)</span>
+                            </div>
+                            <svg class="filter-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 5l0 14" />
+                                <path d="M5 12l14 0" />
+                            </svg>
+                        </div>
+                        <div class="filter-sub-subcategory-content">
+                            <div class="filter-sub-subcategory-item" data-item="hemostatic" data-count="12">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="hemostatic-checkbox">
+                                <span>Hemostatic Forceps</span><span class="filter-item-count">(12)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="tissue" data-count="9">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="tissue-checkbox">
+                                <span>Tissue Forceps</span><span class="filter-item-count">(9)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="dressing" data-count="7">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="dressing-checkbox">
+                                <span>Dressing Forceps</span><span class="filter-item-count">(7)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-category-item" data-category="medical-supplies">
+                        <div class="filter-category-left"><span>Medical Supplies</span><span class="filter-item-count">(89)</span></div>
+                        <svg class="filter-expand-arrow expanded" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M12 5l0 14" />
+                            <path d="M5 12l14 0" />
+                        </svg>
+                    </div>
+                    <div class="filter-subcategory-content expanded">
+                        <div class="filter-subcategory-item" data-subcategory="disposables" data-count="52">
+                            <div class="filter-item-content">
+                                <input type="checkbox" class="filter-subcategory-checkbox" id="disposables-checkbox">
+                                <span>Disposable Supplies</span><span class="filter-item-count">(52)</span>
+                            </div>
+                            <svg class="filter-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 5l0 14" />
+                                <path d="M5 12l14 0" />
+                            </svg>
+                        </div>
+                        <div class="filter-sub-subcategory-content">
+                            <div class="filter-sub-subcategory-item expandable" data-item="shirts" data-count="18">
+                                <div class="filter-item-content">
+                                    <input type="checkbox" class="filter-sub-subcategory-checkbox" id="surgical-gowns-checkbox">
+                                    <span>Surgical Gowns</span><span class="filter-item-count">(18)</span>
+                                </div>
+                                <svg class="filter-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 5l0 14" />
+                                <path d="M5 12l14 0" />
+                            </svg>
+                            </div>
+                            <div class="filter-sub-sub-subcategory-content">
+                                <div class="filter-sub-sub-subcategory-item" data-item="red-shirts" data-count="9">
+                                    <input type="checkbox" class="filter-sub-sub-subcategory-checkbox" id="sterile-gowns-checkbox">
+                                    <span>Sterile Gowns</span><span class="filter-item-count">(9)</span>
+                                </div>
+                                <div class="filter-sub-sub-subcategory-item" data-item="blue-shirts" data-count="9">
+                                    <input type="checkbox" class="filter-sub-sub-subcategory-checkbox" id="isolation-gowns-checkbox">
+                                    <span>Isolation Gowns</span><span class="filter-item-count">(9)</span>
+                                </div>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="pants" data-count="24">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="surgical-drapes-checkbox">
+                                <span>Surgical Drapes</span><span class="filter-item-count">(24)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="jackets" data-count="10">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="face-masks-checkbox">
+                                <span>Face Masks</span><span class="filter-item-count">(10)</span>
+                            </div>
+                        </div>
+                        <div class="filter-subcategory-item" data-subcategory="wound-care" data-count="37">
+                            <div class="filter-item-content">
+                                <input type="checkbox" class="filter-subcategory-checkbox" id="wound-care-checkbox">
+                                <span>Wound Care</span><span class="filter-item-count">(37)</span>
+                            </div>
+                            <svg class="filter-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 5l0 14" />
+                                <path d="M5 12l14 0" />
+                            </svg>
+                        </div>
+                        <div class="filter-sub-subcategory-content">
+                            <div class="filter-sub-subcategory-item" data-item="dresses" data-count="16">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="bandages-checkbox">
+                                <span>Bandages</span><span class="filter-item-count">(16)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="tops" data-count="14">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="gauze-checkbox">
+                                <span>Gauze Pads</span><span class="filter-item-count">(14)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="skirts" data-count="7">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="antiseptic-wipes-checkbox">
+                                <span>Antiseptic Wipes</span><span class="filter-item-count">(7)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-category-item" data-category="patient-care">
+                        <div class="filter-category-left"><span>Patient Care</span><span class="filter-item-count">(64)</span></div>
+                        <svg class="filter-expand-arrow expanded" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M12 5l0 14" />
+                            <path d="M5 12l14 0" />
+                        </svg>
+                    </div>
+                    <div class="filter-subcategory-content expanded">
+                        <div class="filter-subcategory-item" data-subcategory="monitoring" data-count="19">
+                            <div class="filter-item-content">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="monitoring-checkbox">
+                                <span>Patient Monitoring</span><span class="filter-item-count">(19)</span>
+                            </div>
+                            <svg class="filter-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 5l0 14" />
+                                <path d="M5 12l14 0" />
+                            </svg>
+                        </div>
+                        <div class="filter-sub-subcategory-content">
+                            <div class="filter-sub-subcategory-item" data-item="sofas" data-count="8">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="blood-pressure-monitors-checkbox">
+                                <span>Blood Pressure Monitors</span><span class="filter-item-count">(8)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="tables" data-count="6">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="pulse-oximeters-checkbox">
+                                <span>Pulse Oximeters</span><span class="filter-item-count">(6)</span>
+                            </div>
+                            <div class="filter-sub-subcategory-item" data-item="chairs" data-count="5">
+                                <input type="checkbox" class="filter-sub-subcategory-checkbox" id="thermometers-checkbox">
+                                <span>Digital Thermometers</span><span class="filter-item-count">(5)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- ========= Price Range (no checkbox; not in counts) ========= -->
+                     <div class="filter-category-item" data-category="price-range">
+                         <div class="filter-category-left"><span>Price Range</span></div>
+                         <svg class="filter-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                             <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                             <path d="M12 5l0 14" />
+                             <path d="M5 12l14 0" />
+                         </svg>
+                     </div>
+                     <div class="filter-subcategory-content">
+                        <div class="filter-price-range" id="priceRange" data-min="0" data-max="5000" data-step="10" data-currency="$">
+                            <div class="filter-price-slider" id="priceSlider">
+                                <div class="filter-track"></div>
+                                <div class="filter-range" id="priceRangeFill"></div>
+                                <div class="filter-handle" id="minHandle" data-handle="min" role="slider" aria-label="Minimum price" tabindex="0"></div>
+                                <div class="filter-handle" id="maxHandle" data-handle="max" role="slider" aria-label="Maximum price" tabindex="0"></div>
+                            </div>
+                            <div class="filter-price-row"><span id="priceDisplay"></span></div>
+                            <div class="filter-price-inputs">
+                                <input id="priceInputMin" class="filter-mini-input" type="number" inputmode="numeric" placeholder="Min">
+                                <input id="priceInputMax" class="filter-mini-input" type="number" inputmode="numeric" placeholder="Max">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ========= End Price Range ========= -->
+
+                </div><!-- /.filter-sidebar-scroll -->
+
+                <!-- Fixed footer button -->
+                <div class="filter-sidebar-footer">
+                    <button id="applyFiltersBtn" class="btn btn-primary btn-full">Show all results</button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <div class="filter-products-main">
+                <!-- Products Header -->
+                <div class="products-header">
+                    <div class="products-title-section">
+                        <p class="products-count">Showing 12 products</p>
+                    </div>
+                    <div class="sort-section">
+                        <button type="button" class="filter-button" id="filterButton">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M4 8h4v4h-4z" />
+                                <path d="M6 4l0 4" />
+                                <path d="M6 12l0 8" />
+                                <path d="M10 14h4v4h-4z" />
+                                <path d="M12 4l0 10" />
+                                <path d="M12 18l0 2" />
+                                <path d="M16 5h4v4h-4z" />
+                                <path d="M18 4l0 1" />
+                                <path d="M18 9l0 11" />
+                            </svg>
+                            <span>Filter</span>
+                        </button>
+                        <select id="sort-select" class="sort-dropdown">
+                            <option value="relevance">Sort by: Relevance</option>
+                            <option value="price-low">Sort by: Price Low to High</option>
+                            <option value="price-high">Sort by: Price High to Low</option>
+                            <option value="name-az">Sort by: Name A to Z</option>
+                            <option value="name-za">Sort by: Name Z to A</option>
+                            <option value="rating">Sort by: Rating</option>
+                            <option value="expiration">Sort by: Expiration Date</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid">
+                    <!-- Product Card 1 -->
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder1.jpg" alt="Surgical Masks FFP2">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 149</div>
+                            <h3 class="product-sm-name">Surgical Masks FFP2</h3>
+                            <div class="product-sm-pack-size">50 pcs/box</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">89.00 SEK</div>
+                                    <span class="stock-sm-badge">45 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(71.20 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder2.jpg" alt="Medical Gloves Nitrile">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 455</div>
+                            <h3 class="product-sm-name">Medical Gloves Nitrile</h3>
+                            <div class="product-sm-pack-size">100 pcs/box</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">156.00 SEK</div>
+                                    <span class="stock-sm-badge">78 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(124.80 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder3.jpg" alt="Surgical Drapes Sterile">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 13795</div>
+                            <h3 class="product-sm-name">Surgical Drapes Sterile</h3>
+                            <div class="product-sm-pack-size">10 pcs/pack</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">245.00 SEK</div>
+                                    <span class="stock-sm-badge">32 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(196.00 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder4.jpg" alt="Disposable Isolation Gowns">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 13795</div>
+                            <h3 class="product-sm-name">Disposable Isolation Gowns</h3>
+                            <div class="product-sm-pack-size">25 pcs/case</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">125.00 SEK</div>
+                                    <span class="stock-sm-badge">89 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(100.00 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder1.jpg" alt="Surgical Masks FFP2">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 149</div>
+                            <h3 class="product-sm-name">Surgical Masks FFP2</h3>
+                            <div class="product-sm-pack-size">50 pcs/box</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">89.00 SEK</div>
+                                    <span class="stock-sm-badge">45 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(71.20 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 2 -->
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder2.jpg" alt="Medical Gloves Nitrile">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 455</div>
+                            <h3 class="product-sm-name">Medical Gloves Nitrile</h3>
+                            <div class="product-sm-pack-size">100 pcs/box</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">156.00 SEK</div>
+                                    <span class="stock-sm-badge">78 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(124.80 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder3.jpg" alt="Surgical Drapes Sterile">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 13795</div>
+                            <h3 class="product-sm-name">Surgical Drapes Sterile</h3>
+                            <div class="product-sm-pack-size">10 pcs/pack</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">245.00 SEK</div>
+                                    <span class="stock-sm-badge">32 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(196.00 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="product-sm-card">
+                        <div class="product-sm-image">
+                            <img src="img/placeholders/placeholder3.jpg" alt="Surgical Drapes Sterile">
+                        </div>
+                        <div class="product-sm-info">
+                            <div class="product-sm-code">EN 13795</div>
+                            <h3 class="product-sm-name">Surgical Drapes Sterile</h3>
+                            <div class="product-sm-pack-size">10 pcs/pack</div>
+                            <div class="product-sm-price">
+                                <div class="price-sm-row-with-stock">
+                                    <div class="price-sm-main">245.00 SEK</div>
+                                    <span class="stock-sm-badge">32 in stock</span>
+                                </div>
+                                <div class="price-sm-excl">(196.00 SEK excl. moms)</div>
+                            </div>
+                            <button class="cart-button">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                                <span class="cart-button-added">Added</span>
+                        
+                                <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                    <path d="M17 17h-11v-14h-2" />
+                                    <path d="M6 5l14 1l-1 7h-13" />
+                                </svg>
+                        
+                                <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+                                </svg>
+                        
+                                <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 12l5 5l10 -10" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 11/30/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€8.99</div>
+                                    <div class="original-price">€12.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 3 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder3.jpg" alt="Vitamin D3 1000IU">
+                            <div class="product-badges">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Vitamin D3 1000IU</h3>
+                            <div class="REMOVE_OLD_CARD">Shin-Etsu Polymer Europe B.V.</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 8/21/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€12.99</div>
+                                    <div class="original-price">€15.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 4 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder4.jpg" alt="Aspirin 100mg">
+                            <div class="product-badges">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Aspirin 100mg</h3>
+                            <div class="REMOVE_OLD_CARD">Crown Name (WH) United Co.,Ltd</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 6/21/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€6.49</div>
+                                    <div class="original-price">€8.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 5 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder5.jpg" alt="Magnesium 400mg">
+                            <div class="product-badges">
+                                <span class="badge badge-best-seller">Best Seller</span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Magnesium 400mg</h3>
+                            <div class="REMOVE_OLD_CARD">Shanghai Iso Medical Products Co. Ltd</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 8/14/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€15.99</div>
+                                    <div class="original-price">€19.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 6 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder6.jpg" alt="Omega-3 Fish Oil">
+                            <div class="product-badges">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Omega-3 Fish Oil</h3>
+                            <div class="REMOVE_OLD_CARD">Hsiner Co., LTD.</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 11/30/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€19.99</div>
+                                    <div class="original-price">€24.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 7 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder7.jpeg" alt="Cough Syrup">
+                            <div class="product-badges">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Cough Syrup</h3>
+                            <div class="REMOVE_OLD_CARD">Shin-Etsu Polymer Europe B.V.</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 8/21/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€9.99</div>
+                                    <div class="original-price">€12.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 8 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder1.jpg" alt="Probiotics Complex">
+                            <div class="product-badges">
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Probiotics Complex</h3>
+                            <div class="REMOVE_OLD_CARD">Crown Name (WH) United Co.,Ltd</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 6/21/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€24.99</div>
+                                    <div class="original-price">€29.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 9 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder2.jpg" alt="Antiseptic Cream">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Antiseptic Cream</h3>
+                            <div class="REMOVE_OLD_CARD">Shanghai Iso Medical Products Co. Ltd</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 8/14/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€7.49</div>
+                                    <div class="original-price">€9.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 10 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder3.jpg" alt="Allergy Relief Tablets">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Allergy Relief Tablets</h3>
+                            <div class="REMOVE_OLD_CARD">Hsiner Co., LTD.</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 11/30/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€11.99</div>
+                                    <div class="original-price">€14.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 11 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder4.jpg" alt="Zinc Supplement">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Zinc Supplement</h3>
+                            <div class="REMOVE_OLD_CARD">Shin-Etsu Polymer Europe B.V.</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 8/21/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€8.99</div>
+                                    <div class="original-price">€11.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Card 12 -->
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="img/placeholders/placeholder5.jpg" alt="Antacid Tablets">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Antacid Tablets</h3>
+                            <div class="REMOVE_OLD_CARD">Crown Name (WH) United Co.,Ltd</div>
+                            <div class="product-rating">
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                    <path d="M8.243 7.34l-6.38 .925l-.113 .023a1 1 0 0 0 -.44 1.684l4.622 4.499l-1.09 6.355l-.013 .11a1 1 0 0 0 1.464 .944l5.706 -3l5.693 3l.1 .046a1 1 0 0 0 1.352 -1.1l-1.091 -6.355l4.624 -4.5l.078 -.085a1 1 0 0 0 -.633 -1.62l-6.38 -.926l-2.852 -5.78a1 1 0 0 0 -1.794 0l-2.853 5.78z"/>
+                                </svg>
+                            </div>
+                            <div class="product-expiry">Expires: 6/21/2025</div>
+                            <div class="product-price">
+                                <div class="price-row">
+                                    <div class="OLD_PRICE">€6.99</div>
+                                    <div class="original-price">€9.99</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                    // Apply fixed positioning to the header
+                    const header = document.querySelector('.header');
+                    if (header) {
+                        header.style.setProperty('position', 'fixed', 'important');
+                        header.style.setProperty('top', '0', 'important');
+                        header.style.setProperty('left', '0', 'important');
+                        header.style.setProperty('right', '0', 'important');
+                        header.style.setProperty('z-index', '1000', 'important');
+                        header.style.setProperty('width', '100%', 'important');
+                    }
+                    // Initialize header functionality after content is loaded
+                    if (typeof initializeHeader === 'function') {
+                        initializeHeader();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+
+            // Product card click functionality - updated for small cards
+            document.querySelectorAll('.product-sm-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Don't navigate if clicking the add to cart button
+                    if (!e.target.closest('.cart-button')) {
+                        window.location.href = 'product-details.html';
+                    }
+                });
+            });
+
+            // Cart button animation functionality
+            document.querySelectorAll('.cart-button').forEach(cartButton => {
+                cartButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation(); // Prevent event from bubbling up to product card
+                    
+                    if (!this.classList.contains('clicked')) {
+                        this.classList.add('clicked');
+
+                        // Update cart badge
+                        updateCartBadge();
+
+                        setTimeout(() => {
+                            this.classList.remove('clicked');
+                            this.classList.add('resetting');
+
+                            setTimeout(() => {
+                                this.classList.remove('resetting');
+                            }, 800); // Duration of reset animation
+                        }, 2500); // 1.5s animation + 1s delay
+                    }
+                });
+            });
+
+            // Function to update cart badge
+            function updateCartBadge() {
+                const cartBadge = document.querySelector('.cart-badge');
+                if (cartBadge) {
+                    const currentCount = parseInt(cartBadge.textContent) || 0;
+                    const newCount = currentCount + 1;
+                    cartBadge.textContent = newCount;
+                    
+                    // Show the badge if it was hidden
+                    cartBadge.classList.add('show');
+                    
+                    // Add a small animation effect
+                    cartBadge.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        cartBadge.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            }
+        });
+
+        
+
+    </script>
+
+    <!-- Include Footer -->
+    <div id="footer-container"></div>
+    <script>
+        // Load footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+
+    <!-- Sidebar JavaScript -->
+    <script>
+        (function(){
+            const $  = (s, r=document)=>r.querySelector(s);
+            const $$ = (s, r=document)=>Array.from(r.querySelectorAll(s));
+
+            const sidebar   = $('#sidebarFilters');
+            const scrollBox = $('#sidebarScroll');
+            const backdrop  = $('#filter-overlay');
+            const mobileBtn = $('#filterButton');
+            const searchInput = $('#sidebarFilters #searchInput');
+            const searchClear = $('#sidebarFilters #searchClear');
+            const applyBtn = $('#applyFiltersBtn');
+
+            /* ---------- Mobile drawer ---------- */
+            function openDrawer(){ sidebar.classList.add('open'); backdrop.style.display = 'block'; mobileBtn?.setAttribute('aria-expanded','true'); document.body.classList.add('no-scroll'); setTimeout(()=>searchInput?.focus(), 50); }
+            function closeDrawer(){ sidebar.classList.remove('open'); backdrop.style.display = 'none'; mobileBtn?.setAttribute('aria-expanded','false'); document.body.classList.remove('no-scroll'); }
+            mobileBtn?.addEventListener('click', () => sidebar.classList.contains('open') ? closeDrawer() : openDrawer());
+            backdrop?.addEventListener('click', closeDrawer);
+            document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && sidebar.classList.contains('open')) closeDrawer(); });
+
+            applyBtn?.addEventListener('click', () => {
+                if (window.matchMedia('(max-width: 768px)').matches) closeDrawer();
+                // hook your filter apply here
+            });
+
+            /* ---------- Helpers ---------- */
+            function isPanel(el){ return el && el.classList && (el.classList.contains('filter-subcategory-content') || el.classList.contains('filter-sub-subcategory-content') || el.classList.contains('filter-sub-sub-subcategory-content')); }
+            function togglePanelFromArrow(arrow){
+                const row = arrow.closest('.filter-category-item, .filter-subcategory-item, .filter-sub-subcategory-item'); if(!row) return;
+                const panel = row.nextElementSibling; if(!isPanel(panel)) return;
+                const open = !panel.classList.contains('expanded'); 
+                panel.classList.toggle('expanded', open); 
+                arrow.classList.toggle('expanded', open);
+                // Toggle the SVG icon
+                const paths = arrow.querySelectorAll('path');
+                if(open) {
+                    // Show minus (remove vertical line)
+                    paths[1].style.display = 'none';
+                    paths[2].style.display = 'block';
+                } else {
+                    // Show plus (add vertical line)
+                    paths[1].style.display = 'block';
+                    paths[2].style.display = 'block';
+                }
+            }
+
+            /* ---------- Search ---------- */
+            function unwrapHighlights(scope=document){ $$('.filter-search-highlight', scope).forEach(h => h.replaceWith(document.createTextNode(h.textContent))); }
+            function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+            function highlightTextIn(el, term){
+              if(!term) return;
+              
+              // If el itself is a target row, use it directly, otherwise find targets within el
+              let targets = [];
+              if(el.classList && (el.classList.contains('filter-category-item') || el.classList.contains('filter-subcategory-item') || el.classList.contains('filter-sub-subcategory-item') || el.classList.contains('filter-sub-sub-subcategory-item'))){
+                targets = [el];
+              } else {
+                targets = $$('.filter-category-item, .filter-subcategory-item, .filter-sub-subcategory-item, .filter-sub-sub-subcategory-item', el);
+              }
+
+              targets.forEach(target => {
+                // Find all span elements that are not item counts
+                const spans = $$('span:not(.filter-item-count)', target);
+                
+                spans.forEach(span => {
+                  const textNodes = [];
+                  // Collect all text nodes in this span
+                  const walker = document.createTreeWalker(
+                    span,
+                    NodeFilter.SHOW_TEXT,
+                    {
+                      acceptNode(node) {
+                        // Skip if already highlighted or empty
+                        if(!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                        if(node.parentElement && node.parentElement.classList.contains('filter-search-highlight')) return NodeFilter.FILTER_REJECT;
+                        return NodeFilter.FILTER_ACCEPT;
+                      }
+                    }
+                  );
+                  
+                  while(walker.nextNode()) {
+                    textNodes.push(walker.currentNode);
+                  }
+                  
+                  // Process each text node
+                  textNodes.forEach(textNode => {
+                    const text = textNode.nodeValue;
+                    const lowerText = text.toLowerCase();
+                    const lowerTerm = term.toLowerCase();
+                    
+                    if(!lowerText.includes(lowerTerm)) return;
+                    
+                    const frag = document.createDocumentFragment();
+                    let lastIndex = 0;
+                    let searchIndex = 0;
+                    
+                    // Find all occurrences
+                    while((searchIndex = lowerText.indexOf(lowerTerm, lastIndex)) !== -1) {
+                      // Add text before match
+                      if(searchIndex > lastIndex) {
+                        frag.appendChild(document.createTextNode(text.slice(lastIndex, searchIndex)));
+                      }
+                      
+                      // Add highlighted match
+                      const highlight = document.createElement('span');
+                      highlight.className = 'filter-search-highlight';
+                      highlight.textContent = text.slice(searchIndex, searchIndex + term.length);
+                      frag.appendChild(highlight);
+                      
+                      lastIndex = searchIndex + term.length;
+                    }
+                    
+                    // Add remaining text
+                    if(lastIndex < text.length) {
+                      frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+                    }
+                    
+                    // Replace the text node
+                    textNode.parentNode.replaceChild(frag, textNode);
+                  });
+                });
+              });
+            }
+            function setHidden(el, hidden){ if(el) el.classList.toggle('filter-hidden', hidden); }
+            function resetToDefaultExpanded(){
+                $$('.filter-subcategory-content').forEach(p => p.classList.add('expanded'));
+                $$('.filter-sub-subcategory-content, .filter-sub-sub-subcategory-content').forEach(p => p.classList.remove('expanded'));
+                $$('.filter-category-item .filter-expand-arrow').forEach(a => { 
+                    a.classList.add('expanded'); 
+                    const paths = a.querySelectorAll('path');
+                    paths[1].style.display = 'none'; // Hide vertical line for minus
+                    paths[2].style.display = 'block'; // Show horizontal line
+                });
+                $$('.filter-subcategory-item .filter-expand-arrow, .filter-sub-subcategory-item .filter-expand-arrow').forEach(a => { 
+                    a.classList.remove('expanded'); 
+                    const paths = a.querySelectorAll('path');
+                    paths[1].style.display = 'block'; // Show vertical line for plus
+                    paths[2].style.display = 'block'; // Show horizontal line
+                });
+            }
+            function expandAncestorsOf(row){
+                let c = row.closest('.filter-sub-sub-subcategory-content, .filter-sub-subcategory-content, .filter-subcategory-content');
+                while(c){ 
+                    c.classList.add('expanded'); 
+                    const arrow = c.previousElementSibling?.querySelector('.filter-expand-arrow');
+                    if(arrow) { 
+                        arrow.classList.add('expanded'); 
+                        const paths = arrow.querySelectorAll('path');
+                        paths[1].style.display = 'none'; // Hide vertical line for minus
+                        paths[2].style.display = 'block'; // Show horizontal line
+                    }
+                    c = c.previousElementSibling?.closest('.filter-sub-sub-subcategory-content, .filter-sub-subcategory-content, .filter-subcategory-content') || null; 
+                }
+            }
+            function toggleClearButton(show){ searchClear?.classList.toggle('visible', !!show); }
+            function handleSearch(term){
+                unwrapHighlights(scrollBox);
+                const rows = $$('.filter-category-item, .filter-subcategory-item, .filter-sub-subcategory-item, .filter-sub-sub-subcategory-item', scrollBox);
+                if(!term){ rows.forEach(r => setHidden(r, false)); resetToDefaultExpanded(); toggleClearButton(false); return; }
+                const q = term.toLowerCase(); rows.forEach(r => setHidden(r, true));
+                $$('.filter-subcategory-content, .filter-sub-subcategory-content, .filter-sub-sub-subcategory-content', scrollBox).forEach(p => p.classList.remove('expanded'));
+                $$('.filter-expand-arrow', scrollBox).forEach(a => { 
+                    a.classList.remove('expanded'); 
+                    const paths = a.querySelectorAll('path');
+                    paths[1].style.display = 'block'; // Show vertical line for plus
+                    paths[2].style.display = 'block'; // Show horizontal line
+                });
+                rows.forEach(row => { if(row.textContent.toLowerCase().includes(q)){ setHidden(row,false); highlightTextIn(row, term); expandAncestorsOf(row); }});
+                toggleClearButton(true);
+            }
+            function clearSearch(){ if(!searchInput) return; searchInput.value=''; handleSearch(''); }
+            searchInput?.addEventListener('input', (e) => handleSearch(e.target.value.trim()));
+            searchClear?.addEventListener('click', () => { clearSearch(); searchInput?.focus(); });
+
+            /* ---------- Tri-state + count (price excluded) ---------- */
+            function getPanelAfterRow(row){ const next = row?.nextElementSibling; return isPanel(next) ? next : null; }
+            function cascadeChildrenFromRow(row, checked){
+                const panel = getPanelAfterRow(row); if(!panel) return;
+                $$('input[type="checkbox"]', panel).forEach(k => { k.checked = checked; k.classList.remove('indeterminate'); });
+            }
+            function updateParentsFromCheckbox(cb){
+                let container = cb.closest('.sub-sub-subcategory-content, .sub-subcategory-content, .subcategory-content');
+                while(container){
+                    const parentRow = container.previousElementSibling; const parentCb  = parentRow ? parentRow.querySelector('input[type="checkbox"]') : null;
+                    if(parentCb){
+                        const kids = $$('input[type="checkbox"]', container);
+                        const allChecked  = kids.length>0 && kids.every(k => k.checked);
+                        const noneChecked = kids.every(k => !k.checked && !k.classList.contains('indeterminate'));
+                        if(allChecked){ parentCb.checked=true; parentCb.classList.remove('indeterminate'); }
+                        else if(noneChecked){ parentCb.checked=false; parentCb.classList.remove('indeterminate'); }
+                        else { parentCb.checked=false; parentCb.classList.add('indeterminate'); }
+                    }
+                    container = parentRow?.closest('.sub-sub-subcategory-content, .sub-subcategory-content, .subcategory-content') || null;
+                }
+            }
+            function rowHasCheckedDescendants(row){
+                const panel = getPanelAfterRow(row); if(!panel) return false;
+                return panel.querySelector('input[type="checkbox"]:checked') !== null;
+            }
+            function getRowCount(row){
+                const dataVal = row?.dataset?.count;
+                if(dataVal != null && dataVal !== ''){ const n = Number(dataVal); return Number.isFinite(n) ? n : 0; }
+                const pill = row.querySelector('.filter-item-count'); if(!pill) return 0;
+                const n = Number((pill.textContent || '').replace(/[^\d\-]/g,'')); return Number.isFinite(n) ? n : 0;
+            }
+            function sumSelectedCounts(){
+                const checked = $$('input[type="checkbox"]:checked', scrollBox);
+                let total = 0;
+                checked.forEach(cb => {
+                    const row = cb.closest('.filter-subcategory-item, .filter-sub-subcategory-item, .filter-sub-sub-subcategory-item');
+                    if(!row) return;
+                    if(rowHasCheckedDescendants(row)) return;
+                    total += getRowCount(row);
+                });
+                return total;
+            }
+            function updateApplyButton(){
+                const total = sumSelectedCounts();
+                applyBtn.textContent = total === 0 ? 'Show all results' : `Show ${total} result${total === 1 ? '' : 's'}`;
+            }
+
+            document.addEventListener('click', (e) => {
+                const arrow = e.target.closest('.filter-expand-arrow'); if(arrow){ e.stopPropagation(); togglePanelFromArrow(arrow); return; }
+                const row = e.target.closest('.filter-subcategory-item, .filter-sub-subcategory-item, .filter-sub-sub-subcategory-item');
+                if(row){
+                    const clickedCheckbox = e.target.closest('input[type="checkbox"]');
+                    const clickedArrow = e.target.closest('.filter-expand-arrow');
+                    if(!clickedCheckbox && !clickedArrow){
+                        const cb = row.querySelector('input[type="checkbox"]');
+                        if(cb){ cb.checked = !cb.checked; cb.classList.remove('indeterminate'); cascadeChildrenFromRow(row, cb.checked); updateParentsFromCheckbox(cb); updateApplyButton(); }
+                    }
+                }
+            });
+            document.addEventListener('change', (e) => {
+                const cb = e.target; if(cb?.type !== 'checkbox') return;
+                cb.classList.remove('indeterminate'); const row = cb.closest('.filter-subcategory-item, .filter-sub-subcategory-item, .filter-sub-sub-subcategory-item');
+                if(row){ const panel = row.nextElementSibling; if(isPanel(panel)) cascadeChildrenFromRow(row, cb.checked); }
+                updateParentsFromCheckbox(cb); updateApplyButton();
+            });
+
+            // Observe DB count changes
+            let t=null; const schedule=()=>{ clearTimeout(t); t=setTimeout(updateApplyButton,50); };
+            new MutationObserver(muts=>{
+                for(const m of muts){
+                    if(m.type==='characterData' && m.target.parentElement?.classList?.contains('filter-item-count')){ schedule(); break; }
+                    if(m.type==='attributes' && m.attributeName==='data-count'){ schedule(); break; }
+                    if(m.type==='childList' && (m.addedNodes.length||m.removedNodes.length)){ schedule(); break; }
+                }
+            }).observe(scrollBox, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['data-count']});
+            window.updateFilterCounts = updateApplyButton;
+
+            /* ================= Price Range (custom dual-handle) ================= */
+            const priceRoot = $('#priceRange');
+            const slider = $('#priceSlider');
+            const rangeFill = $('#priceRangeFill');
+            const hMin = $('#minHandle');
+            const hMax = $('#maxHandle');
+            const disp = $('#priceDisplay');
+            const inMin = $('#priceInputMin');
+            const inMax = $('#priceInputMax');
+
+            const P_MIN  = Number(priceRoot?.dataset.min ?? 0);
+            const P_MAX  = Number(priceRoot?.dataset.max ?? 5000);
+            const P_STEP = Number(priceRoot?.dataset.step ?? 10);
+            const CUR    = priceRoot?.dataset.currency ?? '$';
+            const MIN_GAP = P_STEP;
+
+            let vMin = P_MIN;
+            let vMax = P_MAX;
+
+            function snap(n){ return Math.round(n / P_STEP) * P_STEP; }
+            function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
+            function toPct(v){ return ((v - P_MIN) / (P_MAX - P_MIN)) * 100; }
+            function fmt(n){ return `${CUR}${Number(n).toLocaleString()}`; }
+
+            function render(){
+                const pMin = toPct(vMin), pMax = toPct(vMax);
+                hMin.style.left = pMin + '%';
+                hMax.style.left = pMax + '%';
+                rangeFill.style.left  = pMin + '%';
+                rangeFill.style.width = (pMax - pMin) + '%';
+                inMin.value = String(vMin);
+                inMax.value = String(vMax);
+                disp.textContent = `${fmt(vMin)} – ${fmt(vMax)}`;
+                // ARIA
+                hMin.setAttribute('aria-valuemin', P_MIN);
+                hMin.setAttribute('aria-valuemax', vMax - MIN_GAP);
+                hMin.setAttribute('aria-valuenow', vMin);
+                hMax.setAttribute('aria-valuemin', vMin + MIN_GAP);
+                hMax.setAttribute('aria-valuemax', P_MAX);
+                hMax.setAttribute('aria-valuenow', vMax);
+            }
+
+            function posToValue(clientX){
+                const r = slider.getBoundingClientRect();
+                const ratio = clamp((clientX - r.left) / r.width, 0, 1);
+                return snap(P_MIN + ratio * (P_MAX - P_MIN));
+            }
+
+            function startDrag(handle, e){
+                handle.classList.add('dragging');
+                handle.setPointerCapture?.(e.pointerId);
+                handle.dataset.active = '1';
+            }
+            function doDrag(handle, e){
+                if(handle.dataset.active !== '1') return;
+                const val = posToValue(e.clientX);
+                if(handle === hMin){
+                    vMin = clamp(val, P_MIN, vMax - MIN_GAP);
+                } else {
+                    vMax = clamp(val, vMin + MIN_GAP, P_MAX);
+                }
+                render();
+            }
+            function stopDrag(handle, e){
+                handle.classList.remove('dragging');
+                handle.releasePointerCapture?.(e.pointerId);
+                handle.dataset.active = '';
+            }
+
+            // Pointer events (mouse + touch)
+            [hMin, hMax].forEach(h=>{
+                h.addEventListener('pointerdown', e => { e.preventDefault(); startDrag(h, e); });
+                h.addEventListener('pointermove', e => doDrag(h, e));
+                h.addEventListener('pointerup',   e => stopDrag(h, e));
+                h.addEventListener('pointercancel', e => stopDrag(h, e));
+                // Keyboard nudge
+                h.addEventListener('keydown', e => {
+                    let delta = (e.key === 'ArrowLeft' ? -P_STEP : e.key === 'ArrowRight' ? P_STEP : 0);
+                    if(!delta) return;
+                    e.preventDefault();
+                    if(h === hMin){ vMin = clamp(snap(vMin + delta), P_MIN, vMax - MIN_GAP); }
+                    else { vMax = clamp(snap(vMax + delta), vMin + MIN_GAP, P_MAX); }
+                    render();
+                });
+            });
+
+            // Click on track to move nearest handle
+            slider.addEventListener('pointerdown', e => {
+                if(e.target === hMin || e.target === hMax) return;
+                const val = posToValue(e.clientX);
+                const distMin = Math.abs(val - vMin);
+                const distMax = Math.abs(val - vMax);
+                if(distMin <= distMax){ vMin = clamp(val, P_MIN, vMax - MIN_GAP); }
+                else { vMax = clamp(val, vMin + MIN_GAP, P_MAX); }
+                render();
+            });
+
+            // Inputs
+            inMin.min = P_MIN; inMin.max = P_MAX; inMin.step = P_STEP;
+            inMax.min = P_MIN; inMax.max = P_MAX; inMax.step = P_STEP;
+
+            function updateFromInputs(){
+                let a = Number(inMin.value); let b = Number(inMax.value);
+                if(Number.isNaN(a)) a = vMin;
+                if(Number.isNaN(b)) b = vMax;
+                a = snap(clamp(a, P_MIN, P_MAX));
+                b = snap(clamp(b, P_MIN, P_MAX));
+                if(b - a < MIN_GAP){
+                    if(document.activeElement === inMin) a = b - MIN_GAP;
+                    else b = a + MIN_GAP;
+                }
+                vMin = clamp(a, P_MIN, P_MAX);
+                vMax = clamp(b, P_MIN, P_MAX);
+                render();
+            }
+            inMin.addEventListener('input', updateFromInputs);
+            inMax.addEventListener('input', updateFromInputs);
+
+            // Init display
+            vMin = P_MIN; vMax = P_MAX; render();
+
+            // Public getter
+            window.getSelectedPriceRange = () => ({ min:vMin, max:vMax, currency: CUR });
+            /* ================= End Price Range ================= */
+
+            // Init counts once
+            const init = () => { 
+                updateApplyButton(); 
+                resetToDefaultExpanded(); // Set correct initial icon states
+            };
+            if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+        })();
+    </script>
+    
+    
+</body>
+</html>

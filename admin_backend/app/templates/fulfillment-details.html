@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Fulfillment Details - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <div class="ds-breadcrumb">
+        <a href="/dashboard" class="ds-breadcrumb__link">Dashboard</a>
+        <span class="ds-breadcrumb__separator">></span>
+        <a href="/fulfillment-queue" class="ds-breadcrumb__link">Fulfillment Queue</a>
+        <span class="ds-breadcrumb__separator">></span>
+        <span class="ds-breadcrumb__current">Fulfillment Details</span>
+        <span class="ds-breadcrumb__separator">></span>
+        <span class="ds-breadcrumb__current">FUL-001-1</span>
+    </div>
+    <h1 class="ds-page-header__title">Fulfillment #FUL-001-1</h1>
+</div>
+
+<div class="ds-fulfillment-details-container">
+    <div class="ds-fulfillment-details-grid">
+        <!-- Left Column - Product Details and Fulfillment Info -->
+        <div class="ds-product-details-section">
+            <!-- Product Information -->
+            <div class="ds-product-header">
+                <h2 class="ds-product-title">Product Details</h2>
+                <div class="ds-badge ds-badge--color-success ds-flex-center">Picked</div>
+            </div>
+            
+            <div class="ds-product-info-card">
+                <div class="ds-product-image-large">
+                    <img src="/static/images/01-1-002_sv.jpg" alt="Product" class="ds-product-image">
+                </div>
+                <div class="ds-product-details">
+                    <div class="ds-product-field">
+                        <label>Product Name</label>
+                        <span class="ds-product-name">Della Gao Laptop Backpack 15.6 Inch</span>
+                    </div>
+                    <div class="ds-product-field">
+                        <label>SKU</label>
+                        <span class="ds-product-sku">PN-756760</span>
+                    </div>
+                    <div class="ds-product-field">
+                        <label>Quantity</label>
+                        <span class="ds-product-quantity">1</span>
+                    </div>
+                    <div class="ds-product-field">
+                        <label>Unit Price</label>
+                        <span class="ds-product-price">$29.99</span>
+                    </div>
+                    <div class="ds-product-field">
+                        <label>Total Price</label>
+                        <span class="ds-product-total">$29.99</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fulfillment Process -->
+            <div class="ds-fulfillment-process">
+                <h3 class="ds-process-title">Fulfillment Process</h3>
+                <div class="ds-process-steps">
+                    <div class="ds-process-step ds-process-step--completed">
+                        <div class="ds-step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="ds-step-content">
+                            <div class="ds-step-title">Queued</div>
+                            <div class="ds-step-time">08/11/2021 10:30 AM</div>
+                        </div>
+                    </div>
+                    <div class="ds-process-step ds-process-step--completed">
+                        <div class="ds-step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="ds-step-content">
+                            <div class="ds-step-title">Picking Started</div>
+                            <div class="ds-step-time">08/11/2021 11:15 AM</div>
+                        </div>
+                    </div>
+                    <div class="ds-process-step ds-process-step--completed">
+                        <div class="ds-step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="ds-step-content">
+                            <div class="ds-step-title">Picked</div>
+                            <div class="ds-step-time">08/11/2021 11:45 AM</div>
+                        </div>
+                    </div>
+                    <div class="ds-process-step ds-process-step--current">
+                        <div class="ds-step-icon">
+                            <div class="ds-step-dot"></div>
+                        </div>
+                        <div class="ds-step-content">
+                            <div class="ds-step-title">Packed</div>
+                            <div class="ds-step-time">In Progress</div>
+                        </div>
+                    </div>
+                    <div class="ds-process-step ds-process-step--pending">
+                        <div class="ds-step-icon">
+                            <div class="ds-step-dot"></div>
+                        </div>
+                        <div class="ds-step-content">
+                            <div class="ds-step-title">Shipped</div>
+                            <div class="ds-step-time">Pending</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Order Info, Shipping, Warehouse -->
+        <div class="ds-fulfillment-info-section">
+            <!-- Order Information -->
+            <div class="ds-info-card">
+                <h3 class="ds-info-card-title">Order Information</h3>
+                <div class="ds-info-details">
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Order ID</span>
+                        <span class="ds-info-value">#6709</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Customer</span>
+                        <span class="ds-info-value">Olivia Cooper</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Email</span>
+                        <span class="ds-info-value">olivia.cooper@email.com</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Phone</span>
+                        <span class="ds-info-value">+1 (555) 123-4567</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Order Date</span>
+                        <span class="ds-info-value">08/11/2021</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shipping Information -->
+            <div class="ds-info-card">
+                <h3 class="ds-info-card-title">Shipping Information</h3>
+                <div class="ds-info-details">
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Method</span>
+                        <span class="ds-info-value">Express</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Carrier</span>
+                        <span class="ds-info-value">UPS</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Tracking Number</span>
+                        <span class="ds-info-value">1Z999AA1234567890</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Expected Delivery</span>
+                        <span class="ds-info-value">12/11/2021</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Shipping Address</span>
+                        <span class="ds-info-value">
+                            123 Main Street<br>
+                            New York, NY 10001<br>
+                            United States
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Warehouse Information -->
+            <div class="ds-info-card">
+                <h3 class="ds-info-card-title">Warehouse Information</h3>
+                <div class="ds-info-details">
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Warehouse ID</span>
+                        <span class="ds-info-value">WH-001</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Location</span>
+                        <span class="ds-info-value">Main Warehouse</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Bin Location</span>
+                        <span class="ds-info-value">C011-034</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Assigned Staff</span>
+                        <span class="ds-info-value">John Smith</span>
+                    </div>
+                    <div class="ds-info-item">
+                        <span class="ds-info-label">Priority</span>
+                        <span class="ds-badge ds-badge--color-danger">High</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Actions -->
+            <div class="ds-info-card">
+                <h3 class="ds-info-card-title">Actions</h3>
+                <div class="ds-action-buttons">
+                    <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary ds-flex-center">
+                        <svg class="ds-btn__icon--start" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 3h15v13H1z"></path>
+                            <path d="M16 8h4l3 3v5h-7V8z"></path>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                        Track Shipment
+                    </button>
+                    <button class="ds-btn ds-btn--variant-outline ds-btn--color-primary ds-flex-center">
+                        <svg class="ds-btn__icon--start" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                            <path d="m15 5 4 4"></path>
+                        </svg>
+                        Update Status
+                    </button>
+                    <button class="ds-btn ds-btn--variant-outline ds-btn--color-neutral ds-flex-center">
+                        <svg class="ds-btn__icon--start" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                            <line x1="4" y1="22" x2="4" y2="15"></line>
+                        </svg>
+                        Print Label
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,693 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Orders</h1>
+    <div class="ds-text-sm ds-text-muted" id="order-summary">Loading orders...</div>
+</div>
+
+<div class="ds-table__toolbar">
+    <div class="ds-table__filter">
+        <div class="ds-field">
+            <label class="ds-field__label" for="search-input">Search</label>
+            <div class="ds-search">
+                <div class="ds-search__input">
+                    <svg class="ds-search__icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search orders...">
+                    <button class="ds-search__clear" id="search-clear" style="display: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="ds-field">
+            <label class="ds-field__label" for="status-filter">Status</label>
+            <select id="status-filter" class="ds-select">
+                <option value="">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+        </div>
+        
+        <div class="ds-field">
+            <label class="ds-field__label" for="date-filter">Date Range</label>
+            <select id="date-filter" class="ds-select">
+                <option value="">All Dates</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="month">This Month</option>
+                <option value="quarter">This Quarter</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="ds-table__actions">
+        <button class="ds-btn ds-btn--variant-outline ds-btn--color-primary" id="export-btn">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </span>
+            Export
+        </button>
+        <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary" id="create-order-btn">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </span>
+            Create Order
+        </button>
+    </div>
+</div>
+
+<div class="ds-page-content">
+    <div id="loading-indicator" style="text-align: center; padding: 20px; display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="loading-spinner">
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+        </svg>
+        Loading orders...
+    </div>
+    
+    <!-- Orders Table -->
+    <div class="ds-table__container">
+        <table id="orders-table" class="ds-table__table ds-table--sticky">
+            <colgroup>
+                <col class="col-select">
+                <col class="col-order-id">
+                <col class="col-customer">
+                <col class="col-payment">
+                <col class="col-items">
+                <col class="col-status">
+                <col class="col-total">
+                <col class="col-date">
+                <col class="col-actions">
+            </colgroup>
+            <thead class="ds-table__head">
+                <tr class="ds-table__row">
+                    <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" id="select-all-orders" class="ds-checkbox__input">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </th>
+                    <th class="ds-table__cell ds-table__sort">
+                        Order ID
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m18 15-6-6-6 6"></path>
+                        </svg>
+                    </th>
+                    <th class="ds-table__cell">Customer</th>
+                    <th class="ds-table__cell">Payment</th>
+                    <th class="ds-table__cell">Items</th>
+                    <th class="ds-table__cell">Status</th>
+                    <th class="ds-table__cell">Total</th>
+                    <th class="ds-table__cell">Date</th>
+                    <th class="ds-table__cell ds-table__cell--kind-action">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="ds-table__body" id="orders-tbody">
+                <!-- Order #6709 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6709">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6709">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="order-id-container">
+                            <span class="order-id">#6709</span>
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6709" data-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Olivia Cooper</div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="payment-info">
+                            <span class="ds-badge ds-badge--color-success">Paid</span>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="item-count">3 items</span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-warning">In Progress</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="total-amount">$111.20</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-date">08/11/2021</span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewOrderDetails('6709')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                
+                <!-- Order #6709 - Product Details (Collapsed) -->
+                <tr class="ds-table__row ds-table__row--product-detail" data-parent-order="6709">
+                    <td class="ds-table__cell" colspan="9">
+                        <div class="expanded-content-wrapper">
+                            <div class="order-details-container">
+                            <!-- Order Summary -->
+                            <div class="order-summary-section">
+                                <div class="order-summary-grid">
+                                    <div class="summary-item">
+                                        <label>Customer Phone:</label>
+                                        <span>+1 (555) 123-4567</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <label>Transaction ID:</label>
+                                        <span>TXN-789456123</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <label>Fulfillment Status:</label>
+                                        <span class="ds-badge ds-badge--color-warning">In Progress</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <label>Shipping Method:</label>
+                                        <span>Express UPS</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <label>Tracking:</label>
+                                        <span>1Z999AA1234567890</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <label>Created:</label>
+                                        <span>08/11/2021 10:30 AM</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Products Section -->
+                            <div class="products-section">
+                                <h4 class="products-section-title">Products (3 items)</h4>
+                                <div class="product-details-container">
+                                    <div class="product-detail-row">
+                                        <div class="product-detail-image">
+                                            <img src="/static/images/01-1-002_sv.jpg" alt="Product" class="product-thumb">
+                                        </div>
+                                        <div class="product-detail-info">
+                                            <div class="product-detail-name">Della Gao Laptop Backpack 15.6 Inch</div>
+                                            <div class="product-detail-sku">SKU: PN-756760</div>
+                                        </div>
+                                        <div class="product-quantity">Qty: 1</div>
+                                        <div class="product-price">$29.99</div>
+                                        <div class="product-total">$29.99</div>
+                                    </div>
+                                    
+                                    <div class="product-detail-row">
+                                        <div class="product-detail-image">
+                                            <img src="/static/images/01-1-011_sv.jpg" alt="Product" class="product-thumb">
+                                        </div>
+                                        <div class="product-detail-info">
+                                            <div class="product-detail-name">Emsa Travel Mug Light Thermo</div>
+                                            <div class="product-detail-sku">SKU: AS-765776</div>
+                                        </div>
+                                        <div class="product-quantity">Qty: 1</div>
+                                        <div class="product-price">$19.99</div>
+                                        <div class="product-total">$19.99</div>
+                                    </div>
+                                    
+                                    <div class="product-detail-row">
+                                        <div class="product-detail-image">
+                                            <img src="/static/images/01-1-002_sv.jpg" alt="Product" class="product-thumb">
+                                        </div>
+                                        <div class="product-detail-info">
+                                            <div class="product-detail-name">Doqaus Bluetooth Over Ear Headphones</div>
+                                            <div class="product-detail-sku">SKU: DC-787588</div>
+                                        </div>
+                                        <div class="product-quantity">Qty: 2</div>
+                                        <div class="product-price">$19.99</div>
+                                        <div class="product-total">$39.98</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Totals Section -->
+                            <div class="totals-section">
+                                <div class="totals-grid">
+                                    <div class="total-item">
+                                        <span>Subtotal:</span>
+                                        <span>$89.97</span>
+                                    </div>
+                                    <div class="total-item">
+                                        <span>Shipping:</span>
+                                        <span>$12.99</span>
+                                    </div>
+                                    <div class="total-item">
+                                        <span>Tax:</span>
+                                        <span>$8.24</span>
+                                    </div>
+                                    <div class="total-item total-final">
+                                        <span>Total:</span>
+                                        <span>$111.20</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Order #6708 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6708">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6708">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="order-id-container">
+                            <span class="order-id">#6708</span>
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6708" data-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Kevin Parsons</div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="payment-info">
+                            <span class="ds-badge ds-badge--color-success">Paid</span>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="item-count">2 items</span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-success">Fulfilled</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="total-amount">$59.37</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-date">08/11/2021</span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewOrderDetails('6708')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Order #6708 - Product Details (Collapsed) -->
+                <tr class="ds-table__row ds-table__row--product-detail" data-parent-order="6708">
+                    <td class="ds-table__cell" colspan="9">
+                        <div class="expanded-content-wrapper">
+                            <div class="order-details-container">
+                                <!-- Order Summary -->
+                                <div class="order-summary-section">
+                                    <div class="order-summary-grid">
+                                        <div class="summary-item">
+                                            <label>Customer Phone:</label>
+                                            <span>+1 (555) 987-6543</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Transaction ID:</label>
+                                            <span>TXN-456789123</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Fulfillment Status:</label>
+                                            <span class="ds-badge ds-badge--color-success">Fulfilled</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Shipping Method:</label>
+                                            <span>Standard FedEx</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Tracking:</label>
+                                            <span>1Z999BB9876543210</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Created:</label>
+                                            <span>08/11/2021 09:15 AM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Products Section -->
+                                <div class="products-section">
+                                    <h4 class="products-section-title">Products (2 items)</h4>
+                                    <div class="product-details-container">
+                                        <div class="product-detail-row">
+                                            <div class="product-detail-image">
+                                                <img src="/static/images/01-1-011_sv.jpg" alt="Product" class="product-thumb">
+                                            </div>
+                                            <div class="product-detail-info">
+                                                <div class="product-detail-name">Wireless Charging Pad</div>
+                                                <div class="product-detail-sku">SKU: WC-123456</div>
+                                            </div>
+                                            <div class="product-quantity">Qty: 1</div>
+                                            <div class="product-price">$24.99</div>
+                                            <div class="product-total">$24.99</div>
+                                        </div>
+                                        
+                                        <div class="product-detail-row">
+                                            <div class="product-detail-image">
+                                                <img src="/static/images/01-1-002_sv.jpg" alt="Product" class="product-thumb">
+                                            </div>
+                                            <div class="product-detail-info">
+                                                <div class="product-detail-name">USB-C Cable 6ft</div>
+                                                <div class="product-detail-sku">SKU: UC-789012</div>
+                                            </div>
+                                            <div class="product-quantity">Qty: 2</div>
+                                            <div class="product-price">$12.99</div>
+                                            <div class="product-total">$25.98</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Totals Section -->
+                                <div class="totals-section">
+                                    <div class="totals-grid">
+                                        <div class="total-item">
+                                            <span>Subtotal:</span>
+                                            <span>$50.97</span>
+                                        </div>
+                                        <div class="total-item">
+                                            <span>Shipping:</span>
+                                            <span>$5.99</span>
+                                        </div>
+                                        <div class="total-item">
+                                            <span>Tax:</span>
+                                            <span>$2.41</span>
+                                        </div>
+                                        <div class="total-item total-final">
+                                            <span>Total:</span>
+                                            <span>$59.37</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Order #6707 -->
+                <tr class="ds-table__row ds-table__row--order-header" data-order-id="6707">
+                    <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                        <div class="ds-checkbox">
+                            <input type="checkbox" class="order-checkbox" data-order="6707">
+                            <div class="ds-checkbox__box"></div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="order-id-container">
+                            <span class="order-id">#6707</span>
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost expand-btn" data-order="6707" data-expanded="false">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="customer-info">
+                            <div class="customer-name">Stephanie Berry</div>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <div class="payment-info">
+                            <span class="ds-badge ds-badge--color-danger">Failed</span>
+                        </div>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="item-count">1 item</span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--badge">
+                        <span class="ds-badge ds-badge--color-neutral">Cancelled</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="total-amount">$33.48</span>
+                    </td>
+                    <td class="ds-table__cell">
+                        <span class="order-date">08/11/2021</span>
+                    </td>
+                    <td class="ds-table__cell ds-table__cell--kind-action">
+                        <div class="ds-table__actions">
+                            <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View Details" onclick="viewOrderDetails('6707')">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- Order #6707 - Product Details (Collapsed) -->
+                <tr class="ds-table__row ds-table__row--product-detail" data-parent-order="6707">
+                    <td class="ds-table__cell" colspan="9">
+                        <div class="expanded-content-wrapper">
+                            <div class="order-details-container">
+                                <!-- Order Summary -->
+                                <div class="order-summary-section">
+                                    <div class="order-summary-grid">
+                                        <div class="summary-item">
+                                            <label>Customer Phone:</label>
+                                            <span>+1 (555) 456-7890</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Transaction ID:</label>
+                                            <span>Failed Payment</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Fulfillment Status:</label>
+                                            <span class="ds-badge ds-badge--color-neutral">Cancelled</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Shipping Method:</label>
+                                            <span>N/A</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Tracking:</label>
+                                            <span>N/A</span>
+                                        </div>
+                                        <div class="summary-item">
+                                            <label>Created:</label>
+                                            <span>08/11/2021 11:45 AM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Products Section -->
+                                <div class="products-section">
+                                    <h4 class="products-section-title">Products (1 item)</h4>
+                                    <div class="product-details-container">
+                                        <div class="product-detail-row">
+                                            <div class="product-detail-image">
+                                                <img src="/static/images/01-1-011_sv.jpg" alt="Product" class="product-thumb">
+                                            </div>
+                                            <div class="product-detail-info">
+                                                <div class="product-detail-name">Bluetooth Speaker</div>
+                                                <div class="product-detail-sku">SKU: BS-345678</div>
+                                            </div>
+                                            <div class="product-quantity">Qty: 1</div>
+                                            <div class="product-price">$29.99</div>
+                                            <div class="product-total">$29.99</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Totals Section -->
+                                <div class="totals-section">
+                                    <div class="totals-grid">
+                                        <div class="total-item">
+                                            <span>Subtotal:</span>
+                                            <span>$29.99</span>
+                                        </div>
+                                        <div class="total-item">
+                                            <span>Shipping:</span>
+                                            <span>$3.49</span>
+                                        </div>
+                                        <div class="total-item">
+                                            <span>Tax:</span>
+                                            <span>$0.00</span>
+                                        </div>
+                                        <div class="total-item total-final">
+                                            <span>Total:</span>
+                                            <span>$33.48</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="ds-table__pagination">
+        <div class="ds-table__pagination-info">
+            <span id="orders-pagination-info">Showing 0 of 0 orders</span>
+        </div>
+        <div class="ds-table__pagination-controls">
+            <button class="ds-btn ds-btn--variant-ghost ds-btn--size-sm" id="orders-prev-btn" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Previous
+            </button>
+            <div class="ds-table__pagination-pages" id="orders-pagination-pages">
+                <!-- Page numbers will be generated here -->
+            </div>
+            <button class="ds-btn ds-btn--variant-ghost ds-btn--size-sm" id="orders-next-btn" disabled>
+                Next
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Orders page loaded');
+    
+    initializeExpandCollapse();
+    initializeCheckboxes();
+});
+
+function initializeExpandCollapse() {
+    const expandButtons = document.querySelectorAll('.expand-btn');
+    
+    expandButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const orderId = this.getAttribute('data-order');
+            const isExpanded = this.getAttribute('data-expanded') === 'true';
+            
+            if (isExpanded) {
+                collapseOrder(orderId);
+                this.setAttribute('data-expanded', 'false');
+                this.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                `;
+            } else {
+                expandOrder(orderId);
+                this.setAttribute('data-expanded', 'true');
+                this.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                `;
+            }
+        });
+    });
+}
+
+function expandOrder(orderId) {
+    const productDetailRow = document.querySelector(`tr[data-parent-order="${orderId}"]`);
+    if (productDetailRow) {
+        productDetailRow.style.display = 'table-row';
+    }
+}
+
+function collapseOrder(orderId) {
+    const productDetailRow = document.querySelector(`tr[data-parent-order="${orderId}"]`);
+    if (productDetailRow) {
+        productDetailRow.style.display = 'none';
+    }
+}
+
+function viewOrderDetails(orderId) {
+    // Navigate to the order details page
+    window.location.href = `/order-details/${orderId}`;
+}
+
+function initializeCheckboxes() {
+    // Select all checkbox
+    const selectAllCheckbox = document.getElementById('select-all-orders');
+    const orderCheckboxes = document.querySelectorAll('.order-checkbox');
+    
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', function() {
+            const isChecked = this.checked;
+            orderCheckboxes.forEach(checkbox => {
+                checkbox.checked = isChecked;
+            });
+        });
+    }
+    
+    // Individual order checkboxes
+    orderCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            updateSelectAllState();
+        });
+    });
+}
+
+function updateSelectAllState() {
+    const selectAllCheckbox = document.getElementById('select-all-orders');
+    const orderCheckboxes = document.querySelectorAll('.order-checkbox');
+    
+    if (!selectAllCheckbox || orderCheckboxes.length === 0) return;
+    
+    const checkedCount = Array.from(orderCheckboxes).filter(cb => cb.checked).length;
+    const totalCount = orderCheckboxes.length;
+    
+    if (checkedCount === 0) {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = false;
+    } else if (checkedCount === totalCount) {
+        selectAllCheckbox.checked = true;
+        selectAllCheckbox.indeterminate = false;
+    } else {
+        selectAllCheckbox.checked = false;
+        selectAllCheckbox.indeterminate = true;
+    }
+}
+</script>
+{% endblock %}

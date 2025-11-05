@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Order Details - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Order #6709</h1>
+</div>
+
+<div class="order-details-page-container">
+    <div class="order-details-page-grid">
+        <!-- Left Column - Order Items and Cart Totals -->
+        <div class="order-details-items-section">
+            <!-- All Items Section -->
+            <div class="order-details-items-header">
+                <h2 class="order-details-items-title">All items</h2>
+                <div class="items-controls">
+                    <select class="ds-select" id="sort-items">
+                        <option value="name">Sort by Name</option>
+                        <option value="price">Sort by Price</option>
+                        <option value="quantity">Sort by Quantity</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="order-details-items-list">
+                <!-- Item 1 -->
+                <div class="order-details-item-card">
+                    <div class="order-details-item-image">
+                        <img src="/static/images/01-1-002_sv.jpg" alt="Product" class="order-details-item-thumb">
+                    </div>
+                    <div class="order-details-item-details">
+                        <div class="order-details-item-field">
+                            <label>Product name</label>
+                            <span class="order-details-item-name">Della Gao Laptop Backpack 15.6 Inch</span>
+                        </div>
+                        <div class="order-details-item-field">
+                            <label>Quantity</label>
+                            <span class="order-details-item-quantity">1</span>
+                        </div>
+                        <div class="order-details-item-field">
+                            <label>Price</label>
+                            <span class="order-details-item-price">$29.99</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="order-details-item-card">
+                    <div class="order-details-item-image">
+                        <img src="/static/images/01-1-011_sv.jpg" alt="Product" class="order-details-item-thumb">
+                    </div>
+                    <div class="order-details-item-details">
+                        <div class="order-details-item-field">
+                            <label>Product name</label>
+                            <span class="order-details-item-name">Emsa Travel Mug Light Thermo</span>
+                        </div>
+                        <div class="order-details-item-field">
+                            <label>Quantity</label>
+                            <span class="order-details-item-quantity">1</span>
+                        </div>
+                        <div class="order-details-item-field">
+                            <label>Price</label>
+                            <span class="order-details-item-price">$19.99</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="order-details-item-card">
+                    <div class="order-details-item-image">
+                        <img src="/static/images/01-1-002_sv.jpg" alt="Product" class="order-details-item-thumb">
+                    </div>
+                    <div class="order-details-item-details">
+                        <div class="order-details-item-field">
+                            <label>Product name</label>
+                            <span class="order-details-item-name">Doqaus Bluetooth Over Ear Headphones</span>
+                        </div>
+                        <div class="order-details-item-field">
+                            <label>Quantity</label>
+                            <span class="order-details-item-quantity">2</span>
+                        </div>
+                        <div class="order-details-item-field">
+                            <label>Price</label>
+                            <span class="order-details-item-price">$19.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cart Totals Section -->
+            <div class="order-details-cart-totals-section">
+                <h3 class="order-details-cart-totals-title">Cart Totals</h3>
+                <div class="order-details-totals-list">
+                    <div class="order-details-total-item">
+                        <span class="total-label">Subtotal:</span>
+                        <span class="order-details-total-value">$89.97</span>
+                    </div>
+                    <div class="order-details-total-item">
+                        <span class="total-label">Shipping:</span>
+                        <span class="order-details-total-value">$12.99</span>
+                    </div>
+                    <div class="order-details-total-item">
+                        <span class="total-label">Tax (GST):</span>
+                        <span class="order-details-total-value">$8.24</span>
+                    </div>
+                    <div class="order-details-total-item order-details-total-final">
+                        <span class="total-label">Total price:</span>
+                        <span class="order-details-total-value">$111.20</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Summary, Shipping, Payment, Delivery -->
+        <div class="order-details-summary-section">
+            <!-- Summary -->
+            <div class="order-details-summary-card">
+                <h3 class="order-details-summary-title">Summary</h3>
+                <div class="order-details-summary-details">
+                    <div class="order-details-summary-item">
+                        <span class="order-details-summary-label">Order ID</span>
+                        <span class="order-details-summary-value">#6709</span>
+                    </div>
+                    <div class="order-details-summary-item">
+                        <span class="order-details-summary-label">Date</span>
+                        <span class="order-details-summary-value">08 Nov 2021</span>
+                    </div>
+                    <div class="order-details-summary-item">
+                        <span class="order-details-summary-label">Total</span>
+                        <span class="order-details-summary-value order-details-total-highlight">$111.20</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shipping Address -->
+            <div class="order-details-shipping-card">
+                <h3 class="order-details-shipping-title">Shipping Address</h3>
+                <div class="order-details-shipping-address">
+                    <p>Olivia Cooper</p>
+                    <p>123 Main Street</p>
+                    <p>New York, NY 10001</p>
+                    <p>United States</p>
+                </div>
+            </div>
+            
+            <!-- Payment Method -->
+            <div class="order-details-payment-card">
+                <h3 class="order-details-payment-title">Payment Method</h3>
+                <div class="order-details-payment-details">
+                    <div class="payment-status">
+                        <span class="ds-badge ds-badge--color-success">Paid</span>
+                    </div>
+                    <p class="order-details-payment-method">Visa •••• 4242</p>
+                    <p class="order-details-payment-description">Transaction ID: TXN-789456123</p>
+                </div>
+            </div>
+            
+            <!-- Expected Delivery -->
+            <div class="order-details-delivery-card">
+                <h3 class="order-details-delivery-title">Expected Date Of Delivery</h3>
+                <div class="order-details-delivery-details">
+                    <p class="order-details-delivery-date">12 Nov 2021</p>
+                    <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary order-details-track-btn">
+                        <svg class="ds-btn__icon--start" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 3h15v13H1z"></path>
+                            <path d="M16 8h4l3 3v5h-7V8z"></path>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                        Track order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

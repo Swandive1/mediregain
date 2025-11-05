@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Företagsuppgifter - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                <div class="breadcrumb-item">
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item current">
+                    Företagsuppgifter
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="registration-page">
+                <div class="registration-header">
+                    <h1>Skapa företagskonto</h1>
+                    
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="step completed">
+                            <div class="step-bar"></div>
+                            <span class="step-label">E-post</span>
+                        </div>
+                        <div class="step active">
+                            <div class="step-bar"></div>
+                            <span class="step-label">Företagsuppgifter</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-bar"></div>
+                            <span class="step-label">Kontouppgifter</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-bar"></div>
+                            <span class="step-label">Emailbekräftelse</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="registration-content">
+                    <div class="registration-form-section">
+                        <div class="form-group">
+                            <label for="orgNumber" class="form-label">Organisationsnummer</label>
+                            <div class="input-with-button">
+                                <input type="text" id="orgNumber" class="form-input" placeholder="Ange organisationsnummer">
+                                <button class="btn-fetch" type="button" id="fetchBtn">
+                                    Hämta uppgifter
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                        <path d="M12 5l0 14" />
+                                        <path d="M18 13l-6 6" />
+                                        <path d="M6 13l6 6" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="error-message" id="orgNumberError" style="display: none;">
+                                Organisationsnumret är inte giltigt
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="companyName" class="form-label">Företagsnamn</label>
+                            <input type="text" id="companyName" class="form-input" placeholder="Ange företagsnamn">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <a href="signup-register.html" class="btn btn-outline btn-back">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                </svg>
+                                Tillbaka
+                            </a>
+                            <a href="signup-accountinfo.html" class="btn btn-primary btn-continue" id="continueBtn">
+                                Gå vidare
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="registration-benefits-section">
+                        <h2>Som företagskund kan du bland annat</h2>
+                        <ul class="benefits-list">
+                            <li>Skapa returer och reklamationer</li>
+                            <li>Anpassa dina kontoinställningar</li>
+                            <li>Se betalnings- och orderhistorik</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+    
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load header
+            fetch('header.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const headerContainer = document.getElementById('header-container');
+                    if (headerContainer) {
+                        headerContainer.innerHTML = data;
+                        // Apply fixed positioning to the header
+                        const header = document.querySelector('.header');
+                        if (header) {
+                            header.style.setProperty('position', 'fixed', 'important');
+                            header.style.setProperty('top', '0', 'important');
+                            header.style.setProperty('left', '0', 'important');
+                            header.style.setProperty('right', '0', 'important');
+                            header.style.setProperty('z-index', '1000', 'important');
+                            header.style.setProperty('width', '100%', 'important');
+                        }
+                        // Initialize header functionality after content is loaded
+                        if (typeof initializeHeader === 'function') {
+                            initializeHeader();
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+
+            // Load footer
+            fetch('footer.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const footerContainer = document.getElementById('footer-container');
+                    if (footerContainer) {
+                        footerContainer.innerHTML = data;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading footer:', error);
+                });
+
+            // Organization number validation
+            initializeOrgNumberValidation();
+        });
+
+        // Swedish Organization Number Validation
+        function isValidSwedishOrgnr(orgnr) {
+            if (typeof orgnr !== 'string') {
+                return false;
+            }
+
+            // 1. Clean the input and check basic format
+            const cleanedOrgnr = orgnr.replace(/\D/g, '');
+
+            if (!/^\d{10}$/.test(cleanedOrgnr)) {
+                return false;
+            }
+
+            // For companies, the "month" (3rd and 4th digits) must be >= 20
+            const monthPart = parseInt(cleanedOrgnr.substring(2, 4), 10);
+            if (monthPart < 20) {
+                return false;
+            }
+            
+            // 2. Apply the Luhn algorithm
+            let totalSum = 0;
+            
+            // Iterate over the first 9 digits
+            for (let i = 0; i < 9; i++) {
+                let digit = parseInt(cleanedOrgnr[i], 10);
+                
+                // Multiply every other digit by 2, starting with the first
+                const multiplier = (i % 2 === 0) ? 2 : 1;
+                let product = digit * multiplier;
+                
+                // If the product is a two-digit number, sum its digits
+                if (product >= 10) {
+                    totalSum += Math.floor(product / 10) + (product % 10);
+                } else {
+                    totalSum += product;
+                }
+            }
+
+            // 3. Calculate and compare the check digit
+            const calculatedCheckDigit = (10 - (totalSum % 10)) % 10;
+            const actualCheckDigit = parseInt(cleanedOrgnr[9], 10);
+
+            return calculatedCheckDigit === actualCheckDigit;
+        }
+
+        function initializeOrgNumberValidation() {
+            const orgNumberInput = document.getElementById('orgNumber');
+            const fetchBtn = document.getElementById('fetchBtn');
+            const errorMessage = document.getElementById('orgNumberError');
+            const continueBtn = document.querySelector('.btn-continue');
+
+            function validateOrgNumber() {
+                const orgNumber = orgNumberInput.value.trim();
+                
+                if (orgNumber === '') {
+                    // Clear error state
+                    orgNumberInput.classList.remove('error');
+                    errorMessage.style.display = 'none';
+                    continueBtn.disabled = false;
+                    return true;
+                }
+
+                const isValid = isValidSwedishOrgnr(orgNumber);
+                
+                if (isValid) {
+                    // Valid organization number
+                    orgNumberInput.classList.remove('error');
+                    errorMessage.style.display = 'none';
+                    continueBtn.disabled = false;
+                } else {
+                    // Invalid organization number
+                    orgNumberInput.classList.add('error');
+                    errorMessage.style.display = 'block';
+                    continueBtn.disabled = true;
+                }
+                
+                return isValid;
+            }
+
+            // Validate on input change
+            orgNumberInput.addEventListener('input', validateOrgNumber);
+
+            // Validate on fetch button click
+            fetchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const isValid = validateOrgNumber();
+                
+                if (isValid && orgNumberInput.value.trim() !== '') {
+                    // Simulate fetching company data
+                    alert('Företagsuppgifter hämtade! (Simulerat)');
+                    // In a real application, you would fetch actual company data here
+                }
+            });
+
+            // Handle continue button click
+            if (continueBtn) {
+                continueBtn.addEventListener('click', function(e) {
+                    const isValid = validateOrgNumber();
+                    if (!isValid) {
+                        e.preventDefault();
+                        return;
+                    }
+                    
+                    // Store the form data for the next page
+                    const formData = {
+                        orgNumber: orgNumberInput.value.trim(),
+                        companyName: document.getElementById('companyName').value.trim()
+                    };
+                    
+                    // Store in sessionStorage for the next page
+                    sessionStorage.setItem('companyData', JSON.stringify(formData));
+                });
+            }
+
+            // Initial validation
+            validateOrgNumber();
+        }
+    </script>
+</body>
+</html>

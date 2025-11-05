@@ -1,0 +1,1514 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Lots - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Manage Lots</h1>
+    <div class="ds-text-sm ds-text-muted" id="lots-summary">Loading lots...</div>
+</div>
+
+<div class="ds-table__toolbar">
+    <div class="ds-table__filter">
+        <div class="ds-field">
+            <label class="ds-field__label" for="search-input">Search</label>
+            <div class="ds-search">
+                <div class="ds-search__input">
+        <svg class="ds-search__icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input class="ds-form-control ds-input" type="text" id="search-input" placeholder="Search lots...">
+                    <button class="ds-search__clear" id="search-clear" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+    </div>
+            </div>
+        </div>
+        <div class="ds-field">
+            <label class="ds-field__label" for="status-filter">Status</label>
+            <select id="status-filter" class="ds-form-control ds-select">
+                <option value="">All Status</option>
+                <option value="live">Live</option>
+                <option value="pending">Pending</option>
+                <option value="missing">Missing</option>
+                <option value="inactive">Inactive</option>
+            </select>
+</div>
+
+        <div class="ds-field">
+            <label class="ds-field__label" for="expiry-filter">Expiry</label>
+            <select id="expiry-filter" class="ds-form-control ds-select">
+                <option value="">All Expiry</option>
+                <option value="1-5">1-5 months</option>
+                <option value="6-12">6-12 months</option>
+                <option value="expired">Expired</option>
+                <option value="valid">Valid</option>
+            </select>
+    </div>
+</div>
+
+    <div class="ds-table__actions">
+        <button class="ds-btn ds-btn--variant-outline ds-btn--color-primary" id="import-btn" onclick="window.location.href='{{ url_for('main.import_lots') }}'">
+            <span class="ds-btn__icon--start">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </span>
+            Import New Lots
+        </button>
+        <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary" id="add-lot-btn" onclick="window.location.href='{{ url_for('main.add_lot') }}'">
+            <span class="ds-btn__icon--start">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+            </span>
+            Add New Lot
+                </button>
+    </div>
+    </div>
+
+<div class="ds-page-content">
+    <!-- Tab Navigation -->
+    <div class="ds-tab-navigation">
+        <button class="ds-tab-btn ds-tab-btn--active" data-tab="live">
+            Live Lots <span class="ds-tab-count" id="live-count">0</span>
+        </button>
+        <button class="ds-tab-btn" data-tab="pending">
+            Pending Review <span class="ds-tab-count" id="pending-count">0</span>
+        </button>
+        <button class="ds-tab-btn" data-tab="missing">
+            Missing Product <span class="ds-tab-count" id="missing-count">0</span>
+        </button>
+        <button class="ds-tab-btn" data-tab="inactive">
+            Inactive Lots <span class="ds-tab-count" id="inactive-count">0</span>
+        </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="ds-tab-content">
+        <!-- Live Lots Tab -->
+        <div id="live-tab" class="ds-tab-pane ds-tab-pane--active">
+            <div class="datatable-tab-header">
+                <div class="ds-tab-helptitle">Live Lots</div>
+                <div class="ds-tab-helptext">Active lots currently available for sale</div>
+            </div>
+            
+            <div class="ds-table__container">
+                <table class="ds-table__table ds-table--layout-lots">
+                    <thead class="ds-table__head">
+                        <tr class="ds-table__row">
+                            <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" id="select-all-live">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </th>
+                            <th class="ds-table__cell">Lot No.</th>
+                            <th class="ds-table__cell">Item No.</th>
+                            <th class="ds-table__cell">Item Description</th>
+                            <th class="ds-table__cell">Stock Group</th>
+                            <th class="ds-table__cell">Rev. (Realized / Potential)</th>
+                            <th class="ds-table__cell">Stock (Orig. / Avail / Rsvd)</th>
+                            <th class="ds-table__cell">Sale Price</th>
+                            <th class="ds-table__cell">Status</th>
+                            <th class="ds-table__cell ds-table__cell--kind-action">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="ds-table__body">
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT001</td>
+                            <td class="ds-table__cell">ITEM001</td>
+                            <td class="ds-table__cell">Sample Product Description</td>
+                            <td class="ds-table__cell">1-5 months</td>
+                            <td class="ds-table__cell">$1,000 / $2,000</td>
+                            <td class="ds-table__cell">100 / 80 / 20</td>
+                            <td class="ds-table__cell">$25.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-success">Active                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT002</td>
+                            <td class="ds-table__cell">ITEM002</td>
+                            <td class="ds-table__cell">Another Product Description</td>
+                            <td class="ds-table__cell">6-12 months</td>
+                            <td class="ds-table__cell">$500 / $1,500</td>
+                            <td class="ds-table__cell">50 / 45 / 5</td>
+                            <td class="ds-table__cell">$30.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-success">Active                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pending Review Tab -->
+        <div id="pending-tab" class="ds-tab-pane">
+            <div class="datatable-tab-header">
+                <div class="ds-tab-helptitle">Pending Review</div>
+                <div class="ds-tab-helptext">Lots awaiting approval before going live</div>
+            </div>
+            
+            <div class="ds-table__container">
+                <table class="ds-table__table ds-table--layout-lots">
+                    <thead class="ds-table__head">
+                        <tr class="ds-table__row">
+                            <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" id="select-all-pending">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </th>
+                            <th class="ds-table__cell">Lot No.</th>
+                            <th class="ds-table__cell">Item No.</th>
+                            <th class="ds-table__cell">Item Description</th>
+                            <th class="ds-table__cell">Stock Group</th>
+                            <th class="ds-table__cell">Rev. (Realized / Potential)</th>
+                            <th class="ds-table__cell">Stock (Orig. / Avail / Rsvd)</th>
+                            <th class="ds-table__cell">Sale Price</th>
+                            <th class="ds-table__cell">Status</th>
+                            <th class="ds-table__cell ds-table__cell--kind-action">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="ds-table__body">
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT003</td>
+                            <td class="ds-table__cell">ITEM003</td>
+                            <td class="ds-table__cell">Pending Product Description</td>
+                            <td class="ds-table__cell">1-5 months</td>
+                            <td class="ds-table__cell">$0 / $1,200</td>
+                            <td class="ds-table__cell">75 / 75 / 0</td>
+                            <td class="ds-table__cell">$20.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-warning">Pending                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT006</td>
+                            <td class="ds-table__cell">ITEM006</td>
+                            <td class="ds-table__cell">Another Pending Product</td>
+                            <td class="ds-table__cell">6-12 months</td>
+                            <td class="ds-table__cell">$0 / $800</td>
+                            <td class="ds-table__cell">50 / 50 / 0</td>
+                            <td class="ds-table__cell">$15.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-warning">Pending                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT007</td>
+                            <td class="ds-table__cell">ITEM007</td>
+                            <td class="ds-table__cell">Third Pending Product</td>
+                            <td class="ds-table__cell">1-5 months</td>
+                            <td class="ds-table__cell">$0 / $1,500</td>
+                            <td class="ds-table__cell">100 / 100 / 0</td>
+                            <td class="ds-table__cell">$30.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-warning">Pending                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Missing Product Tab -->
+        <div id="missing-tab" class="ds-tab-pane">
+            <div class="datatable-tab-header">
+                <div class="ds-tab-helptitle">Missing Product</div>
+                <div class="ds-tab-helptext">Lots that could not be matched to existing products</div>
+            </div>
+            
+            <div class="ds-table__container">
+                <table class="ds-table__table ds-table--layout-lots">
+                    <thead class="ds-table__head">
+                        <tr class="ds-table__row">
+                            <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" id="select-all-missing">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </th>
+                            <th class="ds-table__cell">Lot No.</th>
+                            <th class="ds-table__cell">Item No.</th>
+                            <th class="ds-table__cell">Item Description</th>
+                            <th class="ds-table__cell">Stock Group</th>
+                            <th class="ds-table__cell">Rev. (Realized / Potential)</th>
+                            <th class="ds-table__cell">Stock (Orig. / Avail / Rsvd)</th>
+                            <th class="ds-table__cell">Sale Price</th>
+                            <th class="ds-table__cell">Status</th>
+                            <th class="ds-table__cell ds-table__cell--kind-action">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="ds-table__body">
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT004</td>
+                            <td class="ds-table__cell">ITEM004</td>
+                            <td class="ds-table__cell">Missing Product Description</td>
+                            <td class="ds-table__cell">Unknown</td>
+                            <td class="ds-table__cell">$0 / $0</td>
+                            <td class="ds-table__cell">50 / 50 / 0</td>
+                            <td class="ds-table__cell">$0.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-danger">Missing                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Link to Product" onclick="linkToProduct('ITEM004')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M9 15l6 -6" />
+                                            <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+                                            <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" />
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT008</td>
+                            <td class="ds-table__cell">ITEM008</td>
+                            <td class="ds-table__cell">Another Missing Product</td>
+                            <td class="ds-table__cell">Unknown</td>
+                            <td class="ds-table__cell">$0 / $0</td>
+                            <td class="ds-table__cell">25 / 25 / 0</td>
+                            <td class="ds-table__cell">$0.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-danger">Missing                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Link to Product" onclick="linkToProduct('ITEM008')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M9 15l6 -6" />
+                                            <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+                                            <path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" />
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Inactive Lots Tab -->
+        <div id="inactive-tab" class="ds-tab-pane">
+            <div class="datatable-tab-header">
+                <div class="ds-tab-helptitle">Inactive Lots</div>
+                <div class="ds-tab-helptext">Deactivated lots that are not available for sale</div>
+            </div>
+            
+            <div class="ds-table__container">
+                <table class="ds-table__table ds-table--layout-lots">
+                    <thead class="ds-table__head">
+                        <tr class="ds-table__row">
+                            <th class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" id="select-all-inactive">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </th>
+                            <th class="ds-table__cell">Lot No.</th>
+                            <th class="ds-table__cell">Item No.</th>
+                            <th class="ds-table__cell">Item Description</th>
+                            <th class="ds-table__cell">Stock Group</th>
+                            <th class="ds-table__cell">Rev. (Realized / Potential)</th>
+                            <th class="ds-table__cell">Stock (Orig. / Avail / Rsvd)</th>
+                            <th class="ds-table__cell">Sale Price</th>
+                            <th class="ds-table__cell">Status</th>
+                            <th class="ds-table__cell ds-table__cell--kind-action">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="ds-table__body">
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT005</td>
+                            <td class="ds-table__cell">ITEM005</td>
+                            <td class="ds-table__cell">Inactive Product Description</td>
+                            <td class="ds-table__cell">12+ months</td>
+                            <td class="ds-table__cell">$2,000 / $0</td>
+                            <td class="ds-table__cell">200 / 0 / 200</td>
+                            <td class="ds-table__cell">$15.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-neutral">Inactive                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT009</td>
+                            <td class="ds-table__cell">ITEM009</td>
+                            <td class="ds-table__cell">Another Inactive Product</td>
+                            <td class="ds-table__cell">12+ months</td>
+                            <td class="ds-table__cell">$1,500 / $0</td>
+                            <td class="ds-table__cell">150 / 0 / 150</td>
+                            <td class="ds-table__cell">$12.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-neutral">Inactive                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="ds-table__row">
+                            <td class="ds-table__cell ds-table__cell--kind-checkbox">
+                                <label class="ds-checkbox">
+                                    <input type="checkbox" class="row-checkbox">
+                                    <span class="ds-checkbox__box"></span>
+                                </label>
+                            </td>
+                            <td class="ds-table__cell">LOT010</td>
+                            <td class="ds-table__cell">ITEM010</td>
+                            <td class="ds-table__cell">Third Inactive Product</td>
+                            <td class="ds-table__cell">12+ months</td>
+                            <td class="ds-table__cell">$3,000 / $0</td>
+                            <td class="ds-table__cell">300 / 0 / 300</td>
+                            <td class="ds-table__cell">$18.00</td>
+                            <td class="ds-table__cell">
+                                <span class="ds-badge ds-badge--color-neutral">Inactive                            </td>
+                            <td class="ds-table__cell ds-table__cell--kind-action">
+                                <div class="ds-table__actions">
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="View">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                    </button>
+                                    <button class="ds-btn ds-btn--icon ds-btn--variant-ghost" title="Edit" onclick="editLot('LOT-001')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="m18.5 2.5 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Link Product Modal -->
+<div id="link-product-modal" class="modal">
+    <div class="modal-backdrop" onclick="closeLinkProductModal()"></div>
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2>Link to Existing Product</h2>
+            <button class="modal-close" onclick="closeLinkProductModal()">
+                <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="product-search">Search and Select Product</label>
+                <div class="searchable-dropdown">
+                    <div class="dropdown-input" id="product-dropdown-trigger">
+                        <input type="text" id="product-search" placeholder="Search products..." autocomplete="off" readonly>
+                        <div class="dropdown-arrow">
+                            <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="dropdown-menu" id="product-dropdown">
+                        <div class="dropdown-search">
+                            <input type="text" id="product-filter" placeholder="Filter products..." autocomplete="off">
+                        </div>
+                        <div class="dropdown-options" id="product-options">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+                    <input type="hidden" id="selected-product-id" name="product_id" value="">
+                </div>
+            </div>
+            
+            <div id="selected-product-preview" class="selected-product-preview" style="display: none;">
+                <h3>Selected Product</h3>
+                <div class="selected-product-card">
+                    <div class="product-info">
+                        <div class="product-image">
+                            <img id="selected-product-image" src="" alt="Product">
+                        </div>
+                        <div class="product-details">
+                            <div class="product-name" id="selected-product-name"></div>
+                            <div class="product-meta">
+                                <span class="product-sku" id="selected-product-sku"></span>
+                                <span class="product-category" id="selected-product-category"></span>
+                            </div>
+                            <div class="product-description" id="selected-product-description"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="send-to-review-btn" onclick="sendToReview()" disabled>Send to Review</button>
+            <button type="button" class="btn btn-secondary" onclick="closeLinkProductModal()">Cancel</button>
+            
+        </div>
+    </div>
+</div>
+
+<!-- Create Product Modal -->
+<div id="create-product-modal" class="modal">
+    <div class="modal-backdrop" onclick="closeCreateProductModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create New Product</h2>
+            <button class="modal-close" onclick="closeCreateProductModal()">
+                <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="create-product-form">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-sku">Article Number</label>
+                    <input type="text" id="product-sku" name="sku" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category">Category</label>
+                    <select id="product-category" name="category_id" required>
+                        <option value="">Select Category</option>
+                        <!-- Categories will be loaded here -->
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeCreateProductModal()">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="saveNewProduct()">Create Product</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add New Lot Modal -->
+<div id="add-lot-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="lot-modal-title">Add New Lot</h2>
+        </div>
+        <div class="modal-body">
+            <form id="add-lot-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lot-number">Lot Number</label>
+                        <input type="text" id="lot-number" name="lot_number" required placeholder="e.g., 20200601004">
+                    </div>
+                    <div class="form-group">
+                        <label for="lot-item-desc">Item Description</label>
+                        <input type="text" id="lot-item-desc" name="item_desc" required placeholder="e.g., Andningssystem">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lot-product-search">Connected to product (in catalogue)</label>
+                    <div class="searchable-dropdown">
+                        <div class="dropdown-input" onclick="toggleLotProductDropdown()">
+                            <input type="text" id="lot-product-search" placeholder="Search products..." autocomplete="off" readonly>
+                            <div class="dropdown-arrow">
+                                <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                    <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="dropdown-menu" id="lot-product-dropdown">
+                            <div class="dropdown-search">
+                                <input type="text" id="lot-product-filter" placeholder="Filter products..." autocomplete="off">
+                            </div>
+                            <div class="dropdown-options" id="lot-product-options">
+                                <!-- Products will be loaded here -->
+                            </div>
+                        </div>
+                        <input type="hidden" id="lot-selected-product-id" name="product_id" value="">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lot-expiration">Expiration Date</label>
+                        <input type="date" id="lot-expiration" name="expiration" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lot-stock-group">Stock Group</label>
+                        <select id="lot-stock-group" name="stock_group" required>
+                            <option value="">Select Stock Group</option>
+                            <option value="1-5 months">1-5 months</option>
+                            <option value="6-12 months">6-12 months</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Valid">Valid</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lot-value">Value On Hand (SEK)</label>
+                        <input type="text" id="lot-value" name="value_on_hand" placeholder="219546">
+                    </div>
+                    <div class="form-group">
+                        <label for="lot-quantity">Quantity On Hand</label>
+                        <input type="text" id="lot-quantity" name="quantity" required placeholder="10500">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lot-manager">Product Manager</label>
+                        <input type="text" id="lot-manager" name="product_manager" required placeholder="e.g., Anna Holmgren">
+                    </div>
+                    <div class="form-group">
+                        <label for="lot-vendor">Item Vendor</label>
+                        <input type="text" id="lot-vendor" name="item_vendor" required placeholder="e.g., 287528 - Hsiner Co., LTD.">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lot-cost">Cost Per Unit (SEK)</label>
+                        <input type="text" id="lot-cost" name="cost_per_unit" placeholder="20.91">
+                    </div>
+                    <div class="form-group">
+                        <label for="lot-markup">Markup %</label>
+                        <input type="text" id="lot-markup" name="markup" placeholder="30">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lot-sale-price">Sale Price Per Unit (SEK)</label>
+                    <input type="text" id="lot-sale-price" name="sale_price" placeholder="27.18" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lot-status">Initial Status</label>
+                    <select id="lot-status" name="status">
+                        <option value="pending">Pending Review</option>
+                        <option value="active">Active (Live)</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeAddLotModal()">Cancel</button>
+            <button type="button" class="btn btn-primary" id="save-lot-btn" onclick="saveLot()">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- Import Lots Modal -->
+<div id="import-lots-modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Import New Lots</h2>
+        </div>
+        <div class="modal-body">
+            <!-- Empty for now - content will be added later -->
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="closeImportLotsModal()">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="importLots()">Import</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Lot Modal -->
+<div id="edit-lot-modal" class="modal">
+    <div class="modal-backdrop" onclick="closeEditLotModal()"></div>
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2>Edit Lot</h2>
+            <button class="modal-close" onclick="closeEditLotModal()">
+                <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form class="lot-edit-form" id="edit-lot-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-lot-number">Lot Number (Batch ID)</label>
+                            <div class="label-description">Unique manufacturer batch identifier for traceability</div>
+                        </div>
+                        <input type="text" id="edit-lot-number" name="lot_number" value="20200601004" readonly>
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-item-description">Item Description</label>
+                            <div class="label-description">Product name in Swedish</div>
+                        </div>
+                        <input type="text" id="edit-item-description" name="item_description" value="Andningssystem" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="edit-item-number">Item Number (SKU)</label>
+                        <div class="label-description">Stock Keeping Unit - product identifier</div>
+                    </div>
+                    <input type="text" id="edit-item-number" name="item_number" value="6014201" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-connected-product">Connected to product (in catalogue)</label>
+                    <div class="custom-dropdown" id="edit-product-dropdown-custom">
+                        <div class="dropdown-selected" id="edit-dropdown-selected">
+                            <span id="edit-selected-text">6014201 | Andningssystem</span>
+                            <svg class="dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-options" id="edit-dropdown-options">
+                            <div class="dropdown-option product-found" data-value="6014201">6014201 | Andningssystem</div>
+                            <div class="dropdown-option product-found" data-value="60702207">60702207 | Skumförband med silikon</div>
+                            <div class="dropdown-option product-found" data-value="828807">828807 | CERTAS Plus Regular Valve System</div>
+                            <div class="dropdown-option product-found" data-value="200128">200128 | Förkläde</div>
+                            <div class="dropdown-option product-found" data-value="EFRY0030">EFRY0030 | Matningsset förlängt ENFit</div>
+                            <div class="dropdown-option product-found" data-value="EFRS0030">EFRS0030 | Matningsset förlängt ENFit</div>
+                        </div>
+                        <input type="hidden" id="edit-connected-product" name="connected_product" value="6014201">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-expiration-date">Expiration Date</label>
+                            <div class="label-description">Use-by date for product safety</div>
+                        </div>
+                        <input type="date" id="edit-expiration-date" name="expiration_date" value="2025-08-29">
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-stock-group">Expiration Stock Group</label>
+                            <div class="label-description">Risk classification based on expiration proximity</div>
+                        </div>
+                        <select id="edit-stock-group" name="stock_group">
+                            <option value="1-5 months" selected>1-5 months</option>
+                            <option value="6-12 months">6-12 months</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Valid">Valid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-value-on-hand">Total Value On Hand</label>
+                            <div class="label-description">Total monetary value of this lot (Quantity × Unit Cost)</div>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="edit-value-on-hand" name="value_on_hand" value="219">
+                            <div class="input-group-append">
+                                <span class="input-group-text">SEK</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-quantity-on-hand">Quantity On Hand</label>
+                            <div class="label-description">Number of individual sellable units in this lot</div>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="edit-quantity-on-hand" name="quantity_on_hand" value="546">
+                            <div class="input-group-append">
+                                <span class="input-group-text">units</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-product-manager">Product Manager</label>
+                            <div class="label-description">Employee responsible for this product line</div>
+                        </div>
+                        <input type="text" id="edit-product-manager" name="product_manager" value="Anna Holmgren">
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-item-vendor">Vendor Number</label>
+                            <div class="label-description">Supplier/manufacturer identifier</div>
+                        </div>
+                        <input type="text" id="edit-item-vendor" name="item_vendor" value="10">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-cost-per-unit">Unit Cost (Calculated)</label>
+                            <div class="label-description">Calculated as: Total Value ÷ Quantity</div>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="edit-cost-per-unit" name="cost_per_unit" value="25" readonly>
+                            <div class="input-group-append">
+                                <span class="input-group-text">SEK/unit</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="label-container">
+                            <label for="edit-markup-percent">Markup Percentage</label>
+                            <div class="label-description">Profit margin to add to unit cost</div>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="edit-markup-percent" name="markup_percent" value="40">
+                            <div class="input-group-append">
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="edit-sale-price-per-unit">Sale Price Per Unit</label>
+                        <div class="label-description">Final selling price (Unit Cost + Markup)</div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="edit-sale-price-per-unit" name="sale_price_per_unit" value="0.40" readonly>
+                        <div class="input-group-append">
+                            <span class="input-group-text">SEK</span>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="ds-btn ds-btn--variant-outline ds-btn--color-neutral" onclick="closeEditLotModal()">Cancel</button>
+            <button type="button" class="ds-btn ds-btn--variant-solid ds-btn--color-primary" onclick="saveEditedLot()">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- Link to Product Modal -->
+<div id="link-product-modal" class="modal">
+    <div class="modal-backdrop" onclick="closeLinkProductModal()"></div>
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2>Link to Existing Product</h2>
+            <button class="modal-close" onclick="closeLinkProductModal()">
+                <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form class="link-product-form" id="link-product-form">
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="link-lot-number">Lot Number</label>
+                        <div class="label-description">The lot that needs to be linked to a product</div>
+                    </div>
+                    <input type="text" id="link-lot-number" name="lot_number" readonly>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="link-item-number">Item Number (SKU)</label>
+                        <div class="label-description">Current item number from the lot</div>
+                    </div>
+                    <input type="text" id="link-item-number" name="item_number" readonly>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="link-item-description">Item Description</label>
+                        <div class="label-description">Current description from the lot</div>
+                    </div>
+                    <input type="text" id="link-item-description" name="item_description" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="link-connected-product">Link to existing product (in catalogue)</label>
+                    <div class="custom-dropdown" id="link-product-dropdown-custom">
+                        <div class="dropdown-selected" id="link-dropdown-selected">
+                            <span id="link-selected-text">Select a product...</span>
+                            <svg class="dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="dropdown-options" id="link-dropdown-options">
+                            <div class="dropdown-search">
+                                <input type="text" id="link-product-search" placeholder="Search products..." autocomplete="off">
+                            </div>
+                            <div class="dropdown-options-list" id="link-dropdown-options-list">
+                                <!-- Products will be loaded dynamically -->
+                            </div>
+                        </div>
+                        <input type="hidden" id="link-connected-product" name="connected_product" value="">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="label-container">
+                        <label for="link-notes">Link Notes (Optional)</label>
+                        <div class="label-description">Additional notes about this product link</div>
+                    </div>
+                    <textarea id="link-notes" name="link_notes" rows="3" placeholder="Enter any notes about linking this lot to the product..."></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="ds-btn ds-btn--variant-outline ds-btn--color-neutral" onclick="closeLinkProductModal()">Cancel</button>
+            <button type="button" class="ds-btn ds-btn--variant-solid ds-btn--color-primary" onclick="saveProductLink()">Link Product</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dropdown-menu.js') }}"></script>
+
+<script>
+// Tab and checkbox functionality for manage-lots tables
+document.addEventListener('DOMContentLoaded', function() {
+    // Tab switching functionality
+    const tabButtons = document.querySelectorAll('.ds-tab-btn');
+    const tabPanes = document.querySelectorAll('.ds-tab-pane');
+    
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const targetTab = button.getAttribute('data-tab');
+            
+            // Remove active class from all buttons and panes
+            tabButtons.forEach(btn => btn.classList.remove('ds-tab-btn--active'));
+            tabPanes.forEach(pane => pane.classList.remove('ds-tab-pane--active'));
+            
+            // Add active class to clicked button and corresponding pane
+            button.classList.add('ds-tab-btn--active');
+            const targetPane = document.getElementById(targetTab + '-tab');
+            if (targetPane) {
+                targetPane.classList.add('ds-tab-pane--active');
+            }
+        });
+    });
+    // Function to update select all checkbox state
+    function updateSelectAllCheckboxState(selectAllId, tableId) {
+        const selectAllCheckbox = document.getElementById(selectAllId);
+        const rowCheckboxes = document.querySelectorAll(`#${tableId} .row-checkbox`);
+        
+        if (!selectAllCheckbox || rowCheckboxes.length === 0) return;
+        
+        const checkedCount = Array.from(rowCheckboxes).filter(cb => cb.checked).length;
+        const totalCount = rowCheckboxes.length;
+        
+        if (checkedCount === 0) {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = false;
+        } else if (checkedCount === totalCount) {
+            selectAllCheckbox.checked = true;
+            selectAllCheckbox.indeterminate = false;
+        } else {
+            selectAllCheckbox.checked = false;
+            selectAllCheckbox.indeterminate = true;
+        }
+    }
+    
+    // Handle select all checkboxes
+    function handleSelectAll(selectAllId, tableId) {
+        const selectAllCheckbox = document.getElementById(selectAllId);
+        const rowCheckboxes = document.querySelectorAll(`#${tableId} .row-checkbox`);
+        
+        if (!selectAllCheckbox) return;
+        
+        const isChecked = selectAllCheckbox.checked;
+        rowCheckboxes.forEach(checkbox => {
+            checkbox.checked = isChecked;
+        });
+        
+        // Update the select all state after individual changes
+        updateSelectAllCheckboxState(selectAllId, tableId);
+    }
+    
+    // Set up event listeners for all tables
+    const tables = [
+        { selectAllId: 'select-all-live', tableId: 'live-table' },
+        { selectAllId: 'select-all-pending', tableId: 'pending-table' },
+        { selectAllId: 'select-all-missing', tableId: 'missing-table' },
+        { selectAllId: 'select-all-inactive', tableId: 'inactive-table' }
+    ];
+    
+    tables.forEach(({ selectAllId, tableId }) => {
+        // Select all checkbox
+        const selectAllCheckbox = document.getElementById(selectAllId);
+        if (selectAllCheckbox) {
+            selectAllCheckbox.addEventListener('change', () => {
+                handleSelectAll(selectAllId, tableId);
+            });
+        }
+        
+        // Individual row checkboxes
+        const rowCheckboxes = document.querySelectorAll(`#${tableId} .row-checkbox`);
+        rowCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                checkbox.closest('tr').classList.toggle('ds-table__row--state-selected', checkbox.checked);
+                updateSelectAllCheckboxState(selectAllId, tableId);
+            });
+        });
+    });
+});
+
+// Edit lot functionality
+function editLot(lotId) {
+    // For demo purposes, populate with sample data
+    // In a real app, you'd fetch the lot data from the server
+    document.getElementById('edit-lot-number').value = lotId;
+    document.getElementById('edit-item-description').value = 'Andningssystem';
+    document.getElementById('edit-item-number').value = '6014201';
+    document.getElementById('edit-expiration-date').value = '2025-08-29';
+    document.getElementById('edit-stock-group').value = '1-5 months';
+    document.getElementById('edit-value-on-hand').value = '219';
+    document.getElementById('edit-quantity-on-hand').value = '546';
+    document.getElementById('edit-product-manager').value = 'Anna Holmgren';
+    document.getElementById('edit-item-vendor').value = '10';
+    document.getElementById('edit-cost-per-unit').value = '25';
+    document.getElementById('edit-markup-percent').value = '40';
+    document.getElementById('edit-sale-price-per-unit').value = '0.40';
+    
+    // Show the modal
+    document.getElementById('edit-lot-modal').classList.add('show');
+}
+
+function closeEditLotModal() {
+    document.getElementById('edit-lot-modal').classList.remove('show');
+}
+
+function saveEditedLot() {
+    // Get form data
+    const formData = {
+        lot_number: document.getElementById('edit-lot-number').value,
+        item_description: document.getElementById('edit-item-description').value,
+        item_number: document.getElementById('edit-item-number').value,
+        connected_product: document.getElementById('edit-connected-product').value,
+        expiration_date: document.getElementById('edit-expiration-date').value,
+        stock_group: document.getElementById('edit-stock-group').value,
+        value_on_hand: document.getElementById('edit-value-on-hand').value,
+        quantity_on_hand: document.getElementById('edit-quantity-on-hand').value,
+        product_manager: document.getElementById('edit-product-manager').value,
+        item_vendor: document.getElementById('edit-item-vendor').value,
+        cost_per_unit: document.getElementById('edit-cost-per-unit').value,
+        markup_percent: document.getElementById('edit-markup-percent').value,
+        sale_price_per_unit: document.getElementById('edit-sale-price-per-unit').value
+    };
+    
+    // Here you would typically send the data to the server
+    console.log('Saving lot:', formData);
+    
+    // For demo purposes, just close the modal
+    closeEditLotModal();
+    
+    // Show success message
+    alert('Lot updated successfully!');
+    }
+    
+    // Link to Product Modal Functions
+    function linkToProduct(itemNumber) {
+        // Get the lot data from the current row
+        const lotNumber = 'LOT004'; // This would be dynamic in real implementation
+        const itemDescription = 'Missing Product Description'; // This would be dynamic
+        
+        // Populate the modal with lot data
+        document.getElementById('link-lot-number').value = lotNumber;
+        document.getElementById('link-item-number').value = itemNumber;
+        document.getElementById('link-item-description').value = itemDescription;
+        
+        // Reset the product selection
+        document.getElementById('link-selected-text').textContent = 'Select a product...';
+        document.getElementById('link-connected-product').value = '';
+        document.getElementById('link-product-search').value = '';
+        
+        // Load products for the dropdown
+        loadProductsForLink();
+        
+        // Show the modal
+        document.getElementById('link-product-modal').classList.add('show');
+    }
+    
+    function loadProductsForLink() {
+        // Fetch products from the database
+        fetch('/products')
+            .then(response => response.json())
+            .then(data => {
+                const optionsList = document.getElementById('link-dropdown-options-list');
+                optionsList.innerHTML = '';
+                
+                data.products.forEach(product => {
+                    const option = document.createElement('div');
+                    option.className = 'dropdown-option product-found';
+                    option.setAttribute('data-value', product.id);
+                    option.textContent = `${product.article_no} | ${product.name}`;
+                    option.addEventListener('click', function() {
+                        selectProductForLink(product.id, `${product.article_no} | ${product.name}`);
+                    });
+                    optionsList.appendChild(option);
+                });
+            })
+            .catch(error => {
+                console.error('Error loading products:', error);
+                // Fallback to static products if API fails
+                loadStaticProductsForLink();
+            });
+    }
+    
+    function loadStaticProductsForLink() {
+        const staticProducts = [
+            { id: '6014201', name: 'Andningssystem' },
+            { id: '60702207', name: 'Skumförband med silikon' },
+            { id: '828807', name: 'CERTAS Plus Regular Valve System' },
+            { id: '200128', name: 'Förkläde' },
+            { id: 'EFRY0030', name: 'Matningsset förlängt ENFit' },
+            { id: 'EFRS0030', name: 'Matningsset förlängt ENFit' }
+        ];
+        
+        const optionsList = document.getElementById('link-dropdown-options-list');
+        optionsList.innerHTML = '';
+        
+        staticProducts.forEach(product => {
+            const option = document.createElement('div');
+            option.className = 'dropdown-option product-found';
+            option.setAttribute('data-value', product.id);
+            option.textContent = `${product.id} | ${product.name}`;
+            option.addEventListener('click', function() {
+                selectProductForLink(product.id, `${product.id} | ${product.name}`);
+            });
+            optionsList.appendChild(option);
+        });
+    }
+    
+    function loadProductsForMainDropdown() {
+        console.log('Loading products for main dropdown...');
+        
+        // Try to fetch products from the database
+        fetch('/products')
+            .then(response => {
+                console.log('API response:', response);
+                if (!response.ok) {
+                    throw new Error('API not available');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Products data:', data);
+                const optionsList = document.getElementById('product-options');
+                if (!optionsList) {
+                    console.error('product-options element not found');
+                    return;
+                }
+                optionsList.innerHTML = '';
+                
+                if (data.products && data.products.length > 0) {
+                    data.products.forEach(product => {
+                        const option = document.createElement('div');
+                        option.className = 'dropdown-option product-found';
+                        option.setAttribute('data-value', product.id);
+                        option.textContent = `${product.article_no} | ${product.name}`;
+                        option.addEventListener('click', function() {
+                            selectProductForMain(product.id, `${product.article_no} | ${product.name}`);
+                        });
+                        optionsList.appendChild(option);
+                    });
+                } else {
+                    console.log('No products in API response, using static fallback');
+                    loadStaticProductsForMain();
+                }
+            })
+            .catch(error => {
+                console.error('Error loading products from API:', error);
+                console.log('Using static products fallback');
+                // Fallback to static products if API fails
+                loadStaticProductsForMain();
+            });
+    }
+    
+    function loadStaticProductsForMain() {
+        console.log('Loading static products for main dropdown...');
+        
+        const staticProducts = [
+            { id: '6014201', name: 'Andningssystem' },
+            { id: '60702207', name: 'Skumförband med silikon' },
+            { id: '828807', name: 'CERTAS Plus Regular Valve System' },
+            { id: '200128', name: 'Förkläde' },
+            { id: 'EFRY0030', name: 'Matningsset förlängt ENFit' },
+            { id: 'EFRS0030', name: 'Matningsset förlängt ENFit' }
+        ];
+        
+        const optionsList = document.getElementById('product-options');
+        if (!optionsList) {
+            console.error('product-options element not found in static function');
+            return;
+        }
+        
+        console.log('Found options list, clearing and adding products...');
+        optionsList.innerHTML = '';
+        
+        staticProducts.forEach(product => {
+            const option = document.createElement('div');
+            option.className = 'dropdown-option product-found';
+            option.setAttribute('data-value', product.id);
+            option.textContent = `${product.id} | ${product.name}`;
+            option.addEventListener('click', function() {
+                console.log('Product clicked:', product.id);
+                selectProductForMain(product.id, `${product.id} | ${product.name}`);
+            });
+            optionsList.appendChild(option);
+        });
+        
+        console.log('Static products loaded:', staticProducts.length);
+    }
+    
+    function selectProductForMain(productId, productText) {
+        document.getElementById('product-search').value = productText;
+        document.getElementById('selected-product-id').value = productId;
+        document.getElementById('product-dropdown').classList.remove('show');
+        
+        // Show selected product preview
+        showSelectedProductPreview(productId);
+    }
+    
+    function showSelectedProductPreview(productId) {
+        // This would typically fetch product details and show them
+        const preview = document.getElementById('selected-product-preview');
+        if (preview) {
+            preview.style.display = 'block';
+            // Update preview with product details
+        }
+    }
+    
+    function selectProductForLink(productId, productText) {
+        document.getElementById('link-selected-text').textContent = productText;
+        document.getElementById('link-connected-product').value = productId;
+        document.getElementById('link-product-dropdown-custom').classList.remove('open');
+    }
+    
+    function closeLinkProductModal() {
+        document.getElementById('link-product-modal').classList.remove('show');
+    }
+    
+    // Initialize search functionality for link product dropdown
+    document.addEventListener('DOMContentLoaded', function() {
+        const linkDropdown = document.getElementById('link-product-dropdown-custom');
+        const linkDropdownSelected = document.getElementById('link-dropdown-selected');
+        const linkDropdownOptions = document.getElementById('link-dropdown-options');
+        const linkProductSearch = document.getElementById('link-product-search');
+        
+        if (linkDropdownSelected) {
+            linkDropdownSelected.addEventListener('click', function() {
+                linkDropdown.classList.toggle('open');
+                if (linkDropdown.classList.contains('open')) {
+                    linkProductSearch.focus();
+                }
+            });
+        }
+        
+        if (linkProductSearch) {
+            linkProductSearch.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const options = document.querySelectorAll('#link-dropdown-options-list .dropdown-option');
+                
+                options.forEach(option => {
+                    const text = option.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        option.style.display = 'block';
+                    } else {
+                        option.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!linkDropdown.contains(event.target)) {
+                linkDropdown.classList.remove('open');
+            }
+        });
+        
+        // Handle the main product dropdown
+        const productDropdownTrigger = document.getElementById('product-dropdown-trigger');
+        const productDropdown = document.getElementById('product-dropdown');
+        const productSearch = document.getElementById('product-search');
+        const productFilter = document.getElementById('product-filter');
+        
+        if (productDropdownTrigger && productDropdown) {
+            console.log('Setting up dropdown click handler...');
+            productDropdownTrigger.addEventListener('click', function() {
+                console.log('Dropdown clicked, toggling...');
+                productDropdown.classList.toggle('show');
+                if (productDropdown.classList.contains('show')) {
+                    console.log('Dropdown opened, loading products...');
+                    productFilter.focus();
+                    // Load products when dropdown opens
+                    loadProductsForMainDropdown();
+                } else {
+                    console.log('Dropdown closed');
+                }
+            });
+        } else {
+            console.error('Dropdown elements not found:', {
+                trigger: productDropdownTrigger,
+                dropdown: productDropdown
+            });
+        }
+        
+        if (productFilter) {
+            productFilter.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const options = document.querySelectorAll('#product-options .dropdown-option');
+                
+                options.forEach(option => {
+                    const text = option.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        option.style.display = 'block';
+                    } else {
+                        option.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        // Close main dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (productDropdown && !productDropdown.contains(event.target) && !productDropdownTrigger.contains(event.target)) {
+                productDropdown.classList.remove('show');
+            }
+        });
+    });
+    
+    function saveProductLink() {
+        // Get form data
+        const formData = {
+            lot_number: document.getElementById('link-lot-number').value,
+            item_number: document.getElementById('link-item-number').value,
+            item_description: document.getElementById('link-item-description').value,
+            connected_product: document.getElementById('link-connected-product').value,
+            link_notes: document.getElementById('link-notes').value
+        };
+        
+        // Validate that a product is selected
+        if (!formData.connected_product) {
+            alert('Please select a product to link to.');
+            return;
+        }
+        
+        // Here you would typically send the data to the server
+        console.log('Linking product:', formData);
+        
+        // Show success message
+        alert(`Successfully linked lot ${formData.lot_number} to product ${formData.connected_product}`);
+        
+        // Close the modal
+        closeLinkProductModal();
+        
+        // In a real implementation, you might refresh the table or update the UI
+    }
+    
+</script>
+{% endblock %}

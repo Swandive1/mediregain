@@ -1,0 +1,1905 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Lot - Mediplast Admin{% endblock %}
+
+{% block content %}
+<div class="ds-page-header">
+    <h1 class="ds-page-header__title">Add New Lot</h1>
+    <div class="ds-text-sm ds-text-muted">Create a new product lot for inventory management</div>
+</div>
+
+<div class="ds-page-content">
+    <!-- Main Content Area - Split Pane Layout -->
+    <div class="main-add-lot-content">
+        <div class="product-grid">
+                <!-- Left Pane - Add Lot Form -->
+                <div class="form-pane">
+                    <form class="lot-add-form" id="lot-add-form">
+                        <!-- Product Selection Section -->
+                        <div class="form-group">
+                            <label for="connected-product">Connected to product (in catalogue)</label>
+                            <div class="custom-dropdown" id="product-dropdown-custom">
+                                <div class="dropdown-selected" id="dropdown-selected">
+                                    <span id="selected-text">Select a product...</span>
+                                    <svg class="dropdown-arrow" width="12" height="8" viewBox="0 0 12 8" fill="none">
+                                        <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="dropdown-options" id="dropdown-options">
+                                    <div class="dropdown-search">
+                                        <input type="text" id="product-search" placeholder="Search products..." autocomplete="off">
+                                    </div>
+                                    <div class="dropdown-options-list" id="dropdown-options-list">
+                                        <!-- Products will be loaded dynamically -->
+                                    </div>
+                                </div>
+                                <input type="hidden" id="connected-product" name="connected_product" value="">
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="form-divider">
+                            <hr>
+                            <span class="divider-text">Lot Information</span>
+                        </div>
+
+                        <!-- Lot Specific Fields -->
+                        <div class="form-row">
+                        <div class="form-group">
+                            <div class="label-container">
+                                <label for="lot-number">Batch Number</label>
+                                <div class="info-icon">
+                                    <div class="tooltip">Unique ID from the manufacturer for traceability</div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                        <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                        <path d="M12 9h.01" />
+                                        <path d="M11 12h1v4h1" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <input class="ds-form-control ds-input" type="text" id="lot-number" name="lot_number" required placeholder="e.g., 20200601004">
+                                <button type="button" class="btn btn-outline-secondary" id="generate-lot-number" title="Generate unique lot number">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M1 4v6h6"/>
+                                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                            <div class="form-group">
+                                <div class="label-container">
+                                    <label for="item-description">Product Name (Swedish)</label>
+                                    <div class="info-icon">
+                                    <div class="tooltip">Enter the product's Swedish name</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <input class="ds-form-control ds-input" type="text" id="item-description" name="item_description" required placeholder="e.g., Andningssystem">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="label-container">
+                                    <label for="stock-group">Expiry Date</label>
+                                    <div class="info-icon">
+                                    <div class="tooltip">Select when this product expires</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="select-wrapper">
+                                    <select class="ds-form-control ds-select" id="stock-group" name="stock_group" required>
+                                        <option value="">Select Expiration Time</option>
+                                        <option value="1-5 months">1-5 months</option>
+                                        <option value="6-12 months">6-12 months</option>
+                                        <option value="Expired">Expired</option>
+                                        <option value="Valid">Valid</option>
+                                    </select>
+                                    <div class="select-chevron">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="6,9 12,15 18,9"></polyline>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="label-container">
+                                    <label for="cost-per-unit">Selling Price</label>
+                                    <div class="info-icon">
+                                    <div class="tooltip">Enter the price per unit</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <input class="ds-form-control ds-input" type="text" id="cost-per-unit" name="cost_per_unit" required placeholder="Enter selling price">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">SEK/unit</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="label-container">
+                                    <label for="original-price">List Price</label>
+                                    <div class="info-icon">
+                                    <div class="tooltip">Price before discount (per unit)</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <input class="ds-form-control ds-input" type="text" id="original-price" name="original_price" placeholder="Enter list price">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">SEK/unit</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="label-container">
+                                    <label for="quantity-on-hand">Available Stock</label>
+                                    <div class="info-icon">
+                                    <div class="tooltip">Number of individual sellable units in this lot</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            <div class="input-group">
+                                <input class="ds-form-control ds-input" type="text" id="quantity-on-hand" name="quantity_on_hand" required value="0">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">units</span>
+                                </div>
+                            </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="label-container">
+                                    <label for="product-manager">Product Manager</label>
+                                    <div class="info-icon">
+                                    <div class="tooltip">Employee responsible for this product line</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <input class="ds-form-control ds-input" type="text" id="product-manager" name="product_manager" required placeholder="e.g., Anna Holmgren">
+                            </div>
+                            <div class="form-group">
+                                <div class="label-container">
+                                    <label for="item-vendor">Vendor Number</label>
+                                    <div class="info-icon">
+                                    <div class="tooltip">Supplier/manufacturer identifier</div>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                            <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                            <path d="M12 9h.01" />
+                                            <path d="M11 12h1v4h1" />
+                                        </svg>
+                                    </div>
+                                </div>
+                                <input class="ds-form-control ds-input" type="text" id="item-vendor" name="item_vendor" required placeholder="e.g., 287528 - Hsiner Co., LTD.">
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <div class="label-container">
+                                <label for="lot-status">Status</label>
+                                <div class="info-icon">
+                                    <div class="tooltip">Status (default = Pending Review)</div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                        <path d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033z" />
+                                        <path d="M12 9h.01" />
+                                        <path d="M11 12h1v4h1" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="select-wrapper">
+                                <select class="ds-form-control ds-select" id="lot-status" name="lot_status" required>
+                                    <option value="pending" selected>Pending Review</option>
+                                    <option value="live">Live (Active)</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                                <div class="select-chevron">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="6,9 12,15 18,9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Pane - Product Preview -->
+                <div class="preview-container">
+                    <div class="preview-pane">
+                        <div class="preview-label">PREVIEW</div>
+                        <div class="product-preview-card">
+                        <!-- Product Title & Badges -->
+                        <div class="mb-1-5">
+                            <div class="flex-wrap-gap mb-12">
+                                <span class="badge">New Lot</span>
+                                <span class="badge" id="preview-category">Category</span>
+                            </div>
+                            <h1 class="product-title" id="preview-product-name">Product Preview</h1>
+                            <div class="vendor-text" id="preview-vendor">
+                                Vendor/Brand: -
+                            </div>
+                        </div>
+
+                        <!-- Image and Price Side by Side -->
+                        <div class="image-price-container">
+                            <!-- Left: Product Images -->
+                            <div class="image-section">
+                                <div class="image-container">
+                                    <div class="image-placeholder" id="preview-main-image">
+                                    <span>No Image</span>
+                                </div>
+                                    <button class="image-nav prev" onclick="previousImage()">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M15 6l-6 6l6 6" />
+                                        </svg>
+                                    </button>
+                                    <button class="image-nav next" onclick="nextImage()">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path d="M9 6l6 6l-6 6" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <!-- Thumbnail Images -->
+                                <div class="thumbnails">
+                                    <div class="thumbnail active" onclick="setMainImage(0)">
+                                        <div class="thumbnail-placeholder">1</div>
+                                    </div>
+                                    <div class="thumbnail" onclick="setMainImage(1)">
+                                        <div class="thumbnail-placeholder">2</div>
+                                    </div>
+                                    <div class="thumbnail" onclick="setMainImage(2)">
+                                        <div class="thumbnail-placeholder">3</div>
+                                    </div>
+                                    <div class="thumbnail" onclick="setMainImage(3)">
+                                        <div class="thumbnail-placeholder">4</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Price Card -->
+                            <div class="price-section">
+                                <div class="price-card">
+                            <div class="price-header">Price per unit</div>
+                            <div class="price-main">
+                                <span class="price-amount" id="preview-price-amount">0.00</span>
+                                <span class="price-currency">SEK</span>
+                                <span class="price-original" id="preview-original-price" style="display: none;">0.00 SEK</span>
+                            </div>
+                            <div class="price-excl">
+                                Excl. moms: <span id="preview-price-excl">0.00 SEK</span>
+                            </div>
+                            <div class="save-badge" id="preview-save-badge" style="display: none;">
+                                <span id="preview-save-text">Save 0% — Training discount</span>
+                            </div>
+                            <div class="stock-summary">
+                                <div class="stock-count">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                        <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+                                        <path d="M12 12l8 -4.5" />
+                                        <path d="M12 12l0 9" />
+                                        <path d="M12 12l-8 -4.5" />
+                                        <path d="M16 5.25l-8 4.5" />
+                                    </svg>
+                                    <span id="preview-stock-count">0 products available</span>
+                                </div>
+                            </div>
+                                </div>
+                                
+                                <!-- Order Card - Quantity Controls -->
+                        <div class="order-card">
+                            <div class="quantity-section">
+                                <label class="quantity-label">Quantity</label>
+                                <div class="quantity-controls preview-quantity">
+                                    <span class="quantity-button preview-disabled">−</span>
+                                    <span class="quantity-display" id="preview-quantity">1</span>
+                                    <span class="quantity-button preview-disabled">+</span>
+                                </div>
+                            </div>
+
+                            <div class="order-info">
+                                <div class="pricing-details">
+                                    <div class="pricing-row">
+                                        <span class="pricing-label">Unit price:</span>
+                                        <span class="pricing-value" id="preview-unit-price">0.00 SEK</span>
+                                    </div>
+                                    <div class="pricing-row total-row" style="align-items: flex-start !important;">
+                                        <span class="pricing-label">Total:</span>
+                                        <div style="text-align: right;">
+                                            <span class="pricing-value total-value" id="preview-total-price">0.00 SEK</span>
+                                            <div class="excl-tax" id="preview-total-excl">(0.00 SEK excl. moms)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="cart-button" id="preview-addToCartButton">
+                                <span class="cart-button-add-to-cart">Add to cart</span>
+                            </button>
+                        </div>
+
+                        <!-- Watchlist Button -->
+                        <button class="btn btn-outline btn-full watchlist-button" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                            </svg>
+                            Add to Watchlist
+                        </button>
+                        </div>
+                            </div>
+                        </div>
+
+                        <!-- Product Information Table - Full Width Below Both Columns -->
+                        <div class="product-info-section">
+                            <h3 class="section-title">Lot Information</h3>
+                            <table class="product-info-table">
+                                <tr>
+                                    <td class="info-label">Lot No:</td>
+                                    <td class="info-value" id="preview-lot-no">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-label">Item No:</td>
+                                    <td class="info-value" id="preview-item-no">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-label">Item Name:</td>
+                                    <td class="info-value" id="preview-item-name">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-label">Expiration Date:</td>
+                                    <td class="info-value" id="preview-expiration">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-label">Stock:</td>
+                                    <td class="info-value" id="preview-stock">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-label">Contact Person:</td>
+                                    <td class="info-value" id="preview-manager">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="info-label">Vendor ID:</td>
+                                    <td class="info-value" id="preview-vendor-id">-</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer with Action Buttons -->
+        <div class="add-lot-footer">
+            <div class="footer-actions">
+                <button class="ds-btn ds-btn--variant-solid ds-btn--color-primary" id="save-lot-btn" onclick="saveLot()">Save Lot</button>
+                <button class="ds-btn ds-btn--variant-outline ds-btn--color-neutral" onclick="window.location.href='{{ url_for('main.manage_lots') }}'">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<style>
+/* Two Column Layout - Matching public product-details page */
+.main-add-lot-content {
+    margin: 0 auto;
+    padding: 0 1rem 80px 1rem; /* Space for sticky footer */
+    overflow: visible;
+}
+
+.product-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem;
+    align-items: start;
+    width: 100%;
+    overflow: visible;
+}
+
+.form-pane {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    border: 2px solid #e5e7eb;
+}
+
+.form-pane .ds-form-control {
+    background: white !important;
+    border: 1px solid #d1d5db !important;
+    color: #374151 !important;
+}
+
+.form-pane .ds-form-control:focus {
+    background: white !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+.form-pane .ds-select {
+    background: white !important;
+    border: 1px solid #d1d5db !important;
+    color: #374151 !important;
+}
+
+.form-pane .input-group-text {
+    background: #f9fafb !important;
+    border: 1px solid #d1d5db !important;
+    color: #6b7280 !important;
+}
+
+/* Select wrapper with chevron */
+.select-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.select-wrapper .ds-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 2.5rem;
+    background-image: none;
+}
+
+.select-chevron {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-40%);
+    pointer-events: none;
+    color: #6b7280;
+    transition: color 0.15s ease-in-out;
+}
+
+.select-wrapper:hover .select-chevron {
+    color: #374151;
+}
+
+.select-wrapper:focus-within .select-chevron {
+    color: #3b82f6;
+}
+
+/* Label container with flex layout */
+.label-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.label-container label {
+    margin-bottom: 0;
+    margin-right: 2px;
+    line-height: 1.5;
+}
+
+/* Info icon styles */
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    color: #6b7280;
+    cursor: help;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    vertical-align: middle;
+    position: relative;
+}
+
+.info-icon:hover {
+    color: #3b82f6;
+}
+
+.info-icon svg {
+    width: 12px;
+    height: 12px;
+}
+
+/* Custom tooltip */
+.tooltip {
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1f2937;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    white-space: nowrap;
+    text-align: center;
+}
+
+.tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1f2937;
+}
+
+.info-icon:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Form Divider */
+.form-divider {
+    position: relative;
+    margin: 2rem 0;
+    text-align: center;
+}
+
+.form-divider hr {
+    border: none;
+    height: 1px;
+    background-color: #e5e7eb;
+    margin: 0;
+}
+
+.form-divider .divider-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 0 1rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Input Group Styling */
+.input-group {
+    display: flex;
+    width: 100%;
+}
+
+.input-group .ds-form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: none;
+}
+
+.input-group .btn {
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #6b7280;
+    padding: 0.75rem 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease-in-out;
+    font-weight: 500;
+}
+
+.input-group .btn:hover {
+    background: #f9fafb;
+    color: #374151;
+    border-color: #9ca3af;
+}
+
+.input-group .btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    border-color: #3b82f6;
+}
+
+/* Custom Dropdown Styles */
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-selected {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.dropdown-selected:hover {
+    border-color: #9ca3af;
+}
+
+.dropdown-selected:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dropdown-arrow {
+    transition: transform 0.2s ease;
+    color: #6b7280;
+}
+
+.dropdown-selected.open .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-top: none;
+    border-radius: 0 0 0.375rem 0.375rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+}
+
+.dropdown-options.show {
+    display: block;
+}
+
+.dropdown-search {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.dropdown-search input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+}
+
+.dropdown-options-list {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.dropdown-option {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f3f4f6;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-option:hover {
+    background-color: #f9fafb;
+}
+
+.dropdown-option:last-child {
+    border-bottom: none;
+}
+
+.dropdown-option.product-found {
+    background-color: #f0f9ff;
+    border-left: 3px solid #3b82f6;
+}
+
+.preview-container {
+    position: relative;
+    overflow: visible;
+}
+
+.preview-pane {
+    position: sticky;
+    top: 6px;
+    border: 2px solid #3b82f6;
+    background: #f8fafc;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    /* margin-top: 20px; */
+    position: relative;
+}
+
+.preview-label {
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    background: #3b82f6;
+    color: white;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    z-index: 1000;
+    margin: 0;
+    line-height: 1;
+    pointer-events: none;
+}
+
+/* Image and Price Side by Side Layout */
+.image-price-container {
+    display: flex !important;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.image-section {
+    flex: 1;
+    min-width: 0;
+}
+
+.price-section {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Remove conflicting card styles */
+.image-section .card,
+.price-section .card {
+    background: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    overflow: visible !important;
+}
+
+/* Product Preview Styles - Matching public product-details page */
+.product-preview-card {
+    max-width: 100%;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .preview-pane {
+        position: static;
+    }
+    
+    .image-price-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+.mb-1-5 {
+    margin-bottom: 1.5rem;
+}
+
+.flex-wrap-gap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.mb-12 {
+    margin-bottom: 0.75rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background-color: #f3f4f6;
+    color: #374151;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.product-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 0.5rem 0;
+    line-height: 1.2;
+}
+
+.vendor-text {
+    color: #6b7280;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.card-mb {
+    margin-bottom: 1rem;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.image-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.image-container:hover .image-nav {
+    opacity: 1;
+}
+
+.image-nav.prev {
+    left: 10px;
+}
+
+.image-nav.next {
+    right: 10px;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    overflow-x: auto;
+    padding: 0.25rem 0;
+}
+
+.thumbnail {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.thumbnail.active {
+    border-color: transparent;
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-placeholder {
+    width: 100%;
+    height: 100%;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.price-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.price-header {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.price-main {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.price-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.price-currency {
+    font-size: 1.25rem;
+    color: #6b7280;
+}
+
+.price-original {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-decoration: line-through;
+    margin-left: 0.5rem;
+}
+
+.save-badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    display: inline-block;
+    margin-bottom: 16px;
+}
+
+.price-excl {
+    font-size: 0.875rem;
+    color: #6b7280;
+    /* margin-bottom: 1rem; */
+}
+
+.stock-summary {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1rem;
+}
+
+.stock-count {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #059669;
+    font-weight: 500;
+}
+
+.order-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.quantity-section {
+    margin-bottom: 1rem;
+}
+
+.quantity-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.quantity-button {
+    background: white;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    font-size: 1.125rem;
+    color: #374151;
+    border-right: 1px solid #d1d5db;
+}
+
+.quantity-button:last-child {
+    border-right: none;
+    border-left: 1px solid #d1d5db;
+}
+
+.quantity-button:hover {
+    background-color: #f9fafb;
+}
+
+.preview-quantity .quantity-button {
+    background: #f9fafb;
+    color: #9ca3af;
+    cursor: default;
+    pointer-events: none;
+}
+
+.preview-quantity .quantity-button:hover {
+    background: #f9fafb;
+}
+
+.quantity-display {
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    min-width: 3rem;
+    text-align: center;
+}
+
+.order-info {
+    margin-bottom: 1rem;
+}
+
+.pricing-details {
+    space-y: 0.5rem;
+}
+
+.pricing-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid lightgray;
+    /* margin-bottom: 0.5rem; */
+    padding-top: 10px;
+}
+
+.pricing-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.pricing-value {
+    font-weight: 500;
+    color: #111827;
+}
+
+.total-row {
+    /* border-top: 1px solid #e5e7eb; */
+    /* padding-top: 0.5rem; */
+    /* margin-top: 0.5rem; */
+    border-top: none !important;
+}
+
+.total-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.excl-tax {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.cart-button {
+    width: 100%;
+    background: #8bb64a;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.cart-button:hover:not(:disabled) {
+    background: #6a9a3a;
+    color: white;
+}
+
+.cart-button:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.cart-button-shopping-cart,
+.cart-button-box,
+.cart-button-checkmark {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.cart-button-add-to-cart,
+.cart-button-added {
+    transition: opacity 0.2s;
+}
+
+.cart-button-added {
+    display: none;
+}
+
+.watchlist-button {
+    width: 100%;
+    background: white;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+}
+
+.watchlist-button:hover:not(:disabled) {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.watchlist-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.product-info-section {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+.section-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 1rem;
+}
+
+.product-info-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.product-info-table tr {
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.product-info-table tr:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    padding: 0.75rem 0;
+    font-weight: 500;
+    color: #374151;
+    width: 40%;
+}
+
+.info-value {
+    padding: 0.75rem 0;
+    color: #6b7280;
+}
+
+/* Sticky Footer - Covers both form and preview panes, but not the sidebar */
+.footer-actions {
+    position: fixed;
+    bottom: 0;
+    left: 260px; /* Start after the sidebar with small margin */
+    right: 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    padding: 1rem 2rem;
+    box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.footer-actions .ds-btn {
+    min-width: 120px;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .product-title {
+        font-size: 1.5rem;
+    }
+    
+    .price-amount {
+        font-size: 1.75rem;
+    }
+    
+    .image-container {
+        height: 250px;
+    }
+    
+    .footer-actions {
+        left: 0; /* Full width on mobile when sidebar is hidden */
+        right: 0;
+        padding: 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .footer-actions .ds-btn {
+        width: 100%;
+        min-width: auto;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Form fields
+    const form = document.getElementById('lot-add-form');
+    const formFields = {
+        lotNumber: document.getElementById('lot-number'),
+        itemDescription: document.getElementById('item-description'),
+        connectedProduct: document.getElementById('connected-product'),
+        expirationDate: document.getElementById('expiration-date'),
+        stockGroup: document.getElementById('stock-group'),
+        costPerUnit: document.getElementById('cost-per-unit'),
+        originalPrice: document.getElementById('original-price'),
+        quantityOnHand: document.getElementById('quantity-on-hand'),
+        productManager: document.getElementById('product-manager'),
+        itemVendor: document.getElementById('item-vendor'),
+        lotStatus: document.getElementById('lot-status')
+    };
+    
+    // Custom dropdown elements
+    const dropdownSelected = document.getElementById('dropdown-selected');
+    const dropdownOptions = document.getElementById('dropdown-options');
+    const selectedText = document.getElementById('selected-text');
+    const productSearch = document.getElementById('product-search');
+    
+    // Product preview elements
+    const productName = document.querySelector('.product-name');
+    const productVendor = document.querySelector('.product-vendor');
+    const productImage = document.querySelector('.image-placeholder span');
+    const stockStatus = document.querySelector('.stock-status span');
+    
+    // Load products for dropdown
+    loadProducts();
+    
+    // Custom dropdown functionality
+    function setupCustomDropdown() {
+        // Toggle dropdown
+        dropdownSelected.addEventListener('click', function(e) {
+            e.stopPropagation();
+            dropdownOptions.classList.toggle('show');
+            dropdownSelected.classList.toggle('open');
+            if (dropdownOptions.classList.contains('show')) {
+                productSearch.focus();
+            }
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.custom-dropdown')) {
+                dropdownOptions.classList.remove('show');
+                dropdownSelected.classList.remove('open');
+            }
+        });
+        
+        // Handle option selection
+        dropdownOptions.addEventListener('click', function(e) {
+            const option = e.target.closest('.dropdown-option');
+            if (option) {
+                const value = option.dataset.value;
+                const text = option.textContent;
+                const productData = option.dataset.product;
+                
+                // Update selected value and text
+                formFields.connectedProduct.value = value;
+                selectedText.textContent = text;
+                
+                // Update product preview with selected product data
+                if (productData) {
+                    try {
+                        const product = JSON.parse(productData);
+                        updateProductPreviewFromSelection(value, text, product);
+                    } catch (error) {
+                        console.error('Error parsing product data:', error);
+                        updateProductPreviewFromSelection(value, text);
+                    }
+                } else {
+                    updateProductPreviewFromSelection(value, text);
+                }
+                
+                // Close dropdown
+                dropdownOptions.classList.remove('show');
+                dropdownSelected.classList.remove('open');
+            }
+        });
+        
+        // Search functionality
+        productSearch.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const options = document.querySelectorAll('#dropdown-options-list .dropdown-option');
+            
+            options.forEach(option => {
+                const text = option.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    option.style.display = 'block';
+                } else {
+                    option.style.display = 'none';
+                }
+            });
+        });
+    }
+    
+    // Store products data for preview updates
+    let productsData = [];
+    
+    // Load products from API
+    function loadProducts() {
+        fetch('/api/products/')
+            .then(response => response.json())
+            .then(data => {
+                const optionsList = document.getElementById('dropdown-options-list');
+                optionsList.innerHTML = '';
+                
+                if (data && data.length > 0) {
+                    productsData = data; // Store for preview updates
+                    data.forEach(product => {
+                        const option = document.createElement('div');
+                        option.className = 'dropdown-option product-found';
+                        option.setAttribute('data-value', product.article_no);
+                        option.setAttribute('data-product', JSON.stringify(product));
+                        option.textContent = `${product.article_no} | ${product.product_name}`;
+                        optionsList.appendChild(option);
+                    });
+                } else {
+                    // Fallback to static products if API fails
+                    loadStaticProducts();
+                }
+            })
+            .catch(error => {
+                console.error('Error loading products:', error);
+                loadStaticProducts();
+            });
+    }
+    
+    // Fallback static products
+    function loadStaticProducts() {
+        const staticProducts = [
+            { 
+                article_no: '6014201', 
+                product_name: 'Andningssystem',
+                category_path: 'Medical Equipment / Breathing Systems',
+                lang: 'sv'
+            },
+            { 
+                article_no: '60702207', 
+                product_name: 'Skumförband med silikon',
+                category_path: 'Medical Equipment / Bandages',
+                lang: 'sv'
+            },
+            { 
+                article_no: '828807', 
+                product_name: 'CERTAS Plus Regular Valve System',
+                category_path: 'Medical Equipment / Valve Systems',
+                lang: 'en'
+            },
+            { 
+                article_no: '200128', 
+                product_name: 'Förkläde',
+                category_path: 'Medical Equipment / Protective Gear',
+                lang: 'sv'
+            },
+            { 
+                article_no: 'EFRY0030', 
+                product_name: 'Matningsset förlängt ENFit',
+                category_path: 'Medical Equipment / Feeding Sets',
+                lang: 'sv'
+            },
+            { 
+                article_no: 'EFRS0030', 
+                product_name: 'Matningsset förlängt ENFit',
+                category_path: 'Medical Equipment / Feeding Sets',
+                lang: 'sv'
+            }
+        ];
+        
+        productsData = staticProducts; // Store for preview updates
+        
+        const optionsList = document.getElementById('dropdown-options-list');
+        optionsList.innerHTML = '';
+        
+        staticProducts.forEach(product => {
+            const option = document.createElement('div');
+            option.className = 'dropdown-option product-found';
+            option.setAttribute('data-value', product.article_no);
+            option.setAttribute('data-product', JSON.stringify(product));
+            option.textContent = `${product.article_no} | ${product.product_name}`;
+            optionsList.appendChild(option);
+        });
+    }
+    
+    // Update product preview when a product is selected
+    function updateProductPreviewFromSelection(articleNo, displayText, product = null) {
+        console.log('Updating product preview for:', articleNo, displayText, product);
+        
+        // Find the product data if not provided
+        if (!product) {
+            product = productsData.find(p => p.article_no === articleNo);
+        }
+        if (!product) {
+            console.log('Product not found for article number:', articleNo);
+            return;
+        }
+        
+        // Update product name and title
+        const previewProductName = document.getElementById('preview-product-name');
+        const previewItemName = document.getElementById('preview-item-name');
+        if (previewProductName) previewProductName.textContent = product.product_name;
+        if (previewItemName) previewItemName.textContent = product.product_name;
+        
+        // Update category badge
+        const categoryBadge = document.getElementById('preview-category');
+        if (categoryBadge) {
+            if (product.category_path) {
+                const categoryParts = product.category_path.split(' / ');
+                categoryBadge.textContent = categoryParts[categoryParts.length - 1]; // Show last part of category
+            } else {
+                categoryBadge.textContent = 'Category';
+            }
+        }
+        
+        // Update item number
+        const previewItemNo = document.getElementById('preview-item-no');
+        if (previewItemNo) previewItemNo.textContent = product.article_no;
+        
+        // Update vendor information (simulated from product data)
+        const previewVendor = document.getElementById('preview-vendor');
+        const previewVendorId = document.getElementById('preview-vendor-id');
+        const simulatedVendor = getVendorFromProduct(product);
+        
+        if (previewVendor) {
+            previewVendor.textContent = `Vendor/Brand: ${simulatedVendor.name}`;
+        }
+        if (previewVendorId) {
+            previewVendorId.textContent = simulatedVendor.id;
+        }
+        
+        // Update form field with simulated vendor
+        if (formFields.itemVendor) {
+            formFields.itemVendor.value = simulatedVendor.id;
+        }
+        
+        // Update image if available
+        const imageElement = document.getElementById('preview-main-image');
+        if (imageElement && product.lang && product.article_no) {
+            // Check if it's a placeholder div or an img element
+            if (imageElement.classList && imageElement.classList.contains('image-placeholder')) {
+                // Convert placeholder to img element
+                const img = document.createElement('img');
+                img.className = 'main-image';
+                img.alt = 'Product Preview';
+                img.src = `/images/${product.article_no}_${product.lang}.jpg`;
+                img.onerror = function() {
+                    // If image fails to load, show placeholder again
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'image-placeholder';
+                    placeholder.id = 'preview-main-image';
+                    placeholder.innerHTML = '<span>No Image</span>';
+                    imageElement.parentNode.replaceChild(placeholder, imageElement);
+                };
+                imageElement.parentNode.replaceChild(img, imageElement);
+            } else if (imageElement.tagName === 'IMG') {
+                // It's already an img element, just update the src
+                imageElement.src = `/images/${product.article_no}_${product.lang}.jpg`;
+                imageElement.onerror = function() {
+                    // If image fails to load, convert back to placeholder
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'image-placeholder';
+                    placeholder.id = 'preview-main-image';
+                    placeholder.innerHTML = '<span>No Image</span>';
+                    imageElement.parentNode.replaceChild(placeholder, imageElement);
+                };
+            }
+        }
+        
+        // Update form fields with product data
+        if (formFields.itemDescription && !formFields.itemDescription.value) {
+            formFields.itemDescription.value = product.product_name;
+        }
+        
+        // Update preview prices if we have form data
+        if (formFields.costPerUnit?.value) {
+            updatePreviewPrices();
+        }
+    }
+    
+    // Update preview prices based on cost per unit
+    function updatePreviewPrices() {
+        const costPerUnit = parseFloat(formFields.costPerUnit?.value) || 0;
+        
+        console.log('Updating preview prices with cost per unit:', costPerUnit);
+        
+        // Update product preview prices
+        updateProductPreviewPrices(costPerUnit);
+    }
+    
+    // Update product preview prices
+    function updateProductPreviewPrices(salePrice) {
+        const priceAmount = document.getElementById('preview-price-amount');
+        const priceExcl = document.getElementById('preview-price-excl');
+        const unitPrice = document.getElementById('preview-unit-price');
+        const originalPrice = document.getElementById('preview-original-price');
+        
+        if (priceAmount) {
+            priceAmount.textContent = salePrice.toFixed(2);
+        }
+        
+        if (priceExcl) {
+            const exclPrice = salePrice / 1.25; // Assuming 25% VAT
+            priceExcl.textContent = `${exclPrice.toFixed(2)} SEK`;
+        }
+        
+        if (unitPrice) {
+            unitPrice.textContent = `${salePrice.toFixed(2)} SEK`;
+        }
+        
+        // Update original price if provided
+        const originalPriceValue = parseFloat(formFields.originalPrice?.value) || 0;
+        if (originalPrice && originalPriceValue > 0) {
+            originalPrice.textContent = `${originalPriceValue.toFixed(2)} SEK`;
+            originalPrice.style.display = 'inline';
+        } else if (originalPrice) {
+            originalPrice.style.display = 'none';
+        }
+        
+        // Calculate and show savings percentage
+        const saveBadge = document.getElementById('preview-save-badge');
+        const saveText = document.getElementById('preview-save-text');
+        if (saveBadge && saveText && originalPriceValue > 0 && salePrice > 0) {
+            const savings = ((originalPriceValue - salePrice) / originalPriceValue) * 100;
+            if (savings > 0) {
+                saveText.textContent = `Save ${Math.round(savings)}% — Training discount`;
+                saveBadge.style.display = 'inline-block';
+            } else {
+                saveBadge.style.display = 'none';
+            }
+        } else if (saveBadge) {
+            saveBadge.style.display = 'none';
+        }
+        
+        updatePreviewPricing();
+    }
+    
+    // Update preview pricing based on quantity
+    function updatePreviewPricing() {
+        const unitPrice = parseFloat(formFields.costPerUnit?.value) || 0;
+        const quantity = parseInt(document.getElementById('preview-quantity')?.textContent) || 1;
+        const total = unitPrice * quantity;
+        const totalExcl = total / 1.25; // Assuming 25% VAT
+        
+        const totalPriceElement = document.getElementById('preview-total-price');
+        const totalExclElement = document.getElementById('preview-total-excl');
+        
+        if (totalPriceElement) totalPriceElement.textContent = `${total.toFixed(2)} SEK`;
+        if (totalExclElement) totalExclElement.textContent = `(${totalExcl.toFixed(2)} SEK excl. moms)`;
+    }
+    
+    // Preview quantity controls
+    let previewQuantity = 1;
+    
+    function increasePreviewQuantity() {
+        previewQuantity++;
+        document.getElementById('preview-quantity').textContent = previewQuantity;
+        updatePreviewPricing();
+    }
+    
+    function decreasePreviewQuantity() {
+        if (previewQuantity > 1) {
+            previewQuantity--;
+            document.getElementById('preview-quantity').textContent = previewQuantity;
+            updatePreviewPricing();
+        }
+    }
+    
+    // Form field change handlers for real-time updates
+    if (formFields.itemDescription) {
+        formFields.itemDescription.addEventListener('input', function() {
+            const previewName = document.getElementById('preview-product-name');
+            const previewItemName = document.getElementById('preview-item-name');
+            if (previewName) previewName.textContent = this.value || 'Product Preview';
+            if (previewItemName) previewItemName.textContent = this.value || '-';
+        });
+    }
+    
+    if (formFields.itemVendor) {
+        formFields.itemVendor.addEventListener('input', function() {
+            const previewVendor = document.getElementById('preview-vendor');
+            const previewVendorId = document.getElementById('preview-vendor-id');
+            if (previewVendor) previewVendor.textContent = `Vendor/Brand: ${this.value || '-'}`;
+            if (previewVendorId) previewVendorId.textContent = this.value || '-';
+        });
+    }
+    
+    if (formFields.quantityOnHand) {
+        formFields.quantityOnHand.addEventListener('input', function() {
+            const quantity = this.value || '0';
+            const previewStockCount = document.getElementById('preview-stock-count');
+            const previewStock = document.getElementById('preview-stock');
+            if (previewStockCount) previewStockCount.textContent = `${quantity} products available`;
+            if (previewStock) previewStock.textContent = `${quantity} units`;
+            updatePreviewPricing();
+        });
+    }
+    
+    if (formFields.lotNumber) {
+        formFields.lotNumber.addEventListener('input', function() {
+            const previewLotNo = document.getElementById('preview-lot-no');
+            if (previewLotNo) previewLotNo.textContent = this.value || '-';
+        });
+    }
+    
+    // itemNumber field was removed - SKU comes from selected product
+    
+    if (formFields.expirationDate) {
+        formFields.expirationDate.addEventListener('input', function() {
+            const previewExpiration = document.getElementById('preview-expiration');
+            if (previewExpiration) previewExpiration.textContent = this.value || '-';
+        });
+    }
+    
+    if (formFields.productManager) {
+        formFields.productManager.addEventListener('input', function() {
+            const previewManager = document.getElementById('preview-manager');
+            if (previewManager) previewManager.textContent = this.value || '-';
+        });
+    }
+    
+    // Update preview when cost or original price changes
+    if (formFields.costPerUnit) {
+        formFields.costPerUnit.addEventListener('input', updatePreviewPrices);
+    }
+    if (formFields.originalPrice) {
+        formFields.originalPrice.addEventListener('input', updatePreviewPrices);
+    }
+    
+    // Initialize custom dropdown
+    setupCustomDropdown();
+    
+    // Initialize lot number generator
+    setupLotNumberGenerator();
+    
+    // Lot number generator functionality
+    function setupLotNumberGenerator() {
+        const generateBtn = document.getElementById('generate-lot-number');
+        const lotNumberInput = document.getElementById('lot-number');
+        
+        if (generateBtn && lotNumberInput) {
+            generateBtn.addEventListener('click', function() {
+                const lotNumber = generateUniqueLotNumber();
+                lotNumberInput.value = lotNumber;
+                
+                // Trigger input event to update preview
+                lotNumberInput.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+        }
+    }
+    
+    // Generate unique lot number
+    function generateUniqueLotNumber() {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        // Generate a random 3-digit suffix for uniqueness
+        const randomSuffix = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+        
+        // Format: YYYYMMDDHHMMSSXXX (e.g., 20241215143025001)
+        return `${year}${month}${day}${hours}${minutes}${seconds}${randomSuffix}`;
+    }
+    
+    // Simulate vendor data based on product information
+    function getVendorFromProduct(product) {
+        // Simulate vendor data based on product characteristics
+        const vendors = {
+            'breathing': { name: 'MediVent AB', id: 'MV001' },
+            'bandage': { name: 'HealTech Medical', id: 'HT002' },
+            'valve': { name: 'FlowControl Systems', id: 'FC003' },
+            'surgical': { name: 'SurgiCare International', id: 'SC004' },
+            'dental': { name: 'DentPro Solutions', id: 'DP005' },
+            'default': { name: 'MediSupply Corp', id: 'MS006' }
+        };
+        
+        // Determine vendor based on product name and category
+        const productName = product.product_name.toLowerCase();
+        const category = product.category_path ? product.category_path.toLowerCase() : '';
+        
+        if (productName.includes('andning') || productName.includes('breathing') || category.includes('breathing')) {
+            return vendors.breathing;
+        } else if (productName.includes('förband') || productName.includes('bandage') || category.includes('bandage')) {
+            return vendors.bandage;
+        } else if (productName.includes('ventil') || productName.includes('valve') || category.includes('valve')) {
+            return vendors.valve;
+        } else if (productName.includes('kirurg') || productName.includes('surgical') || category.includes('surgical')) {
+            return vendors.surgical;
+        } else if (productName.includes('tand') || productName.includes('dental') || category.includes('dental')) {
+            return vendors.dental;
+        } else {
+            return vendors.default;
+        }
+    }
+    
+    // Update initial preview prices
+    updatePreviewPrices();
+    
+    // Debug: Log when calculation runs
+    console.log('Initial preview update triggered');
+});
+
+// Image navigation functions
+let currentImageIndex = 0;
+const images = [
+    '/images/placeholder.jpg',
+    '/images/placeholder2.jpg', 
+    '/images/placeholder3.jpg',
+    '/images/placeholder4.jpg'
+];
+
+function setMainImage(index) {
+    currentImageIndex = index;
+    const mainImageContainer = document.getElementById('preview-main-image');
+    
+    // Convert placeholder to image if we have images
+    if (images && images.length > 0 && index < images.length) {
+        // Create img element if it doesn't exist
+        let imgElement = mainImageContainer.querySelector('img');
+        if (!imgElement) {
+            imgElement = document.createElement('img');
+            imgElement.className = 'main-image';
+            imgElement.alt = 'Product Preview';
+            mainImageContainer.innerHTML = '';
+            mainImageContainer.appendChild(imgElement);
+        }
+        imgElement.src = images[index];
+    } else {
+        // Show placeholder
+        mainImageContainer.innerHTML = '<span>No Image</span>';
+    }
+    
+    // Update thumbnail active state
+    document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === index);
+    });
+}
+
+function nextImage() {
+    if (images && images.length > 0) {
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        setMainImage(currentImageIndex);
+    }
+}
+
+function previousImage() {
+    if (images && images.length > 0) {
+        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+        setMainImage(currentImageIndex);
+    }
+}
+
+// Save lot function
+function saveLot() {
+    const form = document.getElementById('lot-add-form');
+    const formData = new FormData(form);
+    
+    // Convert FormData to object
+    const lotData = {};
+    for (let [key, value] of formData.entries()) {
+        lotData[key] = value;
+    }
+    
+    // Validate required fields
+    if (!lotData.lot_number || !lotData.item_description || !lotData.item_number) {
+        alert('Please fill in all required fields.');
+        return;
+    }
+    
+    // Here you would typically send the data to the server
+    console.log('Saving lot:', lotData);
+    
+    // For demo purposes, show success message
+    alert('Lot saved successfully!');
+    
+    // Redirect back to manage lots page
+    window.location.href = '/manage-lots';
+}
+</script>
+{% endblock %}

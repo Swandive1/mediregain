@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>easyEndo™ Universal - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                <div class="breadcrumb-item">
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item">
+                    <a href="products-list.html">Surgical Instruments</a>
+                </div>
+                
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item current">
+                    easyEndo™ Universal
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Product Title & Badges -->
+            <div class="mb-1-5">
+                <div class="flex-wrap-gap mb-12">
+                    <span class="badge">Cutting Stapler</span>
+                    <span class="badge">Surgical Instruments</span>
+                    <span class="badge">Surgical Staplers</span>
+                </div>
+                <h1 class="product-title">easyEndo™ Universal</h1>
+                <div class="vendor-text">
+                    Vendor/Brand: Optimum Medical
+                </div>
+                
+            </div>
+
+            <!-- Main Product Section -->
+            <div class="product-grid">
+                <!-- Product Images -->
+                <div>
+                    <div class="card card-mb">
+                        <div class="image-container">
+                            <img src="img/placeholders/placeholder1.jpg" alt="easyEndo™ Universal" class="main-image"
+                                id="mainImage">
+                            <button class="image-nav prev" onclick="previousImage()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M15 6l-6 6l6 6" />
+                                </svg>
+                            </button>
+                            <button class="image-nav next" onclick="nextImage()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M9 6l6 6l-6 6" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnail Images -->
+                    <div class="thumbnails">
+                        <div class="thumbnail active" onclick="setMainImage(0)">
+                            <img src="img/placeholders/placeholder1.jpg" alt="Front view">
+                        </div>
+                        <div class="thumbnail" onclick="setMainImage(1)">
+                            <img src="img/placeholders/placeholder2.jpg" alt="Side view">
+                    </div>
+                        <div class="thumbnail" onclick="setMainImage(2)">
+                            <img src="img/placeholders/placeholder3.jpg" alt="Back view">
+                    </div>
+                        <div class="thumbnail" onclick="setMainImage(3)">
+                            <img src="img/placeholders/placeholder4.jpg" alt="Pills close-up">
+                    </div>
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="flex-col-gap">
+                    <div>
+                        <div class="price-card">
+                            <div class="price-header">Price per pack (100 pcs/box)</div>
+                            <div class="price-main">
+                                <span class="price-amount">45.00</span>
+                                <span class="price-currency">SEK</span>
+                                <span class="price-original-card">89.90 SEK</span>
+                            </div>
+                            <div class="price-excl">
+                               Excl. moms: 36.00 SEK
+                        </div>
+                            <div class="price-discount">Save 50% — Training Discount</div>
+                            <div class="stock-summary">
+                                <div class="stock-count">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                        <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+                                        <path d="M12 12l8 -4.5" />
+                                        <path d="M12 12l0 9" />
+                                        <path d="M12 12l-8 -4.5" />
+                                        <path d="M16 5.25l-8 4.5" />
+                                    </svg>
+                                    245 products available
+                                </div>
+                                <div class="shipping-section-card">
+                                    <label class="shipping-label-card">
+                                Enter city or country for shipping options
+                            </label>
+                            <div class="shipping-input-container">
+                                        <input type="text" id="shippingSearch"
+                                            placeholder="Type city, country to see shipping alternatives"
+                                            class="shipping-input">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="shipping-icon">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                                    <path d="M21 21l-6 -6" />
+                        </svg>
+                                <div id="shippingDropdown" class="shipping-dropdown">
+                                        </div>
+                                    </div>
+                                </div>
+                </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Card -->
+                    <div class="order-card">
+                        <div class="quantity-section">
+                            <label class="quantity-label">Quantity</label>
+                            <div class="quantity-controls">
+                            <button class="quantity-button" onclick="decreaseQuantity()">−</button>
+                            <span class="quantity-display" id="quantity">1</span>
+                            <button class="quantity-button" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+
+                        <div class="order-info">
+                            <div class="pricing-details">
+                                <div class="pricing-row">
+                                    <span class="pricing-label">Unit price:</span>
+                                    <span class="pricing-value">45.00 SEK</span>
+                                </div>
+                                <div class="pricing-row total-row" style="align-items: flex-start !important;">
+                                    <span class="pricing-label">Total:</span>
+                                    <div style="text-align: right;">
+                                        <span class="pricing-value total-value">450.00 SEK</span>
+                                        <div class="excl-tax">(360.00 SEK excl. moms)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="cart-button" id="addToCartButton">
+                            <span class="cart-button-add-to-cart">Add to cart</span>
+                            <span class="cart-button-added">Added</span>
+                    
+                            <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                                <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+                                <path d="M17 17h-11v-14h-2"></path>
+                                <path d="M6 5l14 1l-1 7h-13"></path>
+                            </svg>
+                    
+                            <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z"></path>
+                            </svg>
+                    
+                            <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                                <path d="M5 12l5 5l10 -10"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Watchlist Button -->
+                    <button class="btn btn-outline btn-full watchlist-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                            <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                        </svg>
+                        Add to Watchlist
+                    </button>
+
+                </div>
+
+            <!-- Product Information -->
+            <div class="product-info-section">
+                <h3 class="section-title">Product Information</h3>
+                <table class="product-info-table">
+                    <tr>
+                        <td class="info-label">Lot No:</td>
+                        <td class="info-value">C202206090003</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Item No:</td>
+                        <td class="info-value">R60T</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Item Name:</td>
+                        <td class="info-value">Flex Loading Unit, easyEndo</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Expiration Date:</td>
+                        <td class="info-value">6/14/2025</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Stock:</td>
+                        <td class="info-value">66 units</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Contact Person:</td>
+                        <td class="info-value">Jacqueline Tenggren</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Vendor ID:</td>
+                        <td class="info-value">380663</td>
+                    </tr>
+                    <tr>
+                        <td class="info-label">Vendor:</td>
+                        <td class="info-value">EZISURG GLOBAL TRADING LIMITED</td>
+                    </tr>
+                </table>
+                </div>
+
+            <!-- Product Information Accordions -->
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-trigger active" onclick="toggleAccordion(this)">
+                        Description
+                    </button>
+                    <div class="accordion-content active">
+                        <h3 class="accordion-h3">easyEndo™ Universal</h3>
+                        <h4 class="accordion-h4">Linear Cutting Staplers and Loading Units for Single Use</h4>
+                            <p class="description-text">With outstanding tissue suture and leakage control, easyEndo™
+                                Universal stapler can help surgeons reduce uncertainty and improve stapling performance
+                                in general, bariatric, thoracic and colorectal procedures.</p>
+                        </div>
+                </div>
+
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        <div class="warning-flex">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="currentColor" class="warning-icon">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path
+                                        d="M12 1.67c.955 0 1.845 .467 2.39 1.247l.105 .16l8.114 13.548a2.914 2.914 0 0 1 -2.307 4.363l-.195 .008h-16.225a2.914 2.914 0 0 1 -2.582 -4.2l.099 -.185l8.11 -13.538a2.914 2.914 0 0 1 2.491 -1.403zm.01 13.33l-.127 .007a1 1 0 0 0 0 1.986l.117 .007l.127 -.007a1 1 0 0 0 0 -1.986l-.117 -.007zm-.01 -7a1 1 0 0 0 -.993 .883l-.007 .117v4l.007 .117a1 1 0 0 0 1.986 0l.007 -.117v-4l-.007 -.117a1 1 0 0 0 -.993 -.883z" />
+                            </svg>
+                            Warnings & Precautions
+                        </div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="warning-box">
+                            <h4 class="warning-title">Important Safety Information:</h4>
+                            <ul class="warning-list">
+                                    <li>• <strong>General Limitation:</strong> This product is intended for educational,
+                                        research, or demonstration purposes only.</li>
+                                    <li>• <strong>Medical Disclaimer:</strong> Not designed, manufactured, or approved
+                                        for medical or clinical use.</li>
+                                    <li>• <strong>No Diagnosis or Treatment:</strong> This product must not be used for
+                                        diagnosing, treating, or preventing any medical condition.</li>
+                                    <li>• <strong>Regulatory Compliance:</strong> It has not been reviewed or approved
+                                        by medical regulatory authorities.</li>
+                                    <li>• <strong>Liability Note:</strong> Use of this product in a medical or
+                                        healthcare setting is strictly prohibited and at the user's own risk.</li>
+                            </ul>
+                        </div>
+                        </div>
+                    </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        Vendor Information
+                    </button>
+                    <div class="accordion-content">
+                            <p class="description-text">Optimum Medical is a trusted supplier of high-quality medical
+                                equipment and healthcare essentials, serving clinics, hospitals, and specialized care
+                                practices. Our product range spans from diagnostic tools and surgical instruments to
+                                consumables and patient care supplies—everything your facility needs to operate safely
+                                and efficiently. We focus on:</p>
+                        <ul class="accordion-ul">
+                            <li>Medical-grade quality and safety compliance</li>
+                            <li>Reliable supply chain and fast delivery</li>
+                            <li>Competitive pricing with transparent terms</li>
+                            <li>Knowledgeable customer service to support your procurement decisions</li>
+                        </ul>
+                            <p class="italic-text">Choose Optimum Medical as your partner in quality care—where
+                                precision, reliability, and value come together.</p>
+                        </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-trigger" onclick="toggleAccordion(this)">
+                        Delivery & Returns
+                    </button>
+                    <div class="accordion-content">
+                        <div class="delivery-section">
+                            <h4 class="delivery-h4">Delivery Options:</h4>
+                            <ul class="accordion-ul-simple">
+                                <li>• Standard Delivery (2-3 business days): €4.99</li>
+                                <li>• Express Delivery (Next day): €9.99</li>
+                                <li>• Free delivery on orders over €50</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="returns-h4">Returns Policy:</h4>
+                            <ul class="accordion-ul-simple">
+                                <li>• 30-day return policy for unopened items</li>
+                                <li>• Prescription medications cannot be returned once opened</li>
+                                <li>• Contact customer service for return authorization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Reviews -->
+            <div class="card card-mb-2">
+                <div class="card-content">
+                    <div class="reviews-header">
+                        <h2 class="reviews-title">Customer Reviews</h2>
+                        <button class="btn btn-outline">Write a Review</button>
+                    </div>
+
+                    <div class="rating-summary">
+                        <div class="stars">
+                            <span class="star"></span>
+                            <span class="star"></span>
+                            <span class="star"></span>
+                            <span class="star"></span>
+                            <span class="star"></span>
+                        </div>
+                        <span class="rating-text">4.8 out of 5</span>
+                        <span class="rating-count">(127 reviews)</span>
+                    </div>
+
+                    <div>
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="review-author">
+                                    <span class="review-name">Sarah M.</span>
+                                    <div class="review-stars">
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                    </div>
+                                </div>
+                                <span class="review-date">2 days ago</span>
+                            </div>
+                                <p class="review-comment">Precise and reliable stapler. The mechanism is smooth and
+                                    gives consistent closure. Delivery was quick and packaging was professional.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="review-author">
+                                    <span class="review-name">John D.</span>
+                                    <div class="review-stars">
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star unfilled" class="review-star-unfilled"></span>
+                                    </div>
+                                </div>
+                                <span class="review-date">1 week ago</span>
+                            </div>
+                                <p class="review-comment">Good quality instrument. Works well for straightforward
+                                    procedures, but felt a bit stiff on first use. Overall satisfied.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="review-author">
+                                    <span class="review-name">Maria L.</span>
+                                    <div class="review-stars">
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                    </div>
+                                </div>
+                                <span class="review-date">2 weeks ago</span>
+                            </div>
+                                <p class="review-comment">Excellent build quality and easy to handle during surgery.
+                                    Clear instructions included. Very pleased with the purchase.</p>
+                        </div>
+
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="review-author">
+                                    <span class="review-name">Anders K.</span>
+                                    <div class="review-stars">
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                        <span class="review-star" class="review-star-filled"></span>
+                                    </div>
+                                </div>
+                                <span class="review-date">3 weeks ago</span>
+                            </div>
+                                <p class="review-comment">Durable and ergonomic design. Provides strong staple lines
+                                    with minimal effort. Highly recommended for surgical teams.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+
+
+                
+            </div>
+        </section>
+    </main>
+
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function () {
+            fetch('header.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const headerContainer = document.getElementById('header-container');
+                    if (headerContainer) {
+                        headerContainer.innerHTML = data;
+                        // Apply fixed positioning to the header
+                        const header = document.querySelector('.header');
+                        if (header) {
+                            header.style.setProperty('position', 'fixed', 'important');
+                            header.style.setProperty('top', '0', 'important');
+                            header.style.setProperty('left', '0', 'important');
+                            header.style.setProperty('right', '0', 'important');
+                            header.style.setProperty('z-index', '1000', 'important');
+                            header.style.setProperty('width', '100%', 'important');
+                        }
+                        // Initialize header functionality after content is loaded
+                        initializeHeader();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+        });
+
+        // Image gallery functionality
+        const images = [
+            'img/placeholders/placeholder1.jpg',
+            'img/placeholders/placeholder2.jpg',
+            'img/placeholders/placeholder3.jpg',
+            'img/placeholders/placeholder4.jpg'
+        ];
+        let currentImageIndex = 0;
+
+        function setMainImage(index) {
+            currentImageIndex = index;
+            document.getElementById('mainImage').src = images[index];
+            
+            // Update thumbnail active state
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            setMainImage(currentImageIndex);
+        }
+
+        function previousImage() {
+            currentImageIndex = currentImageIndex > 0 ? currentImageIndex - 1 : images.length - 1;
+            setMainImage(currentImageIndex);
+        }
+
+        // Variant selection
+        function selectVariant(button, variant) {
+            document.querySelectorAll('.variant-button').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        // Quantity controls
+        let quantity = 1;
+
+        function increaseQuantity() {
+            quantity++;
+            document.getElementById('quantity').textContent = quantity;
+        }
+
+        function decreaseQuantity() {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('quantity').textContent = quantity;
+            }
+        }
+
+        // Cart button animation functionality
+        function initializeCartButton() {
+            const cartButton = document.getElementById('addToCartButton');
+            if (cartButton) {
+                cartButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    if (!this.classList.contains('clicked')) {
+                        this.classList.add('clicked');
+
+                        // Update cart badge if it exists
+                        updateCartBadge();
+
+                        // Get product info for logging
+                        const quantity = document.getElementById('quantity').textContent;
+                        const productName = document.querySelector('.product-title').textContent;
+                        const price = document.querySelector('.price-amount').textContent;
+                        
+                        console.log('Added to cart:', { productName, quantity, price });
+
+                        setTimeout(() => {
+                            this.classList.remove('clicked');
+                            this.classList.add('resetting');
+
+                            setTimeout(() => {
+                                this.classList.remove('resetting');
+                            }, 800); // Duration of reset animation
+                        }, 2500); // 1.5s animation + 1s delay
+                    }
+                });
+            }
+        }
+
+        // Function to update cart badge
+        function updateCartBadge() {
+            const cartBadge = document.querySelector('#cartBadge');
+            if (cartBadge) {
+                const currentCount = parseInt(cartBadge.textContent) || 0;
+                const newCount = currentCount + 1;
+                cartBadge.textContent = newCount;
+                
+                // Show the badge if it was hidden
+                cartBadge.classList.add('show');
+                
+                // Add a small animation effect
+                cartBadge.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    cartBadge.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        // Initialize cart button when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCartButton();
+        });
+
+        // Accordion functionality
+        function toggleAccordion(trigger) {
+            const content = trigger.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            // Close all accordions
+            document.querySelectorAll('.accordion-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+                trigger.classList.remove('active');
+            });
+            
+            // Open clicked accordion if it wasn't active
+            if (!isActive) {
+                content.classList.add('active');
+                trigger.classList.add('active');
+            }
+        }
+
+        // Shipping search functionality
+        const shippingLocations = [
+            { name: "New York, USA", country: "United States", shipping: "2-3 days", cost: "€15.99" },
+            { name: "London, UK", country: "United Kingdom", shipping: "1-2 days", cost: "€12.99" },
+            { name: "Berlin, Germany", country: "Germany", shipping: "1 day", cost: "€8.99" },
+            { name: "Paris, France", country: "France", shipping: "1-2 days", cost: "€9.99" },
+            { name: "Madrid, Spain", country: "Spain", shipping: "2-3 days", cost: "€11.99" },
+            { name: "Rome, Italy", country: "Italy", shipping: "2-3 days", cost: "€10.99" },
+            { name: "Amsterdam, Netherlands", country: "Netherlands", shipping: "1 day", cost: "€7.99" },
+            { name: "Stockholm, Sweden", country: "Sweden", shipping: "2-3 days", cost: "€13.99" },
+            { name: "Copenhagen, Denmark", country: "Denmark", shipping: "2-3 days", cost: "€12.99" },
+            { name: "Oslo, Norway", country: "Norway", shipping: "2-3 days", cost: "€14.99" },
+            { name: "Helsinki, Finland", country: "Finland", shipping: "2-3 days", cost: "€13.99" },
+            { name: "Vienna, Austria", country: "Austria", shipping: "1-2 days", cost: "€9.99" },
+            { name: "Zurich, Switzerland", country: "Switzerland", shipping: "1-2 days", cost: "€11.99" },
+            { name: "Brussels, Belgium", country: "Belgium", shipping: "1 day", cost: "€8.99" },
+            { name: "Dublin, Ireland", country: "Ireland", shipping: "2-3 days", cost: "€12.99" }
+        ];
+
+        function filterShippingLocations(query) {
+            if (query.length < 2) {
+                return [];
+            }
+            return shippingLocations.filter(location => 
+                location.name.toLowerCase().includes(query.toLowerCase()) ||
+                location.country.toLowerCase().includes(query.toLowerCase())
+            );
+        }
+
+        function displayShippingResults(results) {
+            const dropdown = document.getElementById('shippingDropdown');
+            
+            if (results.length === 0) {
+                dropdown.innerHTML = '<div style="padding: 0.75rem; color: var(--muted-foreground); font-size: 0.875rem;">No shipping options found</div>';
+                dropdown.style.display = 'block';
+                return;
+            }
+
+            dropdown.innerHTML = results.map(location => `
+                <div style="padding: 0.75rem; border-bottom: 1px solid var(--border); cursor: pointer; transition: background-color 0.2s;" 
+                     onmouseover="this.style.backgroundColor='#f8f9fa'" 
+                     onmouseout="this.style.backgroundColor='white'"
+                     onclick="selectShippingLocation('${location.name}', '${location.shipping}', '${location.cost}')">
+                    <div style="font-weight: 500; color: var(--foreground); margin-bottom: 0.25rem;">${location.name}</div>
+                    <div style="font-size: 0.75rem; color: var(--muted-foreground);">
+                        ${location.shipping} • ${location.cost}
+                    </div>
+                </div>
+            `).join('');
+            dropdown.style.display = 'block';
+        }
+
+        function selectShippingLocation(name, shipping, cost) {
+            document.getElementById('shippingSearch').value = name;
+            document.getElementById('shippingDropdown').style.display = 'none';
+            
+            // Show selected shipping info
+            const selectedInfo = document.getElementById('selectedShippingInfo');
+            if (selectedInfo) {
+                selectedInfo.innerHTML = `
+                    <div style="margin-top: 0.5rem; padding: 0.75rem; background: #e8f5e8; border-radius: 0.375rem; border: 1px solid #c3e6c3;">
+                        <div style="font-weight: 500; color: var(--primary); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M5 12l5 5l10 -10" />
+                            </svg>
+                            Shipping to ${name}
+                        </div>
+                        <div style="font-size: 0.875rem; color: var(--muted-foreground);">
+                            Delivery: ${shipping} • Cost: ${cost}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize shipping search
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('shippingSearch');
+            const dropdown = document.getElementById('shippingDropdown');
+            
+            // Add selected shipping info container
+            const shippingContainer = searchInput.closest('div').parentElement;
+            const selectedInfo = document.createElement('div');
+            selectedInfo.id = 'selectedShippingInfo';
+            shippingContainer.appendChild(selectedInfo);
+            
+            searchInput.addEventListener('input', function () {
+                const query = this.value;
+                const results = filterShippingLocations(query);
+                displayShippingResults(results);
+            });
+            
+            searchInput.addEventListener('blur', function () {
+                // Delay hiding to allow clicking on dropdown items
+                setTimeout(() => {
+                    dropdown.style.display = 'none';
+                }, 200);
+            });
+            
+            searchInput.addEventListener('focus', function () {
+                if (this.value.length >= 2) {
+                    const results = filterShippingLocations(this.value);
+                    displayShippingResults(results);
+                }
+                });
+            });
+    </script>
+
+    <!-- Include Footer -->
+    <div id="footer-container"></div>
+    <script>
+        // Load footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            })
+            .catch(error => console.error('Error loading footer:', error));
+    </script>
+</body>
+
+</html>

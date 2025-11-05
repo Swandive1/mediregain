@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="order-details-page">
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                <div class="breadcrumb-item">
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item">
+                    <a href="orders.html">Orders</a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item current">
+                    ORD-2024-002
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Order Header -->
+            <div class="order-header">
+                <div class="order-info">
+                    <h1 class="order-id">ORD-2024-002</h1>
+                    <div class="order-date">Placed on 2024-01-20</div>
+                </div>
+                <div class="order-actions">
+                    <a href="invoice.html" class="btn btn-outline">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+                            <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+                            <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+                            <path d="M12 17v1m0 -8v1" />
+                        </svg>
+                        View Invoice
+                    </a>
+                    <button class="btn btn-outline">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6,9 6,2 18,2 18,9"/>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                            <rect x="6" y="14" width="12" height="8"/>
+                        </svg>
+                        Print
+                    </button>
+                    <button class="btn btn-outline">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7,10 12,15 17,10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Download PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="orders-grid">
+                <!-- Left Column -->
+                <div class="orders-left-column">
+                    <!-- Order Items -->
+                    <div class="order-items-list">
+                            <!-- Item 1 -->
+                            <div class="order-item">
+                                <div class="order-item-icon">
+                                    <img src="img/placeholders/placeholder1.jpg" alt="Nitrile Examination Gloves">
+                                </div>
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Nitrile Examination Gloves - Blue</div>
+                                    <div class="order-item-sku">SKU: GLV-NIT-BLU-M</div>
+                                    <div class="order-item-shipment">
+                                        <span class="shipment-chip" onclick="scrollToShipment('SHP-003')">SHP-003 (50) · DHL · delivered 2024-01-22</span>
+                                    </div>
+                                    <div class="order-item-content">
+                                        <div class="order-item-left">
+                                            <div class="order-item-quantity">Qty: 50 × 71,60 kr excl. VAT</div>
+                                            <div class="order-item-fulfillment">Delivered 50/50 · Remaining 0 · Returned 0</div>
+                                        </div>
+                                        <div class="order-item-right">
+                                            <div class="order-item-status">
+                                                <span class="status-badge shipped">SHIPPED</span>
+                                            </div>
+                                            <div class="order-item-total">
+                                                <div class="amount-value">4 475,00 kr</div>
+                                                <div class="amount-breakdown">3 580,00 kr excl. VAT + 895,00 kr VAT</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="order-item">
+                                <div class="order-item-icon">
+                                    <img src="img/placeholders/placeholder2.jpg" alt="Surgical Face Masks">
+                                </div>
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Surgical Face Masks Type IIR</div>
+                                    <div class="order-item-sku">SKU: MSK-SUR-IIR</div>
+                                    <div class="order-item-shipment">
+                                        <span class="shipment-chip" onclick="scrollToShipment('SHP-003')">SHP-003 (25) · DHL · delivered 2024-01-22</span>
+                                    </div>
+                                    <div class="order-item-content">
+                                        <div class="order-item-left">
+                                            <div class="order-item-quantity">Qty: 25 × 36,16 kr excl. VAT</div>
+                                            <div class="order-item-fulfillment">Delivered 25/25 · Remaining 0 · Returned 0</div>
+                                        </div>
+                                        <div class="order-item-right">
+                                            <div class="order-item-status">
+                                                <span class="status-badge shipped">SHIPPED</span>
+                                            </div>
+                                            <div class="order-item-total">
+                                                <div class="amount-value">1 130,00 kr</div>
+                                                <div class="amount-breakdown">904,00 kr excl. VAT + 226,00 kr VAT</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="order-item">
+                                <div class="order-item-icon">
+                                    <img src="img/placeholders/placeholder3.jpg" alt="Isolation Gowns">
+                                </div>
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Isolation Gowns - Disposable</div>
+                                    <div class="order-item-sku">SKU: GWN-ISO-DISP</div>
+                                    <div class="order-item-shipment">
+                                        <span class="shipment-chip" onclick="scrollToShipment('SHP-004')">SHP-004 (0/15) · ETA 2024-02-05</span>
+                                    </div>
+                                    <div class="order-item-content">
+                                        <div class="order-item-left">
+                                            <div class="order-item-quantity">Qty: 15 × 63,12 kr excl. VAT</div>
+                                            <div class="order-item-fulfillment">Delivered 0/15 · Remaining 15 · ETA 2024-02-05</div>
+                                        </div>
+                                        <div class="order-item-right">
+                                            <div class="order-item-status">
+                                                <span class="status-badge backorder">Back-ordered</span>
+                                            </div>
+                                            <div class="order-item-total">
+                                                <div class="amount-value">1 183,50 kr</div>
+                                                <div class="amount-breakdown">946,80 kr excl. VAT + 236,70 kr VAT</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 4 -->
+                            <div class="order-item">
+                                <div class="order-item-icon">
+                                    <img src="img/placeholders/placeholder4.jpg" alt="Hand Sanitizer">
+                                </div>
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Hand Sanitizer 500ml</div>
+                                    <div class="order-item-sku">SKU: SAN-HND-500</div>
+                                    <div class="order-item-shipment">
+                                        <span class="shipment-chip" onclick="scrollToShipment('SHP-004')">SHP-004 (0/8) · ETA 2024-02-05</span>
+                                    </div>
+                                    <div class="order-item-content">
+                                        <div class="order-item-left">
+                                            <div class="order-item-quantity">Qty: 8 × 25,92 kr excl. VAT</div>
+                                            <div class="order-item-fulfillment">Delivered 0/8 · Remaining 8</div>
+                                        </div>
+                                        <div class="order-item-right">
+                                            <div class="order-item-status">
+                                                <span class="status-badge ordered">ORDERED</span>
+                                            </div>
+                                            <div class="order-item-total">
+                                                <div class="amount-value">259,20 kr</div>
+                                                <div class="amount-breakdown">207,36 kr excl. VAT + 51,84 kr VAT</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    <!-- Shipment Tracking Card -->
+                    <div class="order-card">
+                        <h2>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M7 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                <path d="M17 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+                                <path d="M5 17h-2v-11a1 1 0 0 1 1 -1h9v12m-4 0h6m4 0h2v-6h-8m0 -5h5l3 5" />
+                            </svg>
+                            Shipment Tracking
+                        </h2>
+                        <div class="shipment-list">
+                            <!-- Shipment 1 -->
+                            <div class="shipment-item" id="shipment-SHP-003">
+                                <div class="shipment-header">
+                                    <h3>SHP-003 · DHL · DELIVERED</h3>
+                                </div>
+                                <div class="order-item-progress">
+                                    <div class="progress-stage completed">ORDERED</div>
+                                    <div class="progress-stage completed">CONFIRMED</div>
+                                    <div class="progress-stage completed">ALLOCATED</div>
+                                    <div class="progress-stage completed">PICKING</div>
+                                    <div class="progress-stage completed">SHIPPED</div>
+                                    <div class="progress-stage completed">DELIVERED</div>
+                                </div>
+                                <div class="shipment-details">
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">Shipped:</span>
+                                        <span class="shipment-value">2024-01-21</span>
+                                    </div>
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">Delivered:</span>
+                                        <span class="shipment-value">2024-01-22</span>
+                                    </div>
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">ETA:</span>
+                                        <span class="shipment-value">—</span>
+                                    </div>
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">Tracking:</span>
+                                        <span class="shipment-value"><a href="#" class="tracking-link">DHL-SE-123456789</a></span>
+                                    </div>
+                                </div>
+                                <div class="shipment-contents">
+                                    <h4>Contents</h4>
+                                    <div class="shipment-items">
+                                        <div class="shipment-item-line">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                                <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+                                                <path d="M12 12l8 -4.5" />
+                                                <path d="M12 12l0 9" />
+                                                <path d="M12 12l-8 -4.5" />
+                                            </svg>
+                                            GLV-NIT-BLU-M × 50
+                                        </div>
+                                        <div class="shipment-item-line">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                                <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+                                                <path d="M12 12l8 -4.5" />
+                                                <path d="M12 12l0 9" />
+                                                <path d="M12 12l-8 -4.5" />
+                                            </svg>
+                                            MSK-SUR-IIR × 25
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Shipment 2 -->
+                            <div class="shipment-item" id="shipment-SHP-004">
+                                <div class="shipment-header">
+                                    <h3>SHP-004 · DHL · PROCESSING</h3>
+                                </div>
+                                <div class="order-item-progress">
+                                    <div class="progress-stage completed">ORDERED</div>
+                                    <div class="progress-stage completed">CONFIRMED</div>
+                                    <div class="progress-stage current">ALLOCATED</div>
+                                    <div class="progress-stage pending">PICKING</div>
+                                    <div class="progress-stage pending">SHIPPED</div>
+                                    <div class="progress-stage pending">DELIVERED</div>
+                                </div>
+                                <div class="shipment-details">
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">Shipped:</span>
+                                        <span class="shipment-value">—</span>
+                                    </div>
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">Delivered:</span>
+                                        <span class="shipment-value">—</span>
+                                    </div>
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">ETA:</span>
+                                        <span class="shipment-value">2024-02-05</span>
+                                    </div>
+                                    <div class="shipment-row">
+                                        <span class="shipment-label">Tracking:</span>
+                                        <span class="shipment-value">—</span>
+                                    </div>
+                                </div>
+                                <div class="shipment-contents">
+                                    <h4>Contents</h4>
+                                    <div class="shipment-items">
+                                        <div class="shipment-item-line">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                                <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+                                                <path d="M12 12l8 -4.5" />
+                                                <path d="M12 12l0 9" />
+                                                <path d="M12 12l-8 -4.5" />
+                                            </svg>
+                                            GWN-ISO-DISP × 15
+                                        </div>
+                                        <div class="shipment-item-line">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                                <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" />
+                                                <path d="M12 12l8 -4.5" />
+                                                <path d="M12 12l0 9" />
+                                                <path d="M12 12l-8 -4.5" />
+                                            </svg>
+                                            SAN-HND-500 × 8
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="orders-right-column">
+                    <!-- Order Summary Card -->
+                    <div class="order-card">
+                        <h2>Order Summary</h2>
+                        <div class="order-summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span>7 000,20 kr</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>VAT (25%):</span>
+                                <span>1 750,05 kr</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total:</span>
+                                <span>8 750,25 kr</span>
+                            </div>
+                            <div class="order-identifiers">
+                                <div class="identifier-row">
+                                    <span class="identifier-label">PO Number:</span>
+                                    <span class="identifier-value">PO-2024-456</span>
+                                </div>
+                                <div class="identifier-row">
+                                    <span class="identifier-label">Reference:</span>
+                                    <span class="identifier-value">Dr. Anna Svensson</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Addresses Card -->
+                    <div class="order-card">
+                        <h2>Addresses</h2>
+                        <div class="address-tabs">
+                            <button class="address-tab active" data-tab="shipping">Shipping</button>
+                            <button class="address-tab" data-tab="billing">Billing</button>
+                        </div>
+                        <div class="address-content">
+                            <div class="address-tab-content active" id="shipping">
+                                <div class="address-details">
+                                    <div class="address-name">Karolinska Universitetssjukhuset - Akuten</div>
+                                    <div class="address-line">Solnavägen 1, Byggnad A3</div>
+                                    <div class="address-line">171 76 Stockholm</div>
+                                    <div class="address-line">Sweden</div>
+                                    <div class="contact-info">
+                                        <div class="contact-name">Maria Andersson</div>
+                                        <div class="contact-phone">Phone: +46 8 517 700 00</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="address-tab-content" id="billing">
+                                <div class="address-details">
+                                    <div class="address-name">Karolinska Universitetssjukhuset - Akuten</div>
+                                    <div class="address-line">Solnavägen 1, Byggnad A3</div>
+                                    <div class="address-line">171 76 Stockholm</div>
+                                    <div class="address-line">Sweden</div>
+                                    <div class="contact-info">
+                                        <div class="contact-name">Maria Andersson</div>
+                                        <div class="contact-phone">Phone: +46 8 517 700 00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Timeline Card -->
+                    <div class="order-card">
+                        <h2>Order Timeline</h2>
+                        <div class="timeline">
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024-01-20</div>
+                                    <div class="timeline-text">Order placed</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024-01-20</div>
+                                    <div class="timeline-text">Payment confirmed</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024-01-21</div>
+                                    <div class="timeline-text">First shipment processed</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024-01-21</div>
+                                    <div class="timeline-text">First shipment shipped</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item completed">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024-01-22</div>
+                                    <div class="timeline-text">First shipment delivered</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item pending">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024-02-03</div>
+                                    <div class="timeline-text">Second shipment estimated to ship</div>
+                                </div>
+                            </div>
+                            <div class="timeline-item pending">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-content">
+                                    <div class="timeline-date">2024-02-05</div>
+                                    <div class="timeline-text">Second shipment estimated delivery</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('header.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const headerContainer = document.getElementById('header-container');
+                    if (headerContainer) {
+                        headerContainer.innerHTML = data;
+                        // Apply fixed positioning to the header
+                        const header = document.querySelector('.header');
+                        if (header) {
+                            header.style.setProperty('position', 'fixed', 'important');
+                            header.style.setProperty('top', '0', 'important');
+                            header.style.setProperty('left', '0', 'important');
+                            header.style.setProperty('right', '0', 'important');
+                            header.style.setProperty('z-index', '1000', 'important');
+                            header.style.setProperty('width', '100%', 'important');
+                        }
+                        // Initialize header functionality after content is loaded
+                        initializeHeader();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+
+            // Load footer
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+
+            // Address tab functionality
+            document.querySelectorAll('.address-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and content
+                    document.querySelectorAll('.address-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.address-tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(targetTab).classList.add('active');
+                });
+            });
+        });
+
+        // Function to scroll to specific shipment
+        function scrollToShipment(shipmentId) {
+            const element = document.getElementById('shipment-' + shipmentId);
+            if (element) {
+                // Get the position of the element and scroll to it with offset for sticky header
+                const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+                const offsetPosition = elementPosition - 200; // 200px offset to account for sticky header
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Add a temporary highlight effect
+                element.style.backgroundColor = '#f0f9ff';
+                element.style.borderColor = '#0ea5e9';
+                setTimeout(() => {
+                    element.style.backgroundColor = '';
+                    element.style.borderColor = '';
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>

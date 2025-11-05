@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Modern Design System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-logo">
+            <a href="index.html">
+                <img src="img\mediregain-logo.svg" alt="MediRegain" class="auth-logo-img">
+            </a>
+        </div>
+        <div class="auth-card">
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="auth-header">
+                    <h1 class="auth-title">Welcome back</h1>
+                    <p class="auth-subtitle">Sign in to your account to continue</p>
+                </div>
+
+                <div id="successMessage" class="auth-success-message"></div>
+
+                <div class="auth-form-group">
+                    <label class="auth-form-label" for="loginEmail">Email address</label>
+                    <input type="email" id="loginEmail" class="auth-form-input" placeholder="Enter your email" required>
+                    <div class="auth-error-message" id="loginEmailError"></div>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-form-label" for="loginPassword">Password</label>
+                    <div class="auth-password-wrapper">
+                        <input type="password" id="loginPassword" class="auth-form-input" placeholder="Enter your password" required>
+                        <button type="button" class="auth-password-toggle" onclick="togglePassword('loginPassword')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="auth-error-message" id="loginPasswordError"></div>
+                </div>
+
+                <div class="auth-checkbox-wrapper">
+                    <label class="auth-custom-checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="auth-checkbox-checkmark"></span>
+                    </label>
+                    <label class="auth-checkbox-label" for="rememberMe">Remember me</label>
+                </div>
+
+                <div class="auth-forgot-password">
+                    <a href="#" onclick="showForgotPassword()">Forgot your password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+                    Sign in
+                </button>
+
+                <div class="auth-switch">
+                    <p>Don't have an account? <a href="#" onclick="showSignup()">Create one</a></p>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form auth-form-hidden">
+                <div class="auth-header">
+                    <h1 class="auth-title">Create account</h1>
+                    <p class="auth-subtitle">Sign up to get started with your account</p>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-form-label" for="signupName">Full name</label>
+                    <input type="text" id="signupName" class="auth-form-input" placeholder="Enter your full name" required>
+                    <div class="auth-error-message" id="signupNameError"></div>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-form-label" for="signupEmail">Email address</label>
+                    <input type="email" id="signupEmail" class="auth-form-input" placeholder="Enter your email" required>
+                    <div class="auth-error-message" id="signupEmailError"></div>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-form-label" for="signupPassword">Password</label>
+                    <div class="auth-password-wrapper">
+                        <input type="password" id="signupPassword" class="auth-form-input" placeholder="Create a password" required>
+                        <button type="button" class="auth-password-toggle" onclick="togglePassword('signupPassword')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="auth-error-message" id="signupPasswordError"></div>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-form-label" for="confirmPassword">Confirm password</label>
+                    <div class="auth-password-wrapper">
+                        <input type="password" id="confirmPassword" class="auth-form-input" placeholder="Confirm your password" required>
+                        <button type="button" class="auth-password-toggle" onclick="togglePassword('confirmPassword')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="auth-error-message" id="confirmPasswordError"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="signupBtn">
+                    Create account
+                </button>
+
+                <div class="auth-switch">
+                    <p>Already have an account? <a href="#" onclick="showLogin()">Sign in</a></p>
+                </div>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="forgotForm" class="auth-form auth-form-hidden">
+                <div class="auth-header">
+                    <h1 class="auth-title">Reset password</h1>
+                    <p class="auth-subtitle">Enter your email to receive a reset link</p>
+                </div>
+
+                <div class="auth-form-group">
+                    <label class="auth-form-label" for="forgotEmail">Email address</label>
+                    <input type="email" id="forgotEmail" class="auth-form-input" placeholder="Enter your email" required>
+                    <div class="auth-error-message" id="forgotEmailError"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" id="forgotBtn">
+                    Send reset link
+                </button>
+
+                <div class="auth-switch">
+                    <p>Remember your password? <a href="#" onclick="showLogin()">Sign in</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Form switching functionality
+        function showLogin() {
+            hideAllForms();
+            document.getElementById('loginForm').classList.remove('auth-form-hidden');
+            document.getElementById('loginForm').classList.add('auth-slide-in');
+        }
+
+        function showSignup() {
+            hideAllForms();
+            document.getElementById('signupForm').classList.remove('auth-form-hidden');
+            document.getElementById('signupForm').classList.add('auth-slide-in');
+        }
+
+        function showForgotPassword() {
+            hideAllForms();
+            document.getElementById('forgotForm').classList.remove('auth-form-hidden');
+            document.getElementById('forgotForm').classList.add('auth-slide-in');
+        }
+
+        function hideAllForms() {
+            const forms = document.querySelectorAll('.auth-form');
+            forms.forEach(form => {
+                form.classList.add('auth-form-hidden');
+                form.classList.remove('auth-slide-in');
+            });
+        }
+
+        // Password toggle functionality
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('svg');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                `;
+            } else {
+                input.type = 'password';
+                icon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+        }
+
+        // Form validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+
+        function showError(inputId, message) {
+            const input = document.getElementById(inputId);
+            const errorDiv = document.getElementById(inputId + 'Error');
+            
+            input.classList.add('error');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        function clearError(inputId) {
+            const input = document.getElementById(inputId);
+            const errorDiv = document.getElementById(inputId + 'Error');
+            
+            input.classList.remove('error');
+            errorDiv.classList.remove('show');
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.classList.add('show');
+            
+            setTimeout(() => {
+                successDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function setLoading(buttonId, isLoading) {
+            const button = document.getElementById(buttonId);
+            if (isLoading) {
+                button.classList.add('btn-loading');
+                button.disabled = true;
+            } else {
+                button.classList.remove('btn-loading');
+                button.disabled = false;
+            }
+        }
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Clear previous errors
+            clearError('loginEmail');
+            clearError('loginPassword');
+            
+            let hasErrors = false;
+            
+            if (!validateEmail(email)) {
+                showError('loginEmail', 'Please enter a valid email address');
+                hasErrors = true;
+            }
+            
+            if (!password) {
+                showError('loginPassword', 'Password is required');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) return;
+            
+            setLoading('loginBtn', true);
+            
+            // Simulate API call
+            setTimeout(() => {
+                setLoading('loginBtn', false);
+                showSuccess('Login successful! Redirecting...');
+                
+                // Simulate redirect
+                setTimeout(() => {
+                    console.log('Redirecting to dashboard...');
+                }, 2000);
+            }, 1500);
+        });
+
+        // Signup form submission
+        document.getElementById('signupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Clear previous errors
+            clearError('signupName');
+            clearError('signupEmail');
+            clearError('signupPassword');
+            clearError('confirmPassword');
+            
+            let hasErrors = false;
+            
+            if (!name.trim()) {
+                showError('signupName', 'Full name is required');
+                hasErrors = true;
+            }
+            
+            if (!validateEmail(email)) {
+                showError('signupEmail', 'Please enter a valid email address');
+                hasErrors = true;
+            }
+            
+            if (!validatePassword(password)) {
+                showError('signupPassword', 'Password must be at least 8 characters');
+                hasErrors = true;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('confirmPassword', 'Passwords do not match');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) return;
+            
+            setLoading('signupBtn', true);
+            
+            // Simulate API call
+            setTimeout(() => {
+                setLoading('signupBtn', false);
+                showSuccess('Account created successfully! Please check your email to verify your account.');
+                
+                // Switch to login form after success
+                setTimeout(() => {
+                    showLogin();
+                }, 3000);
+            }, 1500);
+        });
+
+        // Forgot password form submission
+        document.getElementById('forgotForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('forgotEmail').value;
+            
+            clearError('forgotEmail');
+            
+            if (!validateEmail(email)) {
+                showError('forgotEmail', 'Please enter a valid email address');
+                return;
+            }
+            
+            setLoading('forgotBtn', true);
+            
+            // Simulate API call
+            setTimeout(() => {
+                setLoading('forgotBtn', false);
+                showSuccess('Password reset link sent! Check your email for instructions.');
+                
+                // Switch to login form after success
+                setTimeout(() => {
+                    showLogin();
+                }, 3000);
+            }, 1500);
+        });
+
+        // Clear errors on input
+        document.querySelectorAll('.auth-form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.classList.contains('error')) {
+                    clearError(this.id);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

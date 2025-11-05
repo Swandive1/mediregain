@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Badge Test - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 100px 20px 20px 20px;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .test-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Include Header -->
+    <div id="header-container"></div>
+
+    <div class="test-section">
+        <h2>Cart Badge Test</h2>
+        <p>Click the buttons below to test the cart badge functionality:</p>
+        
+        <button class="test-button" onclick="addToCart()">Add 1 Item to Cart</button>
+        <button class="test-button" onclick="addMultipleToCart()">Add 3 Items to Cart</button>
+        <button class="test-button" onclick="resetCart()">Reset Cart</button>
+        
+        <p><strong>Instructions:</strong></p>
+        <ul>
+            <li>Click "Add 1 Item to Cart" to add a single item and see the badge appear</li>
+            <li>Click "Add 3 Items to Cart" to add multiple items at once</li>
+            <li>Click "Reset Cart" to reset the badge to 0</li>
+            <li>Check the cart icon in the header to see the badge update</li>
+        </ul>
+    </div>
+
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-container').innerHTML = data;
+                    
+                    // Apply fixed positioning to the header
+                    const header = document.querySelector('.header');
+                    if (header) {
+                        header.style.setProperty('position', 'fixed', 'important');
+                        header.style.setProperty('top', '0', 'important');
+                        header.style.setProperty('left', '0', 'important');
+                        header.style.setProperty('right', '0', 'important');
+                        header.style.setProperty('z-index', '1000', 'important');
+                        header.style.setProperty('width', '100%', 'important');
+                    }
+                    
+                    // Initialize cart badge
+                    initializeCartBadge();
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+        });
+
+        function initializeCartBadge() {
+            // Initialize cart badge with 0 items
+            const cartBadge = document.querySelector('#cartBadge');
+            if (cartBadge) {
+                cartBadge.textContent = '0';
+                cartBadge.classList.remove('show');
+            }
+        }
+
+        function updateCartBadge(increment = 1) {
+            const cartBadge = document.querySelector('#cartBadge');
+            if (cartBadge) {
+                const currentCount = parseInt(cartBadge.textContent) || 0;
+                const newCount = currentCount + increment;
+                cartBadge.textContent = newCount;
+                
+                // Show the badge if it was hidden
+                cartBadge.classList.add('show');
+                
+                // Add a small animation effect
+                cartBadge.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    cartBadge.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+
+        function addToCart() {
+            updateCartBadge(1);
+            console.log('Added 1 item to cart');
+        }
+
+        function addMultipleToCart() {
+            updateCartBadge(3);
+            console.log('Added 3 items to cart');
+        }
+
+        function resetCart() {
+            const cartBadge = document.querySelector('#cartBadge');
+            if (cartBadge) {
+                cartBadge.textContent = '0';
+                cartBadge.classList.remove('show');
+                console.log('Cart reset');
+            }
+        }
+    </script>
+</body>
+</html>

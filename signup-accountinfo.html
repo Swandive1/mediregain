@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontouppgifter - MediRegain</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Container -->
+    <div id="header-container"></div>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-container" aria-label="Breadcrumb">
+                <div class="breadcrumb-item">
+                    <a href="index.html">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+                            <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+                            <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+                        </svg>
+                        Home
+                    </a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item">
+                    <a href="signup-register.html">Skapa företagskonto</a>
+                </div>
+                <span class="breadcrumb-separator">›</span>
+                <div class="breadcrumb-item current">
+                    Kontouppgifter
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="registration-page account-info-page">
+                <div class="registration-header">
+                    <h1>Skapa företagskonto</h1>
+                    
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="step completed">
+                            <div class="step-bar"></div>
+                            <span class="step-label">E-post</span>
+                        </div>
+                        <div class="step completed">
+                            <div class="step-bar"></div>
+                            <span class="step-label">Företagsuppgifter</span>
+                        </div>
+                        <div class="step active">
+                            <div class="step-bar"></div>
+                            <span class="step-label">Kontouppgifter</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-bar"></div>
+                            <span class="step-label">Emailbekräftelse</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="registration-content">
+                    <div class="registration-form-section">
+                        <h2>Fyll i dina kontouppgifter</h2>
+                        <p class="form-description">Vänligen fyll i all nödvändig information. Vi kommer att kontakta dig via e-post när din ansökan har behandlats.</p>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="orgNumber" class="form-label">Organisationsnummer</label>
+                                <input type="text" id="orgNumber" class="form-input readonly" value="556661-0886" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email" class="form-label">E-post</label>
+                                <input type="email" id="email" class="form-input" value="fredrik.johansson.x@gmail.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="companyName" class="form-label">Företagsnamn</label>
+                                <input type="text" id="companyName" class="form-input readonly" value="IKEA Retail Services AB" readonly>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="name" class="form-label">Namn</label>
+                                <input type="text" id="name" class="form-input" placeholder="Namn">
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <a href="signup-companyinfo.html" class="btn btn-outline btn-back">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                                </svg>
+                                Tillbaka
+                            </a>
+                            <a href="signup-confirmation.html" class="btn btn-primary btn-continue">
+                                Skicka ansökan
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+    
+    <script src="header.js"></script>
+    <script>
+        // Load header content and initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('header.html')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.text();
+                })
+                .then(data => {
+                    const headerContainer = document.getElementById('header-container');
+                    if (headerContainer) {
+                        headerContainer.innerHTML = data;
+                        // Apply fixed positioning to the header
+                        const header = document.querySelector('.header');
+                        if (header) {
+                            header.style.setProperty('position', 'fixed', 'important');
+                            header.style.setProperty('top', '0', 'important');
+                            header.style.setProperty('left', '0', 'important');
+                            header.style.setProperty('right', '0', 'important');
+                            header.style.setProperty('z-index', '1000', 'important');
+                            header.style.setProperty('width', '100%', 'important');
+                        }
+                        // Initialize header functionality after content is loaded
+                        initializeHeader();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading header:', error);
+                });
+
+            // Load footer
+            fetch('footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-container').innerHTML = data;
+                })
+                .catch(error => console.error('Error loading footer:', error));
+
+            // Populate form with data from previous step
+            populateFormData();
+        });
+
+        function populateFormData() {
+            // Get data from sessionStorage
+            const companyData = sessionStorage.getItem('companyData');
+            if (companyData) {
+                const data = JSON.parse(companyData);
+                
+                // Populate the form fields
+                const orgNumberInput = document.getElementById('orgNumber');
+                const companyNameInput = document.getElementById('companyName');
+                
+                if (orgNumberInput && data.orgNumber) {
+                    orgNumberInput.value = data.orgNumber;
+                }
+                
+                if (companyNameInput && data.companyName) {
+                    companyNameInput.value = data.companyName;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

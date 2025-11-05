@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add to Cart Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .cart-button {
+            position: relative;
+            padding: 0 20px 0 40px;
+            width: 200px;
+            height: 50px;
+            border: 0;
+            border-radius: 4px;
+            background-color: #8bb64a;
+            outline: none;
+            cursor: pointer;
+            color: #fff;
+            transition: all 0.3s ease-in-out;
+            overflow: hidden;
+
+        }
+
+        .cart-button:hover {
+            background-color: #5c8027;
+
+        }
+
+        .cart-button:active {
+            transform: scale(0.95);
+        }
+
+        .cart-button.clicked {
+            pointer-events: none;
+            background-color: #8bb64a !important;
+        }
+
+        /* Simplified reset to just fade, no movement animations */
+        .cart-button.resetting {
+            background-color: #8bb64a;
+            transition: background-color 0.6s ease;
+        }
+
+        /* Shopping cart SVG icon */
+        .cart-button-shopping-cart {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: 45px;
+            width: 24px;
+            height: 24px;
+            transform: translate(0, -50%);
+            transition: opacity 0.6s ease;
+        }
+
+        /* Box SVG icon */
+        .cart-button-box {
+            position: absolute;
+            z-index: 3;
+            top: -20%;
+            left: 52%;
+            width: 14px;
+            height: 14px;
+            transform: translate(-50%, -50%);
+            /* Added transition for smooth fade */
+            transition: opacity 0.6s ease;
+        }
+
+        /* Checkmark SVG icon */
+        .cart-button-checkmark {
+            position: absolute;
+            z-index: 3;
+            top: 50%;
+            left: 38%;
+            /* adjusted to center checkmark+text as a group */
+            width: 24px;
+            height: 24px;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            /* Added transition for smooth fade */
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        /* Text spans */
+        .cart-button span {
+            position: absolute;
+            z-index: 3;
+            left: 55%;
+            top: 50%;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #fff;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            /* Added transition for smooth fade */
+            transition: opacity 0.6s ease;
+        }
+
+        .cart-button span.cart-button-add-to-cart {
+            opacity: 1;
+        }
+
+        .cart-button span.cart-button-added {
+            left: 56%;
+            /* adjusted to center checkmark+text as a group */
+            opacity: 0;
+        }
+
+        /* Forward animations when clicked */
+        .cart-button.clicked .cart-button-shopping-cart {
+            animation: cart-button-cart 1.5s ease-in-out forwards;
+        }
+
+        .cart-button.clicked .cart-button-box {
+            animation: cart-button-box 1.5s ease-in-out forwards;
+        }
+
+        .cart-button.clicked span.cart-button-add-to-cart {
+            animation: cart-button-txt1 1.5s ease-in-out forwards;
+        }
+
+        .cart-button.clicked span.cart-button-added {
+            animation: cart-button-txt2 1.5s ease-in-out forwards;
+        }
+
+        .cart-button.clicked .cart-button-checkmark {
+            animation: cart-button-checkmark 1.5s ease-in-out forwards;
+        }
+
+        /* Reverse animations when resetting */
+        .cart-button.resetting .cart-button-shopping-cart {
+            opacity: 1;
+        }
+
+        .cart-button.resetting .cart-button-box {
+            opacity: 1;
+        }
+
+        .cart-button.resetting span.cart-button-add-to-cart {
+            opacity: 1;
+        }
+
+        .cart-button.resetting span.cart-button-added {
+            opacity: 0;
+        }
+
+        .cart-button.resetting .cart-button-checkmark {
+            opacity: 0;
+        }
+
+        .cart-button-reset-button {
+            position: fixed;
+            bottom: 30px;
+            padding: 12px 24px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .cart-button-reset-button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @keyframes cart-button-cart {
+            0% {
+                left: 45px;
+                transform: translate(0, -50%);
+            }
+
+            40%,
+            60% {
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            100% {
+                left: 110%;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @keyframes cart-button-box {
+
+            0%,
+            40% {
+                top: -20%;
+            }
+
+            60% {
+                top: 40%;
+                left: 52%;
+            }
+
+            100% {
+                top: 40%;
+                left: 112%;
+            }
+        }
+
+        @keyframes cart-button-txt1 {
+            0% {
+                opacity: 1;
+            }
+
+            20%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes cart-button-txt2 {
+
+            0%,
+            80% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes cart-button-checkmark {
+
+            0%,
+            80% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="cart-button">
+        <span class="cart-button-add-to-cart">Add to cart</span>
+        <span class="cart-button-added">Added</span>
+
+        <svg class="cart-button-shopping-cart" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+            <path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+            <path d="M17 17h-11v-14h-2" />
+            <path d="M6 5l14 1l-1 7h-13" />
+        </svg>
+
+        <svg class="cart-button-box" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="currentColor">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M19 2h-14a3 3 0 0 0 -3 3v14a3 3 0 0 0 3 3h14a3 3 0 0 0 3 -3v-14a3 3 0 0 0 -3 -3z" />
+        </svg>
+
+        <svg class="cart-button-checkmark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+            <path d="M5 12l5 5l10 -10" />
+        </svg>
+    </button>
+
+
+    <script>
+        const cartButton = document.querySelector('.cart-button');
+
+        cartButton.addEventListener('click', function () {
+            if (!this.classList.contains('clicked')) {
+                this.classList.add('clicked');
+
+                setTimeout(() => {
+                    this.classList.remove('clicked');
+                    this.classList.add('resetting');
+
+                    setTimeout(() => {
+                        this.classList.remove('resetting');
+                    }, 800); // Duration of reset animation
+                }, 2500); // 1.5s animation + 1s delay
+            }
+        });
+
+
+    </script>
+</body>
+
+</html>

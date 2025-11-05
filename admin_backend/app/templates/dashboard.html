@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Mediplast Admin{% endblock %}
+
+{% block main_class %}dashboard-content{% endblock %}
+
+{% block content %}
+<div class="ds-dashboard-container">
+    <div class="ds-page-header">
+        <h1 class="ds-page-header__title">Dashboard</h1>
+        <div class="ds-text-sm ds-text-muted" id="dashboard-summary">Overview of your business metrics</div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="ds-kpi-grid">
+        <div class="ds-stat-card ds-stat-card--purple">
+            <div class="ds-stat-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+        </div>
+            <div class="ds-stat-card__value" id="revenue-today">$0.00</div>
+            <div class="ds-stat-card__label">Revenue Today</div>
+        </div>
+
+        <div class="ds-stat-card ds-stat-card--green">
+            <div class="ds-stat-card__icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+            </div>
+            <div class="ds-stat-card__value" id="total-revenue">$0.00</div>
+            <div class="ds-stat-card__label">Total Revenue to Date</div>
+    </div>
+
+        <div class="ds-stat-card ds-stat-card--pink">
+            <div class="ds-stat-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+        </div>
+            <div class="ds-stat-card__value" id="new-orders-today">0</div>
+            <div class="ds-stat-card__label">New Orders Today</div>
+        </div>
+
+        <div class="ds-stat-card ds-stat-card--orange">
+            <div class="ds-stat-card__icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <path d="M16 8h4l3 3v5a2 2 0 0 1-2 2H16v-3a2 2 0 0 0-2-2z"></path>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+        </div>
+            <div class="ds-stat-card__value" id="pending-fulfillment">0</div>
+            <div class="ds-stat-card__label">Pending Fulfillment</div>
+    </div>
+</div>
+
+    <!-- Recent Orders and Top Categories Row -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+        <!-- Recent Orders -->
+        <div class="ds-dashboard-card">
+            <div class="ds-dashboard-card__header">
+                <h2 class="ds-dashboard-card__title">Recent Orders</h2>
+            </div>
+            <div class="ds-dashboard-card__body">
+                <div class="ds-recent-orders">
+                    <div class="ds-recent-orders__item">
+                        <div class="ds-recent-orders__image ds-recent-orders__image--purple">UC</div>
+                        <div class="ds-recent-orders__info">
+                            <div class="ds-recent-orders__title">Urban Chic Satchel</div>
+                            <div class="ds-recent-orders__category">Fashion & Accessories</div>
+                        </div>
+                        <div class="ds-recent-orders__price">$90</div>
+                    </div>
+                    <div class="ds-recent-orders__item">
+                        <div class="ds-recent-orders__image ds-recent-orders__image--pink">TR</div>
+                        <div class="ds-recent-orders__info">
+                            <div class="ds-recent-orders__title">TrailBlaze Runners</div>
+                            <div class="ds-recent-orders__category">Sports & Fitness</div>
+                        </div>
+                        <div class="ds-recent-orders__price">$60</div>
+                    </div>
+                    <div class="ds-recent-orders__item">
+                        <div class="ds-recent-orders__image ds-recent-orders__image--blue">VT</div>
+                        <div class="ds-recent-orders__info">
+                            <div class="ds-recent-orders__title">VisionTech SLR</div>
+                            <div class="ds-recent-orders__category">Electronics</div>
+                        </div>
+                        <div class="ds-recent-orders__price">$375</div>
+                    </div>
+                    <div class="ds-recent-orders__item">
+                        <div class="ds-recent-orders__image ds-recent-orders__image--orange">FS</div>
+                        <div class="ds-recent-orders__info">
+                            <div class="ds-recent-orders__title">FlexiSeat Office Chair</div>
+                            <div class="ds-recent-orders__category">Furniture</div>
+                        </div>
+                        <div class="ds-recent-orders__price">$150</div>
+                    </div>
+                    <div class="ds-recent-orders__item">
+                        <div class="ds-recent-orders__image ds-recent-orders__image--green">DC</div>
+                        <div class="ds-recent-orders__info">
+                            <div class="ds-recent-orders__title">DecoDial Classic</div>
+                            <div class="ds-recent-orders__category">Home Decor</div>
+                        </div>
+                        <div class="ds-recent-orders__price">$35</div>
+        </div>
+    </div>
+            </div>
+        </div>
+
+        <!-- Top Categories Donut Chart -->
+        <div class="ds-dashboard-card">
+            <div class="ds-dashboard-card__header">
+                <h2 class="ds-dashboard-card__title">Top Categories</h2>
+            </div>
+            <div class="ds-dashboard-card__body">
+                <div class="ds-donut-chart">
+                    <div class="ds-donut-chart__container">
+                        <svg class="ds-donut-chart__svg" width="200" height="200">
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#f3f4f6" stroke-width="20"/>
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#8b5cf6" stroke-width="20" 
+                                    stroke-dasharray="251.2" stroke-dashoffset="75.36" stroke-linecap="round"/>
+                            <circle cx="100" cy="100" r="80" fill="none" stroke="#10b981" stroke-width="20" 
+                                    stroke-dasharray="251.2" stroke-dashoffset="163.28" stroke-linecap="round"/>
+                        </svg>
+                        <div class="ds-donut-chart__center">
+                            <div class="ds-donut-chart__total" id="categories-total">118600</div>
+                            <div class="ds-donut-chart__label">Total</div>
+                        </div>
+                    </div>
+                    
+                    <div class="ds-donut-chart__list">
+                        <div class="ds-donut-chart__item">
+                            <div class="ds-donut-chart__info">
+                                <span class="ds-donut-chart__dot ds-donut-chart__dot--purple"></span>
+                                <span>Mobile</span>
+                            </div>
+                            <span class="ds-donut-chart__value" id="category-mobile">$46,000</span>
+                        </div>
+                        <div class="ds-donut-chart__item">
+                            <div class="ds-donut-chart__info">
+                                <span class="ds-donut-chart__dot ds-donut-chart__dot--green"></span>
+                                <span>Desktop</span>
+                            </div>
+                            <span class="ds-donut-chart__value" id="category-desktop">$72,600</span>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadDashboardData();
+    addCardInteractions();
+    
+    function loadDashboardData() {
+        // Sample data - replace with actual API calls
+        const dashboardData = {
+            revenue_today: 43038.00,
+            total_revenue: 125000.00,
+            new_orders_today: 15,
+            pending_fulfillment: 8
+        };
+        
+        // Animate KPI values
+        animateNumber(document.getElementById('revenue-today'), dashboardData.revenue_today, 2000, true);
+        animateNumber(document.getElementById('total-revenue'), dashboardData.total_revenue, 2000, true);
+        animateNumber(document.getElementById('new-orders-today'), dashboardData.new_orders_today, 2000, false);
+        animateNumber(document.getElementById('pending-fulfillment'), dashboardData.pending_fulfillment, 2000, false);
+        
+        // Load categories data
+        loadCategoriesData();
+    }
+    
+    function loadCategoriesData() {
+        // Sample data - replace with actual API call
+        const categoriesData = {
+            mobile: 46000,
+            desktop: 72600
+        };
+        
+        const total = categoriesData.mobile + categoriesData.desktop;
+        
+        // Animate chart values
+        setTimeout(() => {
+            animateNumber(document.getElementById('categories-total'), total, 2000, false);
+            animateNumber(document.getElementById('category-mobile'), categoriesData.mobile, 2000, true);
+            animateNumber(document.getElementById('category-desktop'), categoriesData.desktop, 2000, true);
+        }, 500);
+    }
+    
+    // Animate number counting
+    function animateNumber(element, target, duration = 2000, isCurrency = false) {
+        let start = 0;
+        const increment = target / (duration / 16);
+        
+        function updateNumber() {
+            start += increment;
+            if (start < target) {
+                if (isCurrency) {
+                    element.textContent = `$${Math.floor(start).toLocaleString()}.00`;
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+                requestAnimationFrame(updateNumber);
+            } else {
+                if (isCurrency) {
+                    element.textContent = `$${target.toLocaleString()}.00`;
+                } else {
+                    element.textContent = target.toLocaleString();
+                }
+            }
+        }
+        updateNumber();
+    }
+    
+    // Add hover effects to cards (excluding stat cards)
+    function addCardInteractions() {
+        const cards = document.querySelectorAll('.ds-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+                this.style.boxShadow = '0 12px 40px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+            });
+            });
+    }
+});
+</script>
+{% endblock %}
